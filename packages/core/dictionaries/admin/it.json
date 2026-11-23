@@ -34,7 +34,8 @@
       "reviews": "Recensioni",
       "content": "Contenuti",
       "blog": "Articoli del blog",
-      "campaigns": "Campagne"
+      "campaigns": "Campagne",
+      "reports": "Report"
     },
     "home": {
       "title": "Home",
@@ -2361,7 +2362,70 @@
     "sold": "{count} venduti",
     "no_category": "Senza categoria",
     "code": "Codice",
-    "empty": "Nessuna vendita in questo periodo."
+    "empty": "Nessuna vendita in questo periodo.",
+    "reports": {
+      "title": "Report",
+      "subtitle": "Vendite per prodotto, canale, sconto e paese, più clienti e passaggi del checkout.",
+      "report": "Report",
+      "back": "Panoramica",
+      "open_reports": "Tutti i report",
+      "types": {
+        "sales_by_product": "Vendite per prodotto",
+        "sales_by_variant": "Vendite per variante",
+        "sales_by_channel": "Vendite per canale",
+        "sales_by_discount": "Vendite per sconto",
+        "sales_by_country": "Vendite per paese",
+        "new_vs_returning": "Clienti nuovi e abituali",
+        "checkout_funnel": "Funnel del checkout"
+      },
+      "descriptions": {
+        "sales_by_product": "Unità vendute e vendite degli articoli per prodotto, prima degli sconti sull'ordine e della spedizione.",
+        "sales_by_variant": "Unità vendute e vendite degli articoli per taglia e colore.",
+        "sales_by_channel": "Ordini in base a da dove è arrivato il cliente: un annuncio, un link di campagna, un altro sito, una bozza d'ordine o direttamente.",
+        "sales_by_discount": "Ordini che hanno usato ciascuno sconto e quanto ha tolto.",
+        "sales_by_country": "Ordini per paese di consegna.",
+        "new_vs_returning": "Primi ordini confrontati con gli ordini di clienti che avevano già acquistato.",
+        "checkout_funnel": "Checkout iniziati, quanti sono arrivati a inserire un'email e quanti sono diventati ordini."
+      },
+      "first_column": {
+        "sales_by_product": "Prodotto",
+        "sales_by_variant": "Variante",
+        "sales_by_channel": "Canale",
+        "sales_by_discount": "Sconto",
+        "sales_by_country": "Paese",
+        "new_vs_returning": "Tipo di cliente",
+        "checkout_funnel": "Passaggio"
+      },
+      "columns": {
+        "quantity": "Unità vendute",
+        "orders": "Ordini",
+        "customers": "Clienti",
+        "sessions": "Checkout",
+        "sales": "Vendite",
+        "discounts": "Importo scontato",
+        "average_order": "Ordine medio",
+        "share": "Quota delle vendite",
+        "conversion": "Degli iniziati"
+      },
+      "channels": {
+        "direct": "Diretto",
+        "draft_orders": "Bozze d'ordine"
+      },
+      "customer_types": {
+        "new": "Nuovi clienti",
+        "returning": "Clienti abituali"
+      },
+      "funnel_steps": {
+        "started": "Checkout iniziato",
+        "contact": "Email inserita",
+        "completed": "Ordine effettuato"
+      },
+      "no_country": "Nessun indirizzo di consegna",
+      "total": "Totale",
+      "export": "Esporta CSV",
+      "export_filename": "report.csv",
+      "empty": "Niente da mostrare in questo periodo."
+    }
   },
   "refund": {
     "title": "Rimborso",

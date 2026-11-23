@@ -30,7 +30,12 @@ export const ADMIN_NAV = [
     ],
   },
   { key: "customers", path: "/customers", permission: "customers.view" },
-  { key: "analytics", path: "/analytics", permission: "analytics.view" },
+  {
+    key: "analytics",
+    path: "/analytics",
+    permission: "analytics.view",
+    children: [{ key: "reports", path: "/analytics/reports", permission: "analytics.view" }],
+  },
   // Marketing → Discounts and Campaigns.
   {
     key: "discounts",
@@ -76,4 +81,5 @@ export type AdminNavChildKey =
   | "import"
   | "pages"
   | "blog"
-  | "campaigns";
+  | "campaigns"
+  | "reports";

@@ -8,6 +8,12 @@ import { ORDER_ROW_FIELDS, toOrderRows, type OrderRecord } from "@repo/backend-p
 // PocketBase stores dates as "YYYY-MM-DD HH:MM:SS.sssZ"; filters compare in that format.
 const toPocketBaseDate = (iso: string) => iso.replace("T", " ");
 
+// The delivery country of an order's address JSON ("" when missing).
+function addressCountry(address: unknown): string {
+  if (typeof address !== "object" || address === null || !("country" in address)) return "";
+  return typeof address.country === "string" ? address.country.toUpperCase() : "";
+}
+
 export const reports: ReportsBackend = {
   async ordersSince(from) {
     const pb = await createAdminPocketBase();
@@ -84,8 +90,18 @@ export const reports: ReportsBackend = {
         from: toPocketBaseDate(from),
         to: toPocketBaseDate(to),
       }),
-      fields: "created_at,status,total,refunded_total,discount_total,discount_code,email",
+      fields:
+        "id,created_at,status,total,refunded_total,discount_total,discount_code,email,shipping_address,payment_method,attribution,applied_discounts",
     });
+    // Orders placed from a draft: the draft points at its order.
+    const drafts = await pb.collection("draft_orders").getFullList({
+      filter: pb.filter('order != "" && order.created_at >= {:from} && order.created_at < {:to}', {
+        from: toPocketBaseDate(from),
+        to: toPocketBaseDate(to),
+      }),
+      fields: "order",
+    });
+    const draft_orders = new Set(drafts.map((draft) => draft.order));
     return rows.map((row) => ({
       created_at: row.created_at,
       status: row.status,
@@ -94,6 +110,12 @@ export const reports: ReportsBackend = {
       discount_total: row.discount_total,
       discount_code: row.discount_code,
       email: row.email.toLowerCase(),
+      id: row.id,
+      country: addressCountry(row.shipping_address),
+      payment_method: row.payment_method,
+      attribution: row.attribution ?? null,
+      applied_discounts: row.applied_discounts ?? [],
+      is_draft: draft_orders.has(row.id),
     }));
   },
 
@@ -104,12 +126,16 @@ export const reports: ReportsBackend = {
         'order.created_at >= {:from} && order.created_at < {:to} && order.status != "cancelled" && order.status != "refunded" && order.deleted_at = ""',
         { from: toPocketBaseDate(from), to: toPocketBaseDate(to) },
       ),
-      fields: "product,title,quantity,line_total,expand.product.category",
+      fields: "order,product,variant,variant_label,sku,title,quantity,line_total,expand.product.category",
       expand: "product",
     });
     type WithProduct = (typeof rows)[number] & { expand?: { product?: { category?: string } } };
     return (rows as WithProduct[]).map((row) => ({
+      order_id: row.order,
       product: row.product,
+      variant_id: row.variant,
+      variant_label: row.variant_label,
+      sku: row.sku,
       title: row.title,
       category_id: row.expand?.product?.category ?? "",
       quantity: row.quantity,
@@ -141,10 +167,13 @@ export const reports: ReportsBackend = {
       from: toPocketBaseDate(from),
       to: toPocketBaseDate(to),
     });
-    const [started, completed] = await Promise.all([
+    const [started, with_contact, completed] = await Promise.all([
       pb.collection("checkout_sessions").getList(1, 1, { filter: range, fields: "id" }),
+      pb
+        .collection("checkout_sessions")
+        .getList(1, 1, { filter: `${range} && (contact_at != "" || status = "completed")`, fields: "id" }),
       pb.collection("checkout_sessions").getList(1, 1, { filter: `${range} && status = "completed"`, fields: "id" }),
     ]);
-    return { started: started.totalItems, completed: completed.totalItems };
+    return { started: started.totalItems, with_contact: with_contact.totalItems, completed: completed.totalItems };
   },
 };

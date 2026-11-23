@@ -7,6 +7,12 @@ import { toCount, type SqlContext } from "@repo/backend-sql/context";
 import { ORDER_ROW_COLUMNS, rowsQuery, toOrderRows } from "@repo/backend-sql/orders";
 import { iso, json } from "@repo/backend-sql/values";
 
+// The delivery country of an order's address JSON ("" when missing).
+function addressCountry(address: unknown): string {
+  if (typeof address !== "object" || address === null || !("country" in address)) return "";
+  return typeof address.country === "string" ? address.country.toUpperCase() : "";
+}
+
 export function createReports({ db }: SqlContext): ReportsBackend {
   return {
     async ordersSince(from) {
@@ -107,6 +113,15 @@ export function createReports({ db }: SqlContext): ReportsBackend {
           "orders.discount_total",
           "orders.discount_code_id",
           "orders.email",
+          "orders.id",
+          "orders.shipping_address",
+          "orders.payment_method",
+          "orders.attribution",
+          "orders.applied_discounts",
+          (eb) =>
+            eb
+              .exists(eb.selectFrom("draft_orders").select("draft_orders.id").whereRef("draft_orders.order_id", "=", "orders.id"))
+              .as("is_draft"),
         ])
         .where("orders.created_at", ">=", from)
         .where("orders.created_at", "<", to)
@@ -119,6 +134,12 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         discount_total: row.discount_total,
         discount_code: row.discount_code_id ?? "",
         email: row.email.toLowerCase(),
+        id: row.id,
+        country: addressCountry(json(row.shipping_address, null)),
+        payment_method: row.payment_method ?? "",
+        attribution: json(row.attribution, null),
+        applied_discounts: json(row.applied_discounts, []),
+        is_draft: Boolean(row.is_draft),
       }));
     },
 
@@ -128,7 +149,11 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         .innerJoin("orders", "orders.id", "order_items.order_id")
         .leftJoin("products", "products.id", "order_items.product_id")
         .select([
+          "order_items.order_id",
           "order_items.product_id",
+          "order_items.variant_id",
+          "order_items.variant_label",
+          "order_items.sku",
           "order_items.title",
           "order_items.quantity",
           "order_items.line_total",
@@ -140,7 +165,11 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         .where("orders.deleted_at", "is", null)
         .execute();
       return rows.map((row) => ({
+        order_id: row.order_id,
         product: row.product_id ?? "",
+        variant_id: row.variant_id ?? "",
+        variant_label: row.variant_label ?? "",
+        sku: row.sku ?? "",
         title: row.title,
         category_id: row.category_id ?? "",
         quantity: row.quantity,
@@ -174,7 +203,14 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         .execute();
       const started = rows.reduce((sum, row) => sum + Number(row.count), 0);
       const completed = Number(rows.find((row) => row.status === "completed")?.count ?? 0);
-      return { started, completed };
+      const contact = await db
+        .selectFrom("checkout_sessions")
+        .select((eb) => eb.fn.countAll().as("count"))
+        .where("created_at", ">=", from)
+        .where("created_at", "<", to)
+        .where((eb) => eb.or([eb("contact_at", "is not", null), eb("status", "=", "completed")]))
+        .executeTakeFirst();
+      return { started, with_contact: toCount(contact), completed };
     },
   };
 }

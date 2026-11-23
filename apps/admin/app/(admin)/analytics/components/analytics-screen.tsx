@@ -2,9 +2,11 @@
 
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { formatDay, RangePicker, rangeParams } from "./range-picker";
 import { bucketLabel, SalesChart } from "./sales-chart";
 import { SectionCard } from "@repo/admin-ui/components/detail-layout";
 import { Page } from "@repo/admin-ui/components/page";
@@ -12,7 +14,6 @@ import { getAnalytics } from "@repo/core/actions/analytics";
 import type { Locale } from "@repo/core/i18nConfig";
 import { errorText, unwrap } from "@repo/core/lib/action-result";
 import {
-  ANALYTICS_RANGES,
   analytics_filters_schema,
   changeRatio,
   type AnalyticsFilters,
@@ -21,11 +22,9 @@ import {
 import type { AdminDictionary } from "@repo/core/lib/i18n";
 import { localized } from "@repo/core/lib/localized";
 import { query_keys } from "@repo/core/lib/query-keys";
-import { formatCompactCurrency, formatCurrency, formatDate } from "@repo/core/lib/utils/format";
+import { formatCompactCurrency, formatCurrency } from "@repo/core/lib/utils/format";
 import { cn } from "@repo/ui/lib/utils";
 import { Button } from "@repo/ui/components/ui/button";
-import { Input } from "@repo/ui/components/ui/input";
-import { NativeSelect, NativeSelectOption } from "@repo/ui/components/ui/native-select";
 import { Skeleton } from "@repo/ui/components/ui/skeleton";
 
 type AnalyticsScreenProps = {
@@ -52,13 +51,7 @@ export function AnalyticsScreen({ lang, dictionary, errors }: AnalyticsScreenPro
   const locale = lang as Locale;
 
   function setFilters(next: AnalyticsFilters) {
-    const params = new URLSearchParams();
-    if (next.range !== "last_30") params.set("range", next.range);
-    if (next.range === "custom") {
-      if (next.from) params.set("from", next.from);
-      if (next.to) params.set("to", next.to);
-    }
-    const query = params.toString();
+    const query = rangeParams(next).toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }
 
@@ -76,43 +69,17 @@ export function AnalyticsScreen({ lang, dictionary, errors }: AnalyticsScreenPro
   ];
 
   const range_picker = (
-    <div className="flex flex-wrap items-end gap-2">
-      <NativeSelect
-        aria-label={dictionary.range}
-        value={filters.range}
-        onChange={(event) => {
-          const range = ANALYTICS_RANGES.find((item) => item === event.target.value) ?? "last_30";
-          setFilters({
-            range,
-            from: range === "custom" ? (data?.range.from_date ?? "") : "",
-            to: range === "custom" ? (data?.range.to_date ?? "") : "",
-          });
-        }}
-      >
-        {ANALYTICS_RANGES.map((range) => (
-          <NativeSelectOption key={range} value={range}>
-            {dictionary.ranges[range]}
-          </NativeSelectOption>
-        ))}
-      </NativeSelect>
-      {filters.range === "custom" && (
-        <>
-          <Input
-            type="date"
-            aria-label={dictionary.from}
-            value={filters.from}
-            className="h-9 w-40"
-            onChange={(event) => setFilters({ ...filters, from: event.target.value })}
-          />
-          <Input
-            type="date"
-            aria-label={dictionary.to}
-            value={filters.to}
-            className="h-9 w-40"
-            onChange={(event) => setFilters({ ...filters, to: event.target.value })}
-          />
-        </>
-      )}
+    <div className="flex flex-wrap items-center gap-2">
+      <RangePicker
+        filters={filters}
+        from_date={data?.range.from_date ?? ""}
+        to_date={data?.range.to_date ?? ""}
+        dictionary={dictionary}
+        onChange={setFilters}
+      />
+      <Button asChild variant="outline">
+        <Link href={reportsHref(filters)}>{dictionary.reports.open_reports}</Link>
+      </Button>
     </div>
   );
 
@@ -320,7 +287,8 @@ function BarList({
   );
 }
 
-// A calendar day ("2026-10-10") in the admin's language; noon UTC so no time zone moves it.
-function formatDay(day: string, lang: string): string {
-  return formatDate(`${day}T12:00:00Z`, lang, "UTC");
+// Reports keep the same date range.
+function reportsHref(filters: AnalyticsFilters): string {
+  const query = rangeParams(filters).toString();
+  return query ? `/analytics/reports?${query}` : "/analytics/reports";
 }

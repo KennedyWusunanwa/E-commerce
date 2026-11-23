@@ -12,6 +12,13 @@ import {
 } from "@repo/core/lib/analytics";
 import { authorize } from "@repo/core/lib/auth";
 import type { LocalizedText } from "@repo/core/lib/localized";
+import {
+  computeReport,
+  orderDiscounts,
+  report_filters_schema,
+  type ReportFilters,
+  type ReportTable,
+} from "@repo/core/lib/reports";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
 
 export type AnalyticsView = AnalyticsResult & {
@@ -68,5 +75,70 @@ export async function getAnalytics(input: Partial<AnalyticsFilters>): Promise<Ac
     });
   } catch (error) {
     return failFrom(error, "analytics", "getAnalytics");
+  }
+}
+
+export type AnalyticsReportView = ReportTable & {
+  currency: string;
+  time_zone: string;
+  from_date: string;
+  to_date: string;
+};
+
+const NO_CHECKOUTS = { started: 0, with_contact: 0, completed: 0 };
+
+// One report of Analytics → Reports. Each report fetches only what it needs.
+export async function getAnalyticsReport(input: Partial<ReportFilters>): Promise<ActionResult<AnalyticsReportView>> {
+  const auth = await authorize("analytics.view", "view an analytics report");
+  if (!auth.ok) return auth;
+  const filters = report_filters_schema.parse(input);
+  try {
+    const settings = await getSiteSettings();
+    const time_zone = settings.TIMEZONE;
+    const range = resolveRange(filters, time_zone);
+    const { reports, checkout } = getBackend();
+    const report = filters.report;
+    const needs_items = report === "sales_by_product" || report === "sales_by_variant";
+    const needs_orders = !needs_items && report !== "checkout_funnel";
+    const [orders, items, checkouts] = await Promise.all([
+      needs_orders ? reports.analyticsOrders(range.from, range.to) : [],
+      needs_items ? reports.analyticsItems(range.from, range.to) : [],
+      report === "checkout_funnel" ? reports.checkoutsBetween(range.from, range.to) : NO_CHECKOUTS,
+    ]);
+    const ordered_before =
+      report === "new_vs_returning"
+        ? await reports.emailsWithOrdersBefore(range.from, [
+            ...new Set(orders.map((order) => order.email).filter(Boolean)),
+          ])
+        : [];
+    // Labels for discounts saved before each order kept its own discount lines.
+    const code_ids =
+      report === "sales_by_discount"
+        ? [
+            ...new Set(
+              orders.flatMap((order) => orderDiscounts(order).filter((line) => !line.label).map((line) => line.id)),
+            ),
+          ]
+        : [];
+    const code_labels = Object.fromEntries(
+      await Promise.all(code_ids.map(async (id) => [id, (await checkout.getDiscountCode(id)) ?? ""] as const)),
+    );
+    const table = computeReport({
+      report,
+      orders,
+      items,
+      ordered_before: new Set(ordered_before),
+      checkouts,
+      code_labels,
+    });
+    return ok({
+      ...table,
+      currency: settings.CURRENCY,
+      time_zone,
+      from_date: range.from_date,
+      to_date: range.to_date,
+    });
+  } catch (error) {
+    return failFrom(error, "analytics", "getAnalyticsReport");
   }
 }

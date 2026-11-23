@@ -34,7 +34,8 @@
       "reviews": "Reviews",
       "content": "Content",
       "blog": "Blog posts",
-      "campaigns": "Campaigns"
+      "campaigns": "Campaigns",
+      "reports": "Reports"
     },
     "home": {
       "title": "Home",
@@ -2361,7 +2362,70 @@
     "sold": "{count} sold",
     "no_category": "No category",
     "code": "Code",
-    "empty": "No sales in this period."
+    "empty": "No sales in this period.",
+    "reports": {
+      "title": "Reports",
+      "subtitle": "Sales broken down by product, channel, discount and country, plus customers and checkout steps.",
+      "report": "Report",
+      "back": "Overview",
+      "open_reports": "All reports",
+      "types": {
+        "sales_by_product": "Sales by product",
+        "sales_by_variant": "Sales by variant",
+        "sales_by_channel": "Sales by channel",
+        "sales_by_discount": "Sales by discount",
+        "sales_by_country": "Sales by country",
+        "new_vs_returning": "New vs returning customers",
+        "checkout_funnel": "Checkout funnel"
+      },
+      "descriptions": {
+        "sales_by_product": "Units sold and item sales per product, before order discounts and shipping.",
+        "sales_by_variant": "Units sold and item sales per size and colour.",
+        "sales_by_channel": "Orders by where the customer came from: an ad, a campaign link, another site, a draft order or directly.",
+        "sales_by_discount": "Orders that used each discount and how much it took off.",
+        "sales_by_country": "Orders by delivery country.",
+        "new_vs_returning": "First orders compared with orders from customers who had ordered before.",
+        "checkout_funnel": "Checkouts started, how many got as far as an email address, and how many became orders."
+      },
+      "first_column": {
+        "sales_by_product": "Product",
+        "sales_by_variant": "Variant",
+        "sales_by_channel": "Channel",
+        "sales_by_discount": "Discount",
+        "sales_by_country": "Country",
+        "new_vs_returning": "Customer type",
+        "checkout_funnel": "Step"
+      },
+      "columns": {
+        "quantity": "Units sold",
+        "orders": "Orders",
+        "customers": "Customers",
+        "sessions": "Checkouts",
+        "sales": "Sales",
+        "discounts": "Discount amount",
+        "average_order": "Average order",
+        "share": "Share of sales",
+        "conversion": "Of started"
+      },
+      "channels": {
+        "direct": "Direct",
+        "draft_orders": "Draft orders"
+      },
+      "customer_types": {
+        "new": "New customers",
+        "returning": "Returning customers"
+      },
+      "funnel_steps": {
+        "started": "Checkout started",
+        "contact": "Email entered",
+        "completed": "Order placed"
+      },
+      "no_country": "No delivery address",
+      "total": "Total",
+      "export": "Export CSV",
+      "export_filename": "report.csv",
+      "empty": "Nothing to show for this period."
+    }
   },
   "refund": {
     "title": "Refund",

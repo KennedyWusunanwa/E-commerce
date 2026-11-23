@@ -15,6 +15,7 @@ import {
   PackageIcon,
   PaletteIcon,
   SendIcon,
+  TableIcon,
   ReceiptIcon,
   SettingsIcon,
   ShoppingCartIcon,
@@ -71,6 +72,7 @@ const NAV_ICONS: Record<AdminNavKey | AdminNavChildKey, LucideIcon> = {
   content: ImagesIcon,
   blog: NewspaperIcon,
   campaigns: SendIcon,
+  reports: TableIcon,
   settings: SettingsIcon,
 };
 

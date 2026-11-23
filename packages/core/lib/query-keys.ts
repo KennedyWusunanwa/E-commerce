@@ -5,6 +5,7 @@ import type { CustomerListFilters } from "@repo/core/lib/schemas/customers";
 import type { CampaignListFilters } from "@repo/core/lib/schemas/campaigns";
 import type { OrderListFilters } from "@repo/core/lib/schemas/orders";
 import type { AnalyticsFilters } from "@repo/core/lib/analytics";
+import type { ReportFilters } from "@repo/core/lib/reports";
 import type { AbandonedCheckoutFilters } from "@repo/core/lib/schemas/abandoned-checkouts";
 import type { GiftCardFilters } from "@repo/core/lib/schemas/gift-cards";
 import type { DiscountListFilters } from "@repo/core/lib/schemas/discounts";
@@ -60,6 +61,7 @@ export const query_keys = {
   gift_card: (id: string) => ["gift_cards", "one", id] as const,
   collection: (id: string) => ["collections", id] as const,
   analytics: (filters: AnalyticsFilters) => ["analytics", filters] as const,
+  analytics_report: (filters: ReportFilters) => ["analytics_report", filters] as const,
   notifications: ["notifications"] as const,
   email_log: (page: number) => ["email_log", page] as const,
   messaging: ["messaging"] as const,

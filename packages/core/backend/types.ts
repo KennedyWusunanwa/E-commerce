@@ -1308,8 +1308,8 @@ export type ReportsBackend = {
   analyticsItems(from: string, to: string): Promise<AnalyticsItem[]>;
   // Which of these emails (lower case) ordered before `before`.
   emailsWithOrdersBefore(before: string, emails: string[]): Promise<string[]>;
-  // Checkouts started in the range, and how many ended in an order.
-  checkoutsBetween(from: string, to: string): Promise<{ started: number; completed: number }>;
+  // Checkouts started in the range, how many got an email, and how many ended in an order.
+  checkoutsBetween(from: string, to: string): Promise<CheckoutCounts>;
 };
 
 export type AnalyticsOrder = {
@@ -1322,10 +1322,25 @@ export type AnalyticsOrder = {
   // Discount code id ("" = none).
   discount_code: string;
   email: string;
+  id: string;
+  // Delivery country (ISO code, "" = none) and payment method id.
+  country: string;
+  payment_method: string;
+  // Raw JSON as stored; lib/reports.ts parses them.
+  attribution: unknown;
+  applied_discounts: unknown;
+  // Placed from a draft order (Orders → Drafts).
+  is_draft: boolean;
 };
 
+export type CheckoutCounts = { started: number; with_contact: number; completed: number };
+
 export type AnalyticsItem = {
+  order_id: string;
   product: string;
+  variant_id: string;
+  variant_label: string;
+  sku: string;
   title: string;
   category_id: string;
   quantity: number;
