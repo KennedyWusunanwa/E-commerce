@@ -25,6 +25,14 @@ import { placeSessionOrder, viewPaymentMethod, type CheckoutPaymentMethod } from
 import { offersCustomerMessages } from "@repo/core/lib/schemas/messaging";
 import { computeTotals, type PricingDiscount, type Totals } from "@repo/core/lib/checkout/pricing";
 import { draftForSession, draftTotals } from "@repo/core/lib/draft-orders";
+import { convertDiscount, convertLines, sessionContext } from "@repo/core/lib/checkout/market-pricing";
+import {
+  baseContext,
+  convertAmount,
+  MARKET_COOKIE,
+  priceContextFor,
+  type PriceContext,
+} from "@repo/core/lib/schemas/markets";
 import { shippingRatesFor, taxRateFor } from "@repo/core/lib/shipping";
 import { sendOrderEmails } from "@repo/core/lib/email/order-emails";
 import { getDictionary, isLocale } from "@repo/core/lib/i18n";
@@ -67,6 +75,8 @@ export type CheckoutView = {
   id: string;
   locale: string;
   currency: string;
+  // 1 store-currency unit = exchange_rate units of `currency` (payment method fees are converted with it).
+  exchange_rate: number;
   email: string;
   lines: PricedLine[];
   totals: Totals;
@@ -97,6 +107,7 @@ export type CheckoutView = {
 export type CheckoutState = { status: "open"; checkout: CheckoutView } | { status: "completed" };
 
 // `country` is the delivery country ("" before it's known): it picks the zone's rates and tax.
+// `lines` are already in the context's currency (convertLines); every other amount is converted here.
 function totalsFor(
   settings: SiteSettings,
   lines: PricedLine[],
@@ -104,16 +115,30 @@ function totalsFor(
   method: PaymentMethodConfig | undefined,
   discounts: PricingDiscount[],
   country: string,
+  context: PriceContext,
 ): Totals {
+  const shipping_price = findShippingRateFor(settings, shipping_method, country)?.price;
   return computeTotals({
     lines,
-    shipping_price: findShippingRateFor(settings, shipping_method, country)?.price ?? null,
-    free_shipping_threshold: settings.FREE_SHIPPING_THRESHOLD,
-    discounts,
+    shipping_price: shipping_price === undefined ? null : convertAmount(shipping_price, context),
+    free_shipping_threshold: convertAmount(settings.FREE_SHIPPING_THRESHOLD, context),
+    discounts: discounts.map((discount) => convertDiscount(discount, context)),
     tax_rate: taxRateFor(settings, country),
     tax_included: settings.TAX_INCLUDED,
-    payment_fee: paymentFee(method),
+    payment_fee: convertAmount(paymentFee(method), context),
   });
+}
+
+// The market a checkout is priced in: the delivery country's, else the visitor's ("market" cookie,
+// Settings > Markets), else the store's country. No market = the store currency.
+async function marketContext(settings: SiteSettings, country: string): Promise<PriceContext> {
+  const visitor = (await cookies()).get(MARKET_COOKIE)?.value ?? "";
+  const chosen = country || (/^[A-Z]{2}$/.test(visitor) ? visitor : "") || settings.STORE_ADDRESS.country;
+  return priceContextFor(settings.MARKETS, settings.CURRENCY, chosen);
+}
+
+function sameContext(session: CheckoutSession, context: PriceContext): boolean {
+  return session.currency === context.currency && (session.exchange_rate || 1) === context.rate;
 }
 
 // Card payments have no fee; cash on delivery and manual methods may.
@@ -166,7 +191,10 @@ export async function createCheckoutSession(input: CreateCheckoutInput): Promise
     const methods = await checkoutPaymentMethods(settings);
     const country = settings.STORE_ADDRESS.country;
     const shipping_method = shippingRatesFor(settings, country)[0]?.id ?? "";
-    const totals = totalsFor(settings, priced.lines, shipping_method, methods[0], automatic, country);
+    // Priced in the visitor's market currency; the delivery country can change it later.
+    const context = await marketContext(settings, "");
+    const lines = convertLines(priced.lines, context);
+    const totals = totalsFor(settings, lines, shipping_method, methods[0], automatic, country, context);
 
     const attribution = await requestAttribution();
     const created = await getBackend().checkout.createSession({
@@ -174,9 +202,10 @@ export async function createCheckoutSession(input: CreateCheckoutInput): Promise
       user: user?.id ?? "",
       email: user?.email ?? "",
       locale: parsed.data.locale,
-      line_items: priced.lines,
+      line_items: lines,
       ...totalsFields(totals),
-      currency: settings.CURRENCY,
+      currency: context.currency,
+      exchange_rate: context.rate,
       shipping_method,
       payment_method: methods[0]?.id ?? "",
       discount_code: "",
@@ -214,22 +243,24 @@ export async function getCheckout(id: string): Promise<ActionResult<CheckoutStat
       : undefined;
     const country = default_address?.country || session.shipping_address?.country || settings.STORE_ADDRESS.country;
     const rates = shippingRatesFor(settings, country);
+    // Amounts the page shows besides the session's own (rates, threshold), in the session's currency.
+    const context = session.currency ? sessionContext(session) : baseContext(settings.CURRENCY);
+    const threshold = convertAmount(settings.FREE_SHIPPING_THRESHOLD, context);
 
     return ok({
       status: "open",
       checkout: {
         id: session.id,
         locale,
-        currency: session.currency || settings.CURRENCY,
+        currency: context.currency,
+        exchange_rate: context.rate,
         email: session.email || user?.email || "",
         lines: session.line_items,
         totals: {
           subtotal: session.subtotal,
           discount_total: session.discount_total,
           shipping_total: session.shipping_total,
-          is_free_shipping:
-            settings.FREE_SHIPPING_THRESHOLD > 0 &&
-            session.subtotal - session.discount_total >= settings.FREE_SHIPPING_THRESHOLD,
+          is_free_shipping: threshold > 0 && session.subtotal - session.discount_total >= threshold,
           cod_fee: session.cod_fee,
           tax_total: session.tax_total,
           total: session.total,
@@ -242,10 +273,10 @@ export async function getCheckout(id: string): Promise<ActionResult<CheckoutStat
           ? session.payment_method
           : (methods[0]?.id ?? ""),
         discount_code: discount_code ?? "",
-        shipping_rates: viewRates(rates, locale),
+        shipping_rates: viewRates(rates, locale, context),
         payment_methods: methods.map((method) => viewPaymentMethod(method, locale)),
         stripe_publishable_key: has_card ? settings.STRIPE_PUBLISHABLE_KEY : "",
-        free_shipping_threshold: settings.FREE_SHIPPING_THRESHOLD,
+        free_shipping_threshold: threshold,
         tax_included: settings.TAX_INCLUDED,
         tax_rate: taxRateFor(settings, country),
         store_country: settings.STORE_ADDRESS.country,
@@ -285,13 +316,17 @@ export type CheckoutQuote = {
   // The rates for the chosen country, and the method kept (the first one if the old one isn't offered).
   shipping_rates: CheckoutShippingRate[];
   shipping_method: string;
+  // The delivery country can move the checkout to another market: lines and currency come back too.
+  lines: PricedLine[];
+  currency: string;
+  exchange_rate: number;
 };
 
-function viewRates(rates: ShippingRate[], locale: string): CheckoutShippingRate[] {
+function viewRates(rates: ShippingRate[], locale: string, context: PriceContext): CheckoutShippingRate[] {
   return rates.map((rate) => ({
     id: rate.id,
     name: localized(rate.name, isLocale(locale) ? locale : "en") || rate.id,
-    price: rate.price,
+    price: convertAmount(rate.price, context),
     min_days: rate.min_days,
     max_days: rate.max_days,
   }));
@@ -318,32 +353,50 @@ export async function quoteCheckout(input: QuoteCheckoutInput): Promise<ActionRe
       : (rates[0]?.id ?? "");
 
     const draft = await draftForSession(session.id);
+    // Draft orders stay in the store currency; otherwise the delivery country picks the market.
+    const context = draft ? baseContext(settings.CURRENCY) : await marketContext(settings, country);
+    // Another market: re-price the items from the database in the new currency.
+    const lines = sameContext(session, context)
+      ? session.line_items
+      : convertLines(
+          (
+            await priceLines(
+              session.line_items.map((line) => ({ variant_id: line.variant_id, quantity: line.quantity })),
+              session.locale,
+            )
+          ).lines,
+          context,
+        );
     // One field for both: a code that isn't a discount may be a gift card.
     const typed = parsed.data.discount_code;
     const discount = draft ? null : await findDiscount(typed);
-    const typed_card = typed && !discount ? await findUsableGiftCard(typed, settings) : null;
+    const typed_card = typed && !discount ? await findUsableGiftCard(typed, context.currency) : null;
     const card =
       typed_card ??
-      (parsed.data.gift_card_code ? await findUsableGiftCard(parsed.data.gift_card_code, settings) : null);
+      (parsed.data.gift_card_code ? await findUsableGiftCard(parsed.data.gift_card_code, context.currency) : null);
     const kept_discount =
       typed_card && !draft
         ? await findDiscount((await getBackend().checkout.getDiscountCode(session.discount_code)) ?? "")
         : discount;
     const totals = draft
-      ? draftTotals(session.line_items, { ...draft, shipping_method }, settings, paymentFee(method), country)
+      ? draftTotals(lines, { ...draft, shipping_method }, settings, paymentFee(method), country)
       : totalsFor(
           settings,
-          session.line_items,
+          lines,
           shipping_method,
           method,
           candidates(kept_discount, await liveAutomaticDiscounts()),
           country,
+          context,
         );
     const gift = giftCardApplied(card, totals);
     const is_code_rejected = Boolean(typed) && !discount && !typed_card;
-    const is_gift_card_unusable = is_code_rejected && (await isUnusableGiftCard(typed, settings));
+    const is_gift_card_unusable = is_code_rejected && (await isUnusableGiftCard(typed, context.currency));
 
     await getBackend().checkout.updateSession(session_id, {
+      line_items: lines,
+      currency: context.currency,
+      exchange_rate: context.rate,
       shipping_method,
       payment_method,
       discount_code: kept_discount?.id ?? "",
@@ -357,8 +410,11 @@ export async function quoteCheckout(input: QuoteCheckoutInput): Promise<ActionRe
       gift_card: gift,
       is_discount_invalid: is_code_rejected && !is_gift_card_unusable,
       is_gift_card_unusable,
-      shipping_rates: viewRates(rates, session.locale),
+      shipping_rates: viewRates(rates, session.locale, context),
       shipping_method,
+      lines,
+      currency: context.currency,
+      exchange_rate: context.rate,
     });
   } catch (error) {
     return failFrom(error, "checkout", "quoteCheckout");
@@ -398,18 +454,21 @@ export async function completeCheckout(input: CompleteCheckoutInput): Promise<Ac
     // Re-price from the database: stock or prices may have changed since the session started.
     // A draft's invoice keeps the prices the staff agreed (stock is still checked by placeOrder).
     const draft = await draftForSession(session.id);
+    // The delivery country's market (draft orders stay in the store currency).
+    const context = draft ? baseContext(settings.CURRENCY) : await marketContext(settings, country);
     const priced: PricedCart = draft
       ? { lines: session.line_items, removed: [], adjusted: [] }
       : await priceLines(
           session.line_items.map((line) => ({ variant_id: line.variant_id, quantity: line.quantity })),
           locale,
         );
+    const lines = draft ? priced.lines : convertLines(priced.lines, context);
     const discount = draft ? null : await findDiscount(data.discount_code);
     if (!draft && data.discount_code && !discount) return fail("invalid_discount");
     if (discount && (await isDiscountUsedBy(discount, data.email))) return fail("discount_already_used");
     const totals = draft
       ? draftTotals(
-          priced.lines,
+          lines,
           { ...draft, shipping_method: data.shipping_method },
           settings,
           paymentFee(method),
@@ -417,24 +476,26 @@ export async function completeCheckout(input: CompleteCheckoutInput): Promise<Ac
         )
       : totalsFor(
           settings,
-          priced.lines,
+          lines,
           data.shipping_method,
           method,
           candidates(discount, await liveAutomaticDiscounts()),
           country,
+          context,
         );
+    const market_patch = { line_items: lines, currency: context.currency, exchange_rate: context.rate };
 
     if (priced.removed.length > 0 || priced.adjusted.length > 0 || priced.lines.length === 0) {
-      await checkout.updateSession(session.id, { line_items: priced.lines, ...totalsFields(totals) });
+      await checkout.updateSession(session.id, { ...market_patch, ...totalsFields(totals) });
       return fail("out_of_stock");
     }
     if (totals.total !== data.expected_total) {
-      await checkout.updateSession(session.id, { line_items: priced.lines, ...totalsFields(totals) });
+      await checkout.updateSession(session.id, { ...market_patch, ...totalsFields(totals) });
       return fail("checkout_updated");
     }
 
     // The gift card pays first; what's left goes to the chosen payment method.
-    const card = data.gift_card_code ? await findUsableGiftCard(data.gift_card_code, settings) : null;
+    const card = data.gift_card_code ? await findUsableGiftCard(data.gift_card_code, context.currency) : null;
     if (data.gift_card_code && !card) return fail("gift_card_unavailable");
     const gift = giftCardApplied(card, totals);
     const to_pay = totals.total - (gift?.amount ?? 0);
@@ -446,7 +507,7 @@ export async function completeCheckout(input: CompleteCheckoutInput): Promise<Ac
       user: draft ? session.user : (user?.id ?? ""),
       email: data.email,
       locale,
-      line_items: priced.lines,
+      ...market_patch,
       shipping_address: data.shipping_address,
       billing_address,
       shipping_method: data.shipping_method,

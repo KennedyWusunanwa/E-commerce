@@ -5,6 +5,7 @@ import { locale_code_schema, localized_text_schema } from "@repo/core/lib/locali
 import { ai_settings_schema, DEFAULT_AI_SETTINGS } from "@repo/core/lib/schemas/ai";
 import { COUNTRY_CODES } from "@repo/core/lib/locale/countries";
 import { hostname_schema } from "@repo/core/lib/schemas/domains";
+import { markets_schema } from "@repo/core/lib/schemas/markets";
 import { DEFAULT_MESSAGING, messaging_schema } from "@repo/core/lib/schemas/messaging";
 import { DEFAULT_NAVIGATION, navigation_schema } from "@repo/core/lib/schemas/navigation";
 import { DEFAULT_NOTIFICATIONS, DEFAULT_SMTP, notifications_schema, smtp_schema } from "@repo/core/lib/email/templates";
@@ -23,6 +24,8 @@ export type SettingCategory =
   | "storefront"
   | "contact"
   | "localization"
+  // Settings → Markets: countries that see and pay prices in their own currency.
+  | "markets"
   | "shipping"
   | "taxes"
   | "payments"
@@ -61,6 +64,7 @@ export type SettingInput =
   | "money"
   | "shipping_rates"
   | "shipping_zones"
+  | "markets"
   | "asset";
 
 type SettingDefinition<S extends z.ZodType> = {
@@ -258,6 +262,14 @@ export const SITE_SETTINGS = {
     default_value: DEFAULT_AI_SETTINGS,
     is_public: false,
     input: "json",
+  }),
+  // Public: the store converts prices on the visitor's device (lib/schemas/markets.ts).
+  MARKETS: setting({
+    category: "markets",
+    schema: markets_schema,
+    default_value: [],
+    is_public: true,
+    input: "markets",
   }),
   TIMEZONE: setting({
     category: "localization",

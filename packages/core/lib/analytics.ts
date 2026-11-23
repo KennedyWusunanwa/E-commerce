@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { AnalyticsItem, AnalyticsOrder } from "@repo/core/backend/types";
+import { toBaseAmount } from "@repo/core/lib/schemas/markets";
 import { fromZonedInput, toZonedInput } from "@repo/core/lib/utils/zoned-input";
 
 // Analytics (admin): date ranges in the store's time zone, compared with the period before.
@@ -248,4 +249,30 @@ export function computeAnalytics(input: {
 export function changeRatio(current: number, previous: number): number | null {
   if (previous === 0) return current === 0 ? 0 : null;
   return (current - previous) / previous;
+}
+
+// Orders in a market's currency (Settings → Markets) counted in the store currency: every analytics
+// number is computed after this, so totals across currencies add up.
+export function toBaseOrder(order: AnalyticsOrder): AnalyticsOrder {
+  const rate = order.exchange_rate || 1;
+  if (rate === 1) return order;
+  return {
+    ...order,
+    total: toBaseAmount(order.total, rate),
+    refunded_total: toBaseAmount(order.refunded_total, rate),
+    discount_total: toBaseAmount(order.discount_total, rate),
+    applied_discounts: Array.isArray(order.applied_discounts)
+      ? order.applied_discounts.map((line: unknown) =>
+          typeof line === "object" && line !== null && "amount" in line && typeof line.amount === "number"
+            ? { ...line, amount: toBaseAmount(line.amount, rate) }
+            : line,
+        )
+      : order.applied_discounts,
+    exchange_rate: 1,
+  };
+}
+
+export function toBaseItem<T extends { line_total: number; exchange_rate: number }>(item: T): T {
+  const rate = item.exchange_rate || 1;
+  return rate === 1 ? item : { ...item, line_total: toBaseAmount(item.line_total, rate), exchange_rate: 1 };
 }

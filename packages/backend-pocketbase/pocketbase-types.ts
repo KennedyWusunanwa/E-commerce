@@ -237,6 +237,7 @@ export type CheckoutSessionsRecord<Tapplied_discounts = unknown, Tattribution = 
 	discount_code?: RecordIdString
 	discount_total?: number
 	email?: string
+	exchange_rate?: number
 	expires_at?: IsoDateString
 	gift_card_amount?: number
 	gift_card_id?: string
@@ -615,6 +616,7 @@ export type OrdersRecord<Tapplied_discounts = unknown, Tattribution = unknown, T
 	discount_code?: RecordIdString
 	discount_total?: number
 	email: string
+	exchange_rate?: number
 	gift_card_total?: number
 	id: string
 	internal_note?: string

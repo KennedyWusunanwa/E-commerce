@@ -1,6 +1,6 @@
 import type { SettingCategory } from "@repo/core/lib/site-settings";
 
-export type SettingsSectionKey = "general" | "shipping" | "taxes" | "legal";
+export type SettingsSectionKey = "general" | "markets" | "shipping" | "taxes" | "legal";
 
 export type SettingsSection = { key: SettingsSectionKey; categories: readonly SettingCategory[] };
 
@@ -9,6 +9,7 @@ export type SettingsSection = { key: SettingsSectionKey; categories: readonly Se
 export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   // Languages and AI have their own screens.
   { key: "general", categories: ["general", "contact", "storefront", "localization"] },
+  { key: "markets", categories: ["markets"] },
   { key: "shipping", categories: ["shipping"] },
   { key: "taxes", categories: ["taxes"] },
   { key: "legal", categories: ["content"] },

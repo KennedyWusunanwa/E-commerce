@@ -2,6 +2,7 @@ import "server-only";
 
 import type { ReportsBackend } from "@repo/core/backend/types";
 import type { LocalizedText } from "@repo/core/lib/localized";
+import { toBaseAmount } from "@repo/core/lib/schemas/markets";
 import { createAdminPocketBase } from "@repo/backend-pocketbase/client";
 import { ORDER_ROW_FIELDS, toOrderRows, type OrderRecord } from "@repo/backend-pocketbase/orders";
 
@@ -17,10 +18,16 @@ function addressCountry(address: unknown): string {
 export const reports: ReportsBackend = {
   async ordersSince(from) {
     const pb = await createAdminPocketBase();
-    return pb.collection("orders").getFullList<OrderRecord>({
+    const rows = await pb.collection("orders").getFullList<OrderRecord>({
       filter: pb.filter('created_at >= {:from} && deleted_at = ""', { from: toPocketBaseDate(from) }),
-      fields: "created_at,status,total",
+      fields: "created_at,status,total,exchange_rate",
     });
+    return rows.map((row) => ({
+      created_at: row.created_at,
+      status: row.status,
+      total: row.total,
+      exchange_rate: row.exchange_rate || 1,
+    }));
   },
 
   async countOrdersWithStatus(statuses) {
@@ -37,9 +44,10 @@ export const reports: ReportsBackend = {
     const unpaid = await pb.collection("orders").getFullList({
       filter:
         'payment_method = "cash_on_delivery" && payment_status = "unpaid" && status != "cancelled" && status != "refunded" && deleted_at = ""',
-      fields: "total",
+      fields: "total,exchange_rate",
     });
-    return unpaid.reduce((sum, order) => sum + order.total, 0);
+    // Orders in a market's currency count in the store currency.
+    return unpaid.reduce((sum, order) => sum + toBaseAmount(order.total, order.exchange_rate || 1), 0);
   },
 
   async recentOrders(limit) {
@@ -55,13 +63,22 @@ export const reports: ReportsBackend = {
 
   async soldItemsSince(from) {
     const pb = await createAdminPocketBase();
-    return pb.collection("order_items").getFullList({
+    const rows = await pb.collection("order_items").getFullList({
       filter: pb.filter(
         'order.created_at >= {:from} && order.status != "cancelled" && order.status != "refunded" && order.deleted_at = ""',
         { from: toPocketBaseDate(from) },
       ),
-      fields: "product,title,quantity,line_total",
+      fields: "product,title,quantity,line_total,expand.order.exchange_rate",
+      expand: "order",
     });
+    type WithOrder = (typeof rows)[number] & { expand?: { order?: { exchange_rate?: number } } };
+    return (rows as WithOrder[]).map((row) => ({
+      product: row.product,
+      title: row.title,
+      quantity: row.quantity,
+      line_total: row.line_total,
+      exchange_rate: row.expand?.order?.exchange_rate || 1,
+    }));
   },
 
   async lowStock(threshold, limit) {
@@ -91,7 +108,7 @@ export const reports: ReportsBackend = {
         to: toPocketBaseDate(to),
       }),
       fields:
-        "id,created_at,status,total,refunded_total,discount_total,discount_code,email,shipping_address,payment_method,attribution,applied_discounts",
+        "id,created_at,status,total,refunded_total,discount_total,discount_code,email,shipping_address,payment_method,attribution,applied_discounts,exchange_rate",
     });
     // Orders placed from a draft: the draft points at its order.
     const drafts = await pb.collection("draft_orders").getFullList({
@@ -116,6 +133,7 @@ export const reports: ReportsBackend = {
       attribution: row.attribution ?? null,
       applied_discounts: row.applied_discounts ?? [],
       is_draft: draft_orders.has(row.id),
+      exchange_rate: row.exchange_rate || 1,
     }));
   },
 
@@ -126,10 +144,13 @@ export const reports: ReportsBackend = {
         'order.created_at >= {:from} && order.created_at < {:to} && order.status != "cancelled" && order.status != "refunded" && order.deleted_at = ""',
         { from: toPocketBaseDate(from), to: toPocketBaseDate(to) },
       ),
-      fields: "order,product,variant,variant_label,sku,title,quantity,line_total,expand.product.category",
-      expand: "product",
+      fields:
+        "order,product,variant,variant_label,sku,title,quantity,line_total,expand.product.category,expand.order.exchange_rate",
+      expand: "product,order",
     });
-    type WithProduct = (typeof rows)[number] & { expand?: { product?: { category?: string } } };
+    type WithProduct = (typeof rows)[number] & {
+      expand?: { product?: { category?: string }; order?: { exchange_rate?: number } };
+    };
     return (rows as WithProduct[]).map((row) => ({
       order_id: row.order,
       product: row.product,
@@ -140,6 +161,7 @@ export const reports: ReportsBackend = {
       category_id: row.expand?.product?.category ?? "",
       quantity: row.quantity,
       line_total: row.line_total,
+      exchange_rate: row.expand?.order?.exchange_rate || 1,
     }));
   },
 

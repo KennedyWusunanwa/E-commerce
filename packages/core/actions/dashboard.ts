@@ -1,5 +1,7 @@
 "use server";
 
+import { toBaseItem } from "@repo/core/lib/analytics";
+import { toBaseAmount } from "@repo/core/lib/schemas/markets";
 import { failFrom } from "@repo/core/backend/fail-from";
 import { getBackend } from "@repo/core/backend/index";
 import type { AdminOrderRow, ReportOrder } from "@repo/core/backend/types";
@@ -68,12 +70,15 @@ export async function getDashboardStats(input: string): Promise<ActionResult<Das
     const from = new Date(now - days * DAY_MS);
     const previous_from = new Date(now - 2 * days * DAY_MS);
 
+    // Sales in the store currency: orders in a market's currency are converted back with their rate.
     const [period_orders, to_fulfill, cod_to_collect, recent_orders, items, low_stock] = await Promise.all([
-      reports.ordersSince(previous_from.toISOString()),
+      reports
+        .ordersSince(previous_from.toISOString())
+        .then((list) => list.map((order) => ({ ...order, total: toBaseAmount(order.total, order.exchange_rate) }))),
       reports.countOrdersWithStatus(OPEN_STATUSES),
       reports.codToCollect(),
       reports.recentOrders(6),
-      reports.soldItemsSince(from.toISOString()),
+      reports.soldItemsSince(from.toISOString()).then((list) => list.map(toBaseItem)),
       reports.lowStock(settings.LOW_STOCK_THRESHOLD, 8),
     ]);
 

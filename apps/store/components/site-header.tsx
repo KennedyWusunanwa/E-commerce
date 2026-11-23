@@ -17,7 +17,6 @@ import { localized } from "@repo/core/lib/localized";
 import type { ThemeData } from "@repo/core/lib/schemas/theme";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
 import { getLiveTheme } from "@repo/core/lib/theme-server";
-import { formatCurrency } from "@repo/core/lib/utils/format";
 import { colorSchemeClass } from "@repo/core/themes/css";
 import { PREVIEW_SECTION_ATTRIBUTE } from "@repo/core/themes/preview";
 import { cn } from "@repo/ui/lib/utils";
@@ -77,13 +76,20 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
     .filter((message) => message.text);
   const free_shipping =
     settings.FREE_SHIPPING_THRESHOLD > 0
-      ? dictionary.store.announcement.free_shipping.replace(
-          "{amount}",
-          formatCurrency(settings.FREE_SHIPPING_THRESHOLD, settings.CURRENCY, lang),
-        )
+      ? dictionary.store.announcement.free_shipping
       : "";
   const messages: AnnouncementMessage[] =
-    custom_messages.length > 0 ? custom_messages : free_shipping ? [{ text: free_shipping, href: "" }] : [];
+    custom_messages.length > 0
+      ? custom_messages
+      : free_shipping
+        ? [
+            {
+              text: free_shipping,
+              href: "",
+              amount: { cents: settings.FREE_SHIPPING_THRESHOLD, currency: settings.CURRENCY, lang },
+            },
+          ]
+        : [];
   const show_announcement = !announcement_bar?.is_hidden && messages.length > 0;
   const { phone, email } = settings.SITE_CONTACT;
   const languages = (

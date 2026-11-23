@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import type { StoreVariant } from "@repo/core/actions/storefront";
-import { discountPercent, ProductPrice } from "@/components/storefront/product-price";
+import { discountPercent } from "@/components/storefront/discount-percent";
+import { ProductPrice } from "@/components/storefront/product-price";
 import { Button } from "@repo/ui/components/ui/button";
 import type { Dictionary } from "@repo/core/lib/i18n";
 import { compareSizes } from "@repo/core/lib/size-order";
 import { cn } from "@repo/ui/lib/utils";
-import { formatCurrency, formatPlural } from "@repo/core/lib/utils/format";
+import { formatPlural } from "@repo/core/lib/utils/format";
+import { useMarketPrices } from "@repo/core/providers/markets-provider";
 import { useCartDrawerStore } from "@repo/core/store/cart-drawer-store";
 import { MAX_LINE_QUANTITY, useCartStore } from "@repo/core/store/cart-store";
 import { trackAddToCart, trackProductView } from "@/components/tracking/purchase-tracker";
@@ -43,9 +45,16 @@ export function ProductPurchase({
   const addItem = useCartStore((state) => state.addItem);
   const cart_lines = useCartStore((state) => state.lines);
   const add_button = useRef<HTMLButtonElement>(null);
+  // Prices in the visitor's market currency (the variants carry store-currency prices).
+  const market = useMarketPrices(currency, lang);
   // One ViewContent per product page (the tags themselves wait for cookie consent).
   useEffect(() => {
-    trackProductView({ id: product_id, value: variants[0]?.price ?? 0, currency, title });
+    trackProductView({
+      id: product_id,
+      value: market.price(variants[0]?.price ?? 0),
+      currency: market.context.currency,
+      title,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per product, not per re-render
   }, [product_id]);
   const [is_bar_visible, setIsBarVisible] = useState(false);
@@ -133,7 +142,13 @@ export function ProductPurchase({
     }
     const added = Math.min(quantity, max_quantity);
     addItem(selected.id, added, selected.stock);
-    trackAddToCart({ id: product_id, value: selected.price, currency, title, quantity: added });
+    trackAddToCart({
+      id: product_id,
+      value: market.price(selected.price),
+      currency: market.context.currency,
+      title,
+      quantity: added,
+    });
     setQuantity(1);
     // Open the slide-in cart drawer (audit X7) instead of a transient toast.
     openCartDrawer();
@@ -158,7 +173,7 @@ export function ProductPurchase({
         />
         {discount > 0 && (
           <span className="bg-destructive/10 text-destructive rounded-full px-2.5 py-1 text-xs font-semibold">
-            {dictionary.save.replace("{amount}", formatCurrency(compare_at_price - display_price, currency, lang))}
+            {dictionary.save.replace("{amount}", market.format(market.price(compare_at_price) - market.price(display_price)))}
           </span>
         )}
       </div>
@@ -313,7 +328,7 @@ export function ProductPurchase({
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{title}</p>
             <p className="text-muted-foreground text-sm tabular-nums">
-              {formatCurrency(display_price, currency, lang)}
+              {market.format(market.price(display_price))}
             </p>
           </div>
           <Button

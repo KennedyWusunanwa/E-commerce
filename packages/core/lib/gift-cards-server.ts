@@ -7,30 +7,29 @@ import { buildOrderEmail } from "@repo/core/lib/email/order-emails";
 import { sendEmail } from "@repo/core/lib/email/transport";
 import { generateGiftCardCode, giftCardStatus, normalizeGiftCardCode } from "@repo/core/lib/schemas/gift-cards";
 import { reportError } from "@repo/core/lib/server-log";
-import type { SiteSettings } from "@repo/core/lib/site-settings";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
 import { formatCurrency, formatDate } from "@repo/core/lib/utils/format";
 
 // Gift cards bought in the store last a year (Shopify's default; staff-issued ones choose).
 const PURCHASED_VALIDITY_DAYS = 365;
 
-// A card that can pay now: active, not expired, money left, same currency as the store.
-export async function findUsableGiftCard(code: string, settings: SiteSettings): Promise<GiftCard | null> {
+// A card that can pay now: active, not expired, money left, same currency as the checkout.
+export async function findUsableGiftCard(code: string, currency: string): Promise<GiftCard | null> {
   const normalized = normalizeGiftCardCode(code);
   if (normalized.length < 8) return null;
   const card = await getBackend().gift_cards.findByCode(normalized);
   if (!card || giftCardStatus(card) !== "active") return null;
-  if (card.currency && card.currency !== settings.CURRENCY) return null;
+  if (card.currency && card.currency !== currency) return null;
   return card;
 }
 
 // A code that is a gift card, but used up, expired, switched off or in another currency (so the
 // checkout can say so instead of "invalid code").
-export async function isUnusableGiftCard(code: string, settings: SiteSettings): Promise<boolean> {
+export async function isUnusableGiftCard(code: string, currency: string): Promise<boolean> {
   const normalized = normalizeGiftCardCode(code);
   if (normalized.length < 8) return false;
   const card = await getBackend().gift_cards.findByCode(normalized);
-  return Boolean(card) && !(await findUsableGiftCard(code, settings));
+  return Boolean(card) && !(await findUsableGiftCard(code, currency));
 }
 
 // A new card with a fresh code (a clash with an existing code is retried).

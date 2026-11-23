@@ -13,6 +13,7 @@ import { storeLocales } from "@repo/core/lib/languages";
 import { getDictionary, isLocale } from "@repo/core/lib/i18n";
 import { getSiteSetting } from "@repo/core/lib/site-settings-server";
 import { CartHydrator } from "@repo/core/providers/cart-hydrator";
+import { MarketsProvider } from "@repo/core/providers/markets-provider";
 import { WishlistSync } from "@repo/core/providers/wishlist-sync";
 import { QueryProvider } from "@repo/core/providers/query-provider";
 import { ThemeProvider } from "@repo/core/providers/theme-provider";
@@ -34,11 +35,13 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const [dictionary, is_maintenance, tracking, languages] = await Promise.all([
+  const [dictionary, is_maintenance, tracking, languages, markets, currency] = await Promise.all([
     getDictionary(lang),
     getSiteSetting("MAINTENANCE_MODE"),
     getSiteSetting("TRACKING"),
     getSiteSetting("LANGUAGES"),
+    getSiteSetting("MARKETS"),
+    getSiteSetting("CURRENCY"),
   ]);
   // Any language the store has (unpublished ones can be previewed by address).
   if (!storeLocales(languages).includes(lang)) notFound();
@@ -48,17 +51,21 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
       <body className="bg-background text-foreground flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <QueryProvider>
-            {is_maintenance && (
-              <div role="status" className="bg-primary text-primary-foreground px-4 py-2 text-center text-sm">
-                {dictionary.maintenance.notice}
-              </div>
-            )}
-            {children}
-            <CartHydrator />
-            <WishlistSync />
-            <TrackingScripts tracking={tracking} />
-            <CookieConsent lang={lang} dictionary={dictionary.cookie_consent} />
-            <Toaster richColors position="top-center" />
+            {/* Markets are public settings: every visitor gets the same page and the prices are
+                converted on their device (the "market" cookie). */}
+            <MarketsProvider markets={markets} base_currency={currency}>
+              {is_maintenance && (
+                <div role="status" className="bg-primary text-primary-foreground px-4 py-2 text-center text-sm">
+                  {dictionary.maintenance.notice}
+                </div>
+              )}
+              {children}
+              <CartHydrator />
+              <WishlistSync />
+              <TrackingScripts tracking={tracking} />
+              <CookieConsent lang={lang} dictionary={dictionary.cookie_consent} />
+              <Toaster richColors position="top-center" />
+            </MarketsProvider>
           </QueryProvider>
         </ThemeProvider>
       </body>

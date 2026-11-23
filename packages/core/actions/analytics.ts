@@ -7,6 +7,8 @@ import {
   analytics_filters_schema,
   computeAnalytics,
   resolveRange,
+  toBaseItem,
+  toBaseOrder,
   type AnalyticsFilters,
   type AnalyticsResult,
 } from "@repo/core/lib/analytics";
@@ -37,10 +39,11 @@ export async function getAnalytics(input: Partial<AnalyticsFilters>): Promise<Ac
     const time_zone = settings.TIMEZONE;
     const range = resolveRange(filters, time_zone);
     const { reports, catalog, checkout } = getBackend();
+    // Everything in the store currency (orders in a market's currency are converted back).
     const [orders, previous_orders, items, checkouts, previous_checkouts, categories] = await Promise.all([
-      reports.analyticsOrders(range.from, range.to),
-      reports.analyticsOrders(range.previous_from, range.previous_to),
-      reports.analyticsItems(range.from, range.to),
+      reports.analyticsOrders(range.from, range.to).then((list) => list.map(toBaseOrder)),
+      reports.analyticsOrders(range.previous_from, range.previous_to).then((list) => list.map(toBaseOrder)),
+      reports.analyticsItems(range.from, range.to).then((list) => list.map(toBaseItem)),
       reports.checkoutsBetween(range.from, range.to),
       reports.checkoutsBetween(range.previous_from, range.previous_to),
       catalog.listCategories(),
@@ -101,8 +104,9 @@ export async function getAnalyticsReport(input: Partial<ReportFilters>): Promise
     const needs_items = report === "sales_by_product" || report === "sales_by_variant";
     const needs_orders = !needs_items && report !== "checkout_funnel";
     const [orders, items, checkouts] = await Promise.all([
-      needs_orders ? reports.analyticsOrders(range.from, range.to) : [],
-      needs_items ? reports.analyticsItems(range.from, range.to) : [],
+      // In the store currency (orders in a market's currency are converted back).
+      needs_orders ? reports.analyticsOrders(range.from, range.to).then((list) => list.map(toBaseOrder)) : [],
+      needs_items ? reports.analyticsItems(range.from, range.to).then((list) => list.map(toBaseItem)) : [],
       report === "checkout_funnel" ? reports.checkoutsBetween(range.from, range.to) : NO_CHECKOUTS,
     ]);
     const ordered_before =

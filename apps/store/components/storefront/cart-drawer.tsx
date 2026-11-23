@@ -16,7 +16,7 @@ import { LOCALES, type Locale } from "@repo/core/i18nConfig";
 import { errorText } from "@repo/core/lib/action-result";
 import { freeShippingRemaining } from "@repo/core/lib/checkout/pricing";
 import type { Dictionary } from "@repo/core/lib/i18n";
-import { formatCurrency } from "@repo/core/lib/utils/format";
+import { useMarketPrices } from "@repo/core/providers/markets-provider";
 import { useCartDrawerStore } from "@repo/core/store/cart-drawer-store";
 import { MAX_LINE_QUANTITY, useCartStore } from "@repo/core/store/cart-store";
 
@@ -50,11 +50,18 @@ export function CartDrawer({
   const locale: Locale = (LOCALES as readonly string[]).includes(lang) ? (lang as Locale) : LOCALES[0];
   const priced = useCartLines(lines, locale, is_hydrated);
   const create_checkout = useCreateCheckout();
-  const money = (cents: number) => formatCurrency(cents, currency, lang);
+  // Lines are priced in the store currency; the drawer shows the visitor's market currency.
+  const market = useMarketPrices(currency, lang);
+  const money = market.format;
+  const threshold = market.amount(free_shipping_threshold);
 
-  const items = priced.data?.lines ?? [];
+  const items = (priced.data?.lines ?? []).map((line) => ({
+    ...line,
+    unit_price: market.price(line.unit_price),
+    line_total: market.price(line.unit_price) * line.quantity,
+  }));
   const subtotal = items.reduce((sum, line) => sum + line.line_total, 0);
-  const remaining = freeShippingRemaining(subtotal, free_shipping_threshold);
+  const remaining = freeShippingRemaining(subtotal, threshold);
 
   function onCheckout() {
     create_checkout.mutate(
@@ -170,7 +177,7 @@ export function CartDrawer({
             </ul>
 
             <div className="border-t p-4">
-              {free_shipping_threshold > 0 && remaining > 0 && (
+              {threshold > 0 && remaining > 0 && (
                 <p className="text-muted-foreground mb-3 text-sm">
                   {dictionary.free_shipping_progress.replace("{amount}", money(remaining))}
                 </p>

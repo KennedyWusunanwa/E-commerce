@@ -74,18 +74,22 @@ const IP_LOOKUP_TIMEOUT_MS = 1500;
 const IP_CACHE_MAX = 5000;
 const ip_country_cache = new Map<string, string>();
 
+// `country` is the visitor's country when the caller already knows it; `market_locale` is the
+// language of the visitor's market (Settings → Markets), tried first.
 export async function detectLocale(
   request: NextRequest,
   fallback: Locale,
   available: readonly Locale[],
+  known?: { country: string; market_locale: string },
 ): Promise<Locale> {
-  const country = await visitorCountry(request);
+  if (known?.market_locale && available.includes(known.market_locale)) return known.market_locale;
+  const country = known ? known.country : await visitorCountry(request);
   const country_locale = country ? COUNTRY_LOCALES[country] : undefined;
   if (country_locale && available.includes(country_locale)) return country_locale;
   return browserLocale(request.headers.get("accept-language"), available) ?? fallback;
 }
 
-async function visitorCountry(request: NextRequest): Promise<string> {
+export async function visitorCountry(request: NextRequest): Promise<string> {
   for (const name of COUNTRY_HEADERS) {
     const value = request.headers.get(name)?.trim().toUpperCase();
     // "XX" / "T1" are Cloudflare's unknown / Tor values.

@@ -113,7 +113,8 @@
       "payments": "Pagamenti",
       "content": "Pagine",
       "storefront": "Negozio",
-      "domains": "Domini"
+      "domains": "Domini",
+      "markets": "Mercati"
     },
     "sections": {
       "general": "Dati del negozio",
@@ -133,7 +134,8 @@
       "api_keys": "Chiavi API",
       "ai": "IA",
       "sms": "SMS e WhatsApp",
-      "custom_data": "Dati personalizzati"
+      "custom_data": "Dati personalizzati",
+      "markets": "Mercati"
     },
     "saved_all": "Impostazioni salvate.",
     "assets": {
@@ -310,6 +312,10 @@
       "messaging": {
         "label": "SMS e WhatsApp",
         "description": "Si modifica in Impostazioni → SMS e WhatsApp."
+      },
+      "markets": {
+        "label": "Mercati",
+        "description": "Paesi che vedono e pagano i prezzi nella propria valuta. I prezzi restano nella valuta del negozio e vengono convertiti con il tuo tasso di cambio; altrove si usa la valuta del negozio."
       }
     },
     "groups": {
@@ -334,6 +340,31 @@
       "tax_hint": "Vuoto = l'aliquota predefinita (Impostazioni → Tasse).",
       "rates": "Tariffe di questa zona",
       "add": "Aggiungi zona"
+    },
+    "markets": {
+      "empty": "Nessun mercato: tutti i paesi vedono e pagano in {currency}.",
+      "market_legend": "Mercato {number}",
+      "active": "Attivo",
+      "remove": "Rimuovi mercato",
+      "name": "Nome",
+      "countries": "Paesi",
+      "search_countries": "Aggiungi paesi: scrivi un nome",
+      "remove_country": "Rimuovi {name}",
+      "in_other_market": "in un altro mercato",
+      "currency": "Valuta",
+      "rate": "Tasso di cambio (1 {base} = ? {currency})",
+      "rounding": "Arrotondamento dei prezzi",
+      "roundings": {
+        "none": "Nessun arrotondamento",
+        "whole": "All'importo intero superiore",
+        "99": "Fino a ,99",
+        "95": "Fino a ,95"
+      },
+      "example": "{base} diventa {converted}. Spedizione, commissioni e sconti sono convertiti esatti.",
+      "language": "Lingua",
+      "language_auto": "Rileva come sempre",
+      "language_hint": "Per chi visita per la prima volta da questi paesi e non ha scelto una lingua.",
+      "add": "Aggiungi mercato"
     }
   },
   "permissions": {

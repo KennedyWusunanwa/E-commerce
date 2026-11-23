@@ -37,6 +37,7 @@ export function orderFromSession(
     payment_status: payment.status,
     payment_method: session.payment_method || "manual",
     currency: session.currency || settings.CURRENCY,
+    exchange_rate: session.exchange_rate || 1,
     subtotal: session.subtotal,
     discount_total: session.discount_total,
     shipping_total: session.shipping_total,

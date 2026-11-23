@@ -3,11 +3,13 @@ import Link from "next/link";
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { NewsletterForm } from "@/components/sections/newsletter-form";
 import { sectionHref } from "@/components/sections/section-link";
+import { CountryPicker } from "@/components/storefront/country-picker";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
 import { CookieSettingsButton } from "@/components/tracking/cookie-consent";
 import type { Locale } from "@repo/core/i18nConfig";
 import { getDictionary } from "@repo/core/lib/i18n";
-import { countryName } from "@repo/core/lib/locale/countries";
+import { countryName, countryOptions } from "@repo/core/lib/locale/countries";
+import { marketForCountry } from "@repo/core/lib/schemas/markets";
 import { publishedLocales } from "@repo/core/lib/languages";
 import { languageOptions } from "@repo/core/lib/locale/language-options";
 import { localized } from "@repo/core/lib/localized";
@@ -176,6 +178,16 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
               </span>
             )}
             <CookieSettingsButton label={text.cookie_settings} />
+            {settings.MARKETS.some((market) => market.is_active) && (
+              <CountryPicker
+                label={text.country}
+                options={countryOptions(lang).map((country) => ({
+                  code: country.code,
+                  name: country.name,
+                  currency: marketForCountry(settings.MARKETS, country.code)?.currency ?? settings.CURRENCY,
+                }))}
+              />
+            )}
             <LanguageSwitcher
               lang={lang}
               label={text.language}

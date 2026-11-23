@@ -968,6 +968,8 @@ export type CheckoutSession = CheckoutTotalsFields & {
   locale: string;
   line_items: PricedLine[];
   currency: string;
+  // 1 store-currency unit = exchange_rate units of `currency` (Settings → Markets; 1 = no market).
+  exchange_rate: number;
   shipping_method: string;
   payment_method: PaymentMethod | "";
   // Discount code id ("" = none).
@@ -999,6 +1001,7 @@ export type NewOrder = CheckoutTotalsFields & {
   payment_status: PaymentStatus;
   payment_method: PaymentMethod;
   currency: string;
+  exchange_rate: number;
   discount_code: string;
   shipping_address: AddressFields;
   billing_address: AddressFields | null;
@@ -1278,8 +1281,9 @@ export type OrdersBackend = {
 
 // ---------- Reports (admin home) ----------
 
-export type ReportOrder = { created_at: string; status: OrderStatus; total: number };
-export type SoldItem = { product: string; title: string; quantity: number; line_total: number };
+// Amounts are in the order's own currency; exchange_rate (1 = the store currency) converts them back.
+export type ReportOrder = { created_at: string; status: OrderStatus; total: number; exchange_rate: number };
+export type SoldItem = { product: string; title: string; quantity: number; line_total: number; exchange_rate: number };
 export type LowStockVariant = {
   variant_id: string;
   product_id: string;
@@ -1294,7 +1298,7 @@ export type ReportsBackend = {
   // Orders created at or after `from` (ISO), not deleted.
   ordersSince(from: string): Promise<ReportOrder[]>;
   countOrdersWithStatus(statuses: readonly OrderStatus[]): Promise<number>;
-  // Unpaid cash-on-delivery orders that are still going ahead.
+  // Unpaid cash-on-delivery orders that are still going ahead, in the store currency.
   codToCollect(): Promise<number>;
   recentOrders(limit: number): Promise<AdminOrderRow[]>;
   // Items of orders since `from` that weren't cancelled or refunded.
@@ -1331,6 +1335,8 @@ export type AnalyticsOrder = {
   applied_discounts: unknown;
   // Placed from a draft order (Orders → Drafts).
   is_draft: boolean;
+  // Amounts are in the order's currency: 1 store-currency unit = exchange_rate of it.
+  exchange_rate: number;
 };
 
 export type CheckoutCounts = { started: number; with_contact: number; completed: number };
@@ -1345,6 +1351,8 @@ export type AnalyticsItem = {
   category_id: string;
   quantity: number;
   line_total: number;
+  // The order's rate (line_total is in the order's currency).
+  exchange_rate: number;
 };
 
 // ---------- Customers admin ----------
@@ -1366,6 +1374,8 @@ export type CustomerOrderRecord = {
   locale: string;
   total: number;
   currency: string;
+  // 1 store-currency unit = exchange_rate units of `currency`.
+  exchange_rate: number;
   status: OrderStatus;
   created_at: string;
   shipping_address: AddressFields | null;

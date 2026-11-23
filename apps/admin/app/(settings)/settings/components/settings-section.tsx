@@ -1,5 +1,6 @@
 "use client";
 
+import { isMarketCurrency } from "@repo/core/lib/schemas/markets";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -104,6 +105,8 @@ export function SettingsSection({
             const select_options =
               entry.input === "currency"
                 ? options.currencies
+                : entry.input === "markets"
+                  ? options.currencies.filter((option) => isMarketCurrency(option.value))
                 : entry.input === "timezone"
                   ? options.timezones
                   : entry.input === "locale"

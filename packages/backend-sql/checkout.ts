@@ -34,6 +34,7 @@ function toSession(row: SessionRow): CheckoutSession {
     locale: String(row.locale ?? ""),
     line_items: json<PricedLine[]>(row.line_items, []),
     currency: String(row.currency ?? ""),
+    exchange_rate: Number(row.exchange_rate) || 1,
     subtotal: Number(row.subtotal),
     discount_total: Number(row.discount_total),
     shipping_total: Number(row.shipping_total),

@@ -120,6 +120,8 @@ export type DiscountCodesTable = Timestamps & {
 };
 type TotalsColumns = {
   currency: Text;
+  // 1 store-currency unit = exchange_rate units of `currency` (Settings → Markets).
+  exchange_rate: Generated<number>;
   applied_discounts: Json;
   subtotal: Int;
   discount_total: Int;

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { sql } from "kysely";
+
 import type { ReportsBackend } from "@repo/core/backend/types";
 import type { LocalizedText } from "@repo/core/lib/localized";
 import type { OrderStatus } from "@repo/core/lib/orders";
@@ -17,13 +19,14 @@ export function createReports({ db }: SqlContext): ReportsBackend {
   return {
     async ordersSince(from) {
       const rows = await rowsQuery(db)
-        .select(["orders.created_at", "orders.status", "orders.total"])
+        .select(["orders.created_at", "orders.status", "orders.total", "orders.exchange_rate"])
         .where("orders.created_at", ">=", from)
         .execute();
       return rows.map((row) => ({
         created_at: iso(row.created_at),
         status: row.status as OrderStatus,
         total: row.total,
+        exchange_rate: Number(row.exchange_rate) || 1,
       }));
     },
 
@@ -38,12 +41,13 @@ export function createReports({ db }: SqlContext): ReportsBackend {
 
     async codToCollect() {
       const row = await rowsQuery(db)
-        .select((eb) => eb.fn.sum("orders.total").as("total"))
+        // Orders in a market's currency count in the store currency.
+        .select(sql<number>`sum(orders.total / orders.exchange_rate)`.as("total"))
         .where("orders.payment_method", "=", "cash_on_delivery")
         .where("orders.payment_status", "=", "unpaid")
         .where("orders.status", "not in", ["cancelled", "refunded"])
         .executeTakeFirst();
-      return Number(row?.total ?? 0);
+      return Math.round(Number(row?.total ?? 0));
     },
 
     async recentOrders(limit) {
@@ -61,7 +65,13 @@ export function createReports({ db }: SqlContext): ReportsBackend {
       const rows = await db
         .selectFrom("order_items")
         .innerJoin("orders", "orders.id", "order_items.order_id")
-        .select(["order_items.product_id", "order_items.title", "order_items.quantity", "order_items.line_total"])
+        .select([
+          "order_items.product_id",
+          "order_items.title",
+          "order_items.quantity",
+          "order_items.line_total",
+          "orders.exchange_rate",
+        ])
         .where("orders.created_at", ">=", from)
         .where("orders.status", "not in", ["cancelled", "refunded"])
         .where("orders.deleted_at", "is", null)
@@ -71,6 +81,7 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         title: row.title,
         quantity: row.quantity,
         line_total: row.line_total,
+        exchange_rate: Number(row.exchange_rate) || 1,
       }));
     },
 
@@ -118,6 +129,7 @@ export function createReports({ db }: SqlContext): ReportsBackend {
           "orders.payment_method",
           "orders.attribution",
           "orders.applied_discounts",
+          "orders.exchange_rate",
           (eb) =>
             eb
               .exists(eb.selectFrom("draft_orders").select("draft_orders.id").whereRef("draft_orders.order_id", "=", "orders.id"))
@@ -140,6 +152,7 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         attribution: json(row.attribution, null),
         applied_discounts: json(row.applied_discounts, []),
         is_draft: Boolean(row.is_draft),
+        exchange_rate: Number(row.exchange_rate) || 1,
       }));
     },
 
@@ -158,6 +171,7 @@ export function createReports({ db }: SqlContext): ReportsBackend {
           "order_items.quantity",
           "order_items.line_total",
           "products.category_id",
+          "orders.exchange_rate",
         ])
         .where("orders.created_at", ">=", from)
         .where("orders.created_at", "<", to)
@@ -174,6 +188,7 @@ export function createReports({ db }: SqlContext): ReportsBackend {
         category_id: row.category_id ?? "",
         quantity: row.quantity,
         line_total: row.line_total,
+        exchange_rate: Number(row.exchange_rate) || 1,
       }));
     },
 

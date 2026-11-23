@@ -4,9 +4,11 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { MarketText, type MarketTextAmount } from "@/components/storefront/product-price";
 import { cn } from "@repo/ui/lib/utils";
 
-export type AnnouncementMessage = { text: string; href: string };
+// `text` may hold "{amount}" (the free-shipping line): filled in the visitor's currency.
+export type AnnouncementMessage = { text: string; href: string; amount?: MarketTextAmount };
 
 type AnnouncementBarProps = {
   messages: AnnouncementMessage[];
@@ -55,10 +57,10 @@ export function AnnouncementBar({ messages, autoplay_seconds, className, labels 
         <p aria-live={autoplay_seconds === 0 ? "polite" : "off"} className="min-w-0 flex-1 truncate text-center">
           {current.href ? (
             <Link href={current.href} className="underline-offset-4 hover:underline">
-              {current.text}
+              <MarketText text={current.text} amount={current.amount} />
             </Link>
           ) : (
-            current.text
+            <MarketText text={current.text} amount={current.amount} />
           )}
         </p>
         {count > 1 && (

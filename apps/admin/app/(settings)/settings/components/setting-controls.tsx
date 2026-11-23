@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { SelectOption } from "../options";
 import { AssetInput } from "./asset-input";
 import { ShippingRatesEditor } from "./shipping-rates-editor";
+import { MarketsEditor } from "./markets-editor";
 import { ShippingZonesEditor } from "./shipping-zones-editor";
 import { MoneyInput } from "@repo/admin-ui/components/money-input";
 import { Field, FieldLabel } from "@repo/ui/components/ui/field";
@@ -255,6 +256,21 @@ export function SettingControl(props: SettingControlProps) {
           currency={props.currency}
           dictionary={props.dictionary.shipping_zones}
           rates_dictionary={props.dictionary.shipping_rates}
+        />
+      );
+
+    case "markets":
+      return (
+        <MarketsEditor
+          value={value}
+          onChange={onChange}
+          is_disabled={is_disabled}
+          locales={props.locales}
+          countries={props.countries}
+          currencies={props.select_options}
+          currency={props.currency}
+          lang={props.lang}
+          dictionary={props.dictionary.markets}
         />
       );
 

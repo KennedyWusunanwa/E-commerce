@@ -113,7 +113,8 @@
       "payments": "Payments",
       "content": "Pages",
       "storefront": "Storefront",
-      "domains": "Domains"
+      "domains": "Domains",
+      "markets": "Markets"
     },
     "sections": {
       "general": "Store details",
@@ -133,7 +134,8 @@
       "api_keys": "API keys",
       "ai": "AI",
       "sms": "SMS & WhatsApp",
-      "custom_data": "Custom data"
+      "custom_data": "Custom data",
+      "markets": "Markets"
     },
     "saved_all": "Settings saved.",
     "assets": {
@@ -310,6 +312,10 @@
       "messaging": {
         "label": "SMS & WhatsApp",
         "description": "Edited in Settings → SMS & WhatsApp."
+      },
+      "markets": {
+        "label": "Markets",
+        "description": "Countries that see and pay prices in their own currency. Prices stay in the store currency and are converted with your exchange rate; everywhere else uses the store currency."
       }
     },
     "groups": {
@@ -334,6 +340,31 @@
       "tax_hint": "Empty = the default tax rate (Settings → Taxes).",
       "rates": "Rates in this zone",
       "add": "Add zone"
+    },
+    "markets": {
+      "empty": "No markets yet: every country sees and pays in {currency}.",
+      "market_legend": "Market {number}",
+      "active": "Active",
+      "remove": "Remove market",
+      "name": "Name",
+      "countries": "Countries",
+      "search_countries": "Add countries: type a name",
+      "remove_country": "Remove {name}",
+      "in_other_market": "in another market",
+      "currency": "Currency",
+      "rate": "Exchange rate (1 {base} = ? {currency})",
+      "rounding": "Price rounding",
+      "roundings": {
+        "none": "No rounding",
+        "whole": "Up to a whole amount",
+        "99": "Up to .99",
+        "95": "Up to .95"
+      },
+      "example": "{base} becomes {converted}. Shipping, fees and discounts are converted exactly.",
+      "language": "Language",
+      "language_auto": "Detect as usual",
+      "language_hint": "For first-time visitors from these countries who haven't picked a language.",
+      "add": "Add market"
     }
   },
   "permissions": {

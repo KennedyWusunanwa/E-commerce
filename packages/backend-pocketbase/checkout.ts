@@ -48,6 +48,8 @@ function toSession(record: SessionRecord): CheckoutSession {
     locale: record.locale,
     line_items: record.line_items ?? [],
     currency: record.currency,
+    // Sessions from before Markets have no rate: the store currency.
+    exchange_rate: record.exchange_rate || 1,
     subtotal: record.subtotal,
     discount_total: record.discount_total,
     shipping_total: record.shipping_total,

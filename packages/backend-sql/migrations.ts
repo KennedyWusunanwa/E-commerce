@@ -1121,6 +1121,19 @@ const campaigns: Migration = {
   },
 };
 
+// Markets: sessions and orders keep the exchange rate they were priced with (1 = the store currency).
+const markets: Migration = {
+  name: "0026_markets",
+  async up(db) {
+    for (const name of ["checkout_sessions", "orders"]) {
+      await db.schema
+        .alterTable(name)
+        .addColumn("exchange_rate", "double precision", (col) => col.notNull().defaultTo(1))
+        .execute();
+    }
+  },
+};
+
 export const MIGRATIONS: Migration[] = [
   initial,
   supabase,
@@ -1147,6 +1160,7 @@ export const MIGRATIONS: Migration[] = [
   blog,
   metafields,
   campaigns,
+  markets,
 ];
 
 // Applies the migrations that haven't run yet, in order, each in its own transaction.

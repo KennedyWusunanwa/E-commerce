@@ -434,7 +434,9 @@
       "follow": "Follow us",
       "rights": "© {year} {site_name}. All rights reserved.",
       "payments": "We accept",
-      "cookie_settings": "Cookie settings"
+      "cookie_settings": "Cookie settings",
+      "country": "Country / currency",
+      "country_hint": "Prices and checkout in your currency"
     },
     "sections": {
       "video": "Video",

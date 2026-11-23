@@ -9,6 +9,7 @@ export type SettingsNavKey =
   | "domains"
   | "tracking"
   | "custom_data"
+  | "markets"
   | "payments"
   | "shipping"
   | "taxes"
@@ -42,6 +43,7 @@ export const SETTINGS_NAV_GROUPS: readonly SettingsNavGroup[] = [
   {
     key: "selling",
     items: [
+      { key: "markets", permission: "settings.view" },
       { key: "payments", permission: "settings.view" },
       { key: "shipping", permission: "settings.view" },
       { key: "taxes", permission: "settings.view" },

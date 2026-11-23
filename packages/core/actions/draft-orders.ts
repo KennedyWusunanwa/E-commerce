@@ -199,7 +199,9 @@ async function openDraftSession(draft: DraftOrder, priced: PricedDraft, settings
     locale: draftLocale(draft, settings),
     line_items: priced.lines,
     ...totals,
+    // Draft orders are always in the store currency.
     currency: settings.CURRENCY,
+    exchange_rate: 1,
     shipping_method: draft.shipping_method || (settings.SHIPPING_RATES[0]?.id ?? ""),
     payment_method: "",
     discount_code: "",

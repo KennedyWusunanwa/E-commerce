@@ -17,7 +17,8 @@ import { errorText } from "@repo/core/lib/action-result";
 import type { PricedCart } from "@repo/core/lib/checkout/checkout-server";
 import { freeShippingRemaining } from "@repo/core/lib/checkout/pricing";
 import type { Dictionary } from "@repo/core/lib/i18n";
-import { formatCurrency } from "@repo/core/lib/utils/format";
+import { useMarketPrices } from "@repo/core/providers/markets-provider";
+import { MarketText, type MarketTextAmount } from "@/components/storefront/product-price";
 import { MAX_LINE_QUANTITY, useCartStore, type CartLine } from "@repo/core/store/cart-store";
 
 type CartViewProps = {
@@ -25,7 +26,7 @@ type CartViewProps = {
   currency: string;
   free_shipping_threshold: number;
   tax_included: boolean;
-  assurances: { title: string; body: string }[];
+  assurances: { title: string; body: string; amount: MarketTextAmount | null }[];
   dictionary: Dictionary["cart"];
   errors: Dictionary["errors"];
   loading_label: string;
@@ -66,7 +67,10 @@ export function CartView({
   const is_initial = sameLines(lines, initial_lines);
   const priced = useCartLines(lines, locale, true, is_initial ? initial_data : undefined);
   const create_checkout = useCreateCheckout();
-  const money = (cents: number) => formatCurrency(cents, currency, lang);
+  // Lines are priced in the store currency; the cart shows the visitor's market currency.
+  const market = useMarketPrices(currency, lang);
+  const money = market.format;
+  const threshold = market.amount(free_shipping_threshold);
 
   // Seed the store from the server's cookie lines so quantity controls and checkout work
   // before the localStorage rehydrate finishes (audit X8).
@@ -132,10 +136,15 @@ export function CartView({
 
   if (priced.isError) return <p className="text-destructive text-sm">{errorText(errors, priced.error)}</p>;
 
-  const items = priced.data?.lines ?? [];
+  const items = (priced.data?.lines ?? []).map((line) => ({
+    ...line,
+    unit_price: market.price(line.unit_price),
+    compare_at_price: market.price(line.compare_at_price),
+    line_total: market.price(line.unit_price) * line.quantity,
+  }));
   const subtotal = items.reduce((sum, line) => sum + line.line_total, 0);
-  const remaining = freeShippingRemaining(subtotal, free_shipping_threshold);
-  const progress = free_shipping_threshold > 0 ? Math.min(100, (subtotal / free_shipping_threshold) * 100) : 0;
+  const remaining = freeShippingRemaining(subtotal, threshold);
+  const progress = threshold > 0 ? Math.min(100, (subtotal / threshold) * 100) : 0;
 
   return (
     <div>
@@ -220,7 +229,7 @@ export function CartView({
 
         <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
           <div className="bg-muted/40 flex flex-col gap-5 rounded-xl border p-6">
-            {free_shipping_threshold > 0 && (
+            {threshold > 0 && (
               <div className="flex flex-col gap-2">
                 <p className="text-sm font-medium">
                   {remaining > 0
@@ -264,7 +273,8 @@ export function CartView({
           <ul className="text-muted-foreground flex flex-col gap-2 px-1 text-sm">
             {assurances.map((item) => (
               <li key={item.title}>
-                <span className="text-foreground font-medium">{item.title}</span> · {item.body}
+                <span className="text-foreground font-medium">{item.title}</span> ·{" "}
+                <MarketText text={item.body} amount={item.amount} />
               </li>
             ))}
           </ul>

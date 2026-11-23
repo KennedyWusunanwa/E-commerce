@@ -21,7 +21,7 @@ export const customers: CustomersBackend = {
     const orders = await pb.collection("orders").getFullList<OrderRecord>({
       filter: 'deleted_at = ""',
       sort: "created_at",
-      fields: "id,user,email,locale,total,currency,status,created_at,shipping_address",
+      fields: "id,user,email,locale,total,currency,exchange_rate,status,created_at,shipping_address",
     });
     return orders.map((order) => ({
       id: order.id,
@@ -30,6 +30,7 @@ export const customers: CustomersBackend = {
       locale: order.locale,
       total: order.total,
       currency: order.currency,
+      exchange_rate: order.exchange_rate || 1,
       status: order.status,
       created_at: order.created_at,
       shipping_address: (order.shipping_address as AddressFields | null) ?? null,

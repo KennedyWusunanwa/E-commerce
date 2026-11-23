@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { StoreProductCard } from "@repo/core/actions/storefront";
-import { discountPercent, ProductPrice } from "@/components/storefront/product-price";
+import { discountPercent } from "@/components/storefront/discount-percent";
+import { ProductPrice } from "@/components/storefront/product-price";
 import { WishlistButton } from "@/components/storefront/wishlist-button";
 import type { Locale } from "@repo/core/i18nConfig";
 import type { Dictionary } from "@repo/core/lib/i18n";

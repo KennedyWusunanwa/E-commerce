@@ -20,6 +20,7 @@ import type { Dictionary } from "@repo/core/lib/i18n";
 import { complete_checkout_schema } from "@repo/core/lib/schemas/checkout";
 import { fieldErrors } from "@repo/core/lib/schemas/validation";
 import { cn } from "@repo/ui/lib/utils";
+import { convertAmount } from "@repo/core/lib/schemas/markets";
 import { formatCurrency } from "@repo/core/lib/utils/format";
 import { isCountryCode } from "@repo/core/lib/locale/countries";
 import { email_schema } from "@repo/core/lib/schemas/auth";
@@ -103,6 +104,13 @@ export function CheckoutForm({
   const [note, setNote] = useState("");
   const [is_sms_opt_in, setIsSmsOptIn] = useState(false);
   const [totals, setTotals] = useState<Totals>(checkout.totals);
+  // The delivery country can move the checkout to another market (Settings > Markets): each quote
+  // returns the lines and currency it priced with.
+  const [market, setMarket] = useState({
+    lines: checkout.lines,
+    currency: checkout.currency,
+    exchange_rate: checkout.exchange_rate,
+  });
   const [applied_code, setAppliedCode] = useState(checkout.discount_code);
   const [is_discount_invalid, setIsDiscountInvalid] = useState(false);
   const [is_gift_card_unusable, setIsGiftCardUnusable] = useState(false);
@@ -113,7 +121,10 @@ export function CheckoutForm({
   const [payment_error, setPaymentError] = useState("");
   const [is_summary_open, setIsSummaryOpen] = useState(false);
 
-  const money = (cents: number) => formatCurrency(cents, checkout.currency, lang);
+  const money = (cents: number) => formatCurrency(cents, market.currency, lang);
+  // Payment method fees are set in the store currency.
+  const fee = (cents: number) =>
+    convertAmount(cents, { currency: market.currency, rate: market.exchange_rate, rounding: "none" });
   const selected = checkout.payment_methods.find((method) => method.id === payment_method);
   const is_cod = selected?.type === "cash_on_delivery";
   const is_card = selected?.type === "stripe";
@@ -143,6 +154,7 @@ export function CheckoutForm({
       {
         onSuccess: (result) => {
           setTotals(result.totals);
+          setMarket({ lines: result.lines, currency: result.currency, exchange_rate: result.exchange_rate });
           setShippingRates(result.shipping_rates);
           setShippingMethod(result.shipping_method);
           setAppliedCode(result.discount_code);
@@ -225,9 +237,9 @@ export function CheckoutForm({
   const summary = (id_prefix: string) => (
     <OrderSummary
       id_prefix={id_prefix}
-      lines={checkout.lines}
+      lines={market.lines}
       totals={totals}
-      currency={checkout.currency}
+      currency={market.currency}
       lang={lang}
       tax_included={checkout.tax_included}
       applied_code={applied_code}
@@ -418,7 +430,7 @@ export function CheckoutForm({
                     method.type === "stripe" ? (
                       <CreditCardIcon className="text-muted-foreground size-5" aria-hidden />
                     ) : method.fee > 0 ? (
-                      `+${money(method.fee)}`
+                      `+${money(fee(method.fee))}`
                     ) : undefined
                   }
                 >
@@ -437,7 +449,7 @@ export function CheckoutForm({
                   ) : (
                     <div className="text-muted-foreground flex flex-col gap-1 text-sm">
                       {method.instructions && <p className="whitespace-pre-line">{method.instructions}</p>}
-                      {method.fee > 0 && <p>{dictionary.method_fee.replace("{amount}", money(method.fee))}</p>}
+                      {method.fee > 0 && <p>{dictionary.method_fee.replace("{amount}", money(fee(method.fee)))}</p>}
                     </div>
                   )}
                 </RadioRow>

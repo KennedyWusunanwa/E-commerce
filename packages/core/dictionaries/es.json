@@ -434,7 +434,9 @@
       "follow": "Síguenos",
       "rights": "© {year} {site_name}. Todos los derechos reservados.",
       "payments": "Aceptamos",
-      "cookie_settings": "Configuración de cookies"
+      "cookie_settings": "Configuración de cookies",
+      "country": "País / moneda",
+      "country_hint": "Precios y pago en tu moneda"
     },
     "sections": {
       "video": "Vídeo",

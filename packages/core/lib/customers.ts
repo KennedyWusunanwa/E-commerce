@@ -1,5 +1,6 @@
 import "server-only";
 
+import { toBaseAmount } from "@repo/core/lib/schemas/markets";
 import { getBackend } from "@repo/core/backend/index";
 
 // Orders that never turned into revenue don't count towards "total spent".
@@ -70,7 +71,7 @@ export async function buildCustomers(): Promise<AdminCustomerRow[]> {
         is_registered: false,
         order_count: 0,
         total_spent: 0,
-        currency: order.currency,
+        currency: "",
         last_order_at: "",
         created_at: order.created_at,
         accepts_marketing: false,
@@ -80,8 +81,8 @@ export async function buildCustomers(): Promise<AdminCustomerRow[]> {
     }
     const customer = customers.get(key)!;
     customer.order_count += 1;
-    if (!NOT_SPENT.has(order.status)) customer.total_spent += order.total;
-    customer.currency ||= order.currency;
+    // In the store currency (screens show "" as CURRENCY): orders in a market's currency are converted.
+    if (!NOT_SPENT.has(order.status)) customer.total_spent += toBaseAmount(order.total, order.exchange_rate);
     customer.last_order_at = order.created_at;
     customer.country = order.shipping_address?.country || customer.country;
     customer.locale = order.locale || customer.locale;
