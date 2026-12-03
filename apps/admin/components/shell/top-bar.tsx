@@ -24,6 +24,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@repo/ui/components/ui/dropdown-menu";
+import { BASE_PATH } from "@/base-path";
 import { SidebarTrigger } from "@repo/ui/components/ui/sidebar";
 import { useSetAdminLocale } from "@repo/core/hooks/use-admin";
 import { useSignOut } from "@repo/core/hooks/use-auth";
@@ -144,7 +145,7 @@ export function TopBar({
               <DropdownMenuRadioGroup value={lang} onValueChange={onLanguageChange}>
                 {language_options.map((option) => (
                   <DropdownMenuRadioItem key={option.value} value={option.value} disabled={set_locale.isPending}>
-                    <Image src={`/flags/${option.value}.svg`} alt="" width={18} height={12} className="rounded-[2px]" />
+                    <Image src={`${BASE_PATH}/flags/${option.value}.svg`} alt="" width={18} height={12} className="rounded-[2px]" />
                     {option.label}
                   </DropdownMenuRadioItem>
                 ))}

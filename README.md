@@ -41,7 +41,7 @@ The demo admin can open every screen, but every change is refused (read-only rol
 | Folder | What |
 |---|---|
 | `apps/store` | The storefront (Next.js), port 3000 |
-| `apps/admin` | The admin (Next.js), port 3001. Staff only, no sign-up |
+| `apps/admin` | The admin (Next.js), port 3001 under `/admin`. Staff only, no sign-up |
 | `packages/core` | Shared code: the backend contract, server actions, pricing and order rules, settings, themes, text in en/es/it |
 | `packages/backend-pocketbase` · `backend-supabase` · `backend-sqlite` · `backend-sql` | The three backends behind one interface (`BACKEND=pocketbase \| supabase \| sqlite`). Supabase and SQLite share the SQL layer (Kysely) |
 | `packages/ui` · `packages/admin-ui` | UI components (shadcn/ui) and the admin's design system |
@@ -80,7 +80,7 @@ Set `BACKEND=sqlite` and run `npm run db:setup`. The database and uploaded image
 ```bash
 npm run seed         # optional: sample categories and products
 npm run dev:store    # http://localhost:3000
-npm run dev:admin    # http://localhost:3001 (sign in with STORE_ADMIN_EMAIL)
+npm run dev:admin    # http://localhost:3001/admin (sign in with STORE_ADMIN_EMAIL)
 ```
 
 The theme editor's live preview and secrets saved in Settings work out of the box: their keys are derived from the backend secret. Set `THEME_PREVIEW_SECRET` / `SETTINGS_ENCRYPTION_KEY` only to choose them yourself.

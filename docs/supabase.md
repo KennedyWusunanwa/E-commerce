@@ -33,7 +33,7 @@ It applies the migrations (tables, indexes, RLS, the `media` image bucket and th
 
 ## 4. Auth settings (Supabase dashboard → Authentication)
 
-- **URL Configuration**: Site URL = your store URL. Add both apps to **Redirect URLs**: `https://your-store.com/**` and `https://admin.your-store.com/**` (locally `http://localhost:3000/**` and `http://localhost:3001/**`).
+- **URL Configuration**: Site URL = your store URL. Add both apps to **Redirect URLs**: `https://your-store.com/**` (on Vercel the admin is `https://your-store.com/admin`, covered by the same entry; on separate domains add `https://admin.your-store.com/**`). Locally `http://localhost:3000/**` and `http://localhost:3001/**`.
 - **Email Templates → Reset password**: make the link point to the page the app asks for (the store's new-password page for customers, the admin's for staff invites):
   `{{ .RedirectTo }}?token={{ .TokenHash }}`
 - **Sign In / Providers → Email**: with **Confirm email** on (the default), new customers must click the email link before they're signed in.

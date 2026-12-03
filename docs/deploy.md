@@ -81,14 +81,18 @@ DATABASE_URL=<transaction pooler connection string>
 
 ## Vercel
 
-Create two projects from this repository:
+One Vercel project with two services, defined in `vercel.json` at the repository root (leave the project's root directory as the repository root):
 
-| Setting | store | admin |
+| Service | Folder | Public path |
 |---|---|---|
-| Root directory | `apps/store` | `apps/admin` |
-| Framework | Next.js | Next.js |
+| `store` | `apps/store` | `/` (everything not under `/admin`) |
+| `admin` | `apps/admin` | `/admin` (the admin's `basePath`, `apps/admin/base-path.ts`) |
 
-Vercel installs the workspace from the repository root automatically. Variables are the same as for Railway. Use Supabase, or a PocketBase running on Railway (its public URL in `NEXT_PUBLIC_POCKETBASE_URL`).
+The admin has a service binding to the store: Vercel puts the store's internal address in `STORE_INTERNAL_URL`, which the admin uses to refresh store pages after a theme is published. Don't set that variable yourself.
+
+Use Supabase ([supabase.md](supabase.md)); SQLite doesn't work on Vercel (no shared disk). Variables are the same as for Railway, set once for the project, with `NEXT_PUBLIC_SITE_URL=https://<domain>` and `NEXT_PUBLIC_ADMIN_URL=https://<domain>/admin`.
+
+Both apps are on one domain, so they share the sign-in cookie: a staff member signed in to the admin is also signed in to the store as the same account.
 
 ## One server + SQLite
 

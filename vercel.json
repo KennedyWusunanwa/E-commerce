@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "store": {
+      "root": "apps/store",
+      "framework": "nextjs"
+    },
+    "admin": {
+      "root": "apps/admin",
+      "framework": "nextjs",
+      "bindings": [{ "type": "service", "service": "store", "format": "url", "env": "STORE_INTERNAL_URL" }]
+    }
+  },
+  "rewrites": [
+    { "source": "/admin", "destination": { "service": "admin" } },
+    { "source": "/admin/(.*)", "destination": { "service": "admin" } },
+    { "source": "/(.*)", "destination": { "service": "store" } }
+  ]
+}

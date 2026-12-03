@@ -2,6 +2,8 @@ import path from "node:path";
 
 import type { NextConfig } from "next";
 
+import { BASE_PATH } from "./base-path";
+
 type RemotePattern = NonNullable<NonNullable<NextConfig["images"]>["remotePatterns"]>[number];
 
 // Images come from the backend's file storage: PocketBase files or Supabase Storage.
@@ -23,6 +25,7 @@ function imageHosts(): RemotePattern[] {
 }
 
 const next_config: NextConfig = {
+  basePath: BASE_PATH,
   // cacheComponents stays off: auth guards in layouts read cookies before any Suspense
   // boundary (style guide §5, hard rule 16), which Cache Components rejects.
   reactCompiler: true,

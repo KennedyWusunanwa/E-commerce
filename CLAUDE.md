@@ -18,7 +18,7 @@ A resellable e-commerce template for clothing stores, built with **Next.js (App 
 | Folder | What | Local URL |
 |---|---|---|
 | `apps/store` | Next.js storefront: shop, cart, checkout, customer account, store auth | http://localhost:3000 |
-| `apps/admin` | Next.js admin (staff only): dashboard, products, orders, customers, settings, staff auth | http://localhost:3001 |
+| `apps/admin` | Next.js admin (staff only): dashboard, products, orders, customers, settings, staff auth | http://localhost:3001/admin |
 | `packages/core` | Shared code used by both apps: `backend/` (the backend contract + `getBackend()`), `lib/` (auth, pricing, site settings…), `actions/` (server actions), `hooks/`, `providers/`, `store/` (Zustand), `dictionaries/`, `i18nConfig.ts`, shared components | – |
 | `packages/backend-pocketbase` | PocketBase implementation of the backend contract (clients, cookie, file URLs, generated `pocketbase-types.ts`) | – |
 | `packages/backend-sql` | Shared SQL implementation (Kysely): `migrations.ts` (the schema for Postgres and SQLite), `schema.ts`, one module per area | – |

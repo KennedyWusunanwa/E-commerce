@@ -11,7 +11,9 @@ export async function revalidateStore(): Promise<boolean> {
   const headers = revalidateHeaders();
   if (!headers) return false;
   try {
-    const response = await fetch(`${SITE_URL}/api/revalidate`, {
+    // STORE_INTERNAL_URL: the store service's internal address, injected by the vercel.json binding.
+    const store_url = (process.env.STORE_INTERNAL_URL ?? SITE_URL).replace(/\/$/, "");
+    const response = await fetch(`${store_url}/api/revalidate`, {
       method: "POST",
       headers,
       signal: AbortSignal.timeout(5000),

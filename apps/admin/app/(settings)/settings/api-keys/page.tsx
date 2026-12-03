@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 
 import { ApiKeysScreen } from "./components/api-keys-screen";
+import { BASE_PATH } from "@/base-path";
 import { getApiKeys } from "@repo/core/actions/api-keys";
 import { buildAdminMetadata, getAdminLocale } from "@repo/core/lib/admin-locale";
 import { callerShows, requirePermission } from "@repo/core/lib/auth";
@@ -22,7 +23,7 @@ async function adminUrl(): Promise<string> {
   const host = header_list.get("x-forwarded-host") ?? header_list.get("host");
   if (!host) return "";
   const protocol = header_list.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${protocol}://${host}`;
+  return `${protocol}://${host}${BASE_PATH}`;
 }
 
 export default async function ApiKeysPage() {
