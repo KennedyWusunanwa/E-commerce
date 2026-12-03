@@ -7,6 +7,7 @@ import { AnnouncementBar, type AnnouncementMessage } from "@/components/storefro
 import { CartButton } from "@/components/storefront/cart-button";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
 import { MobileMenu, type NavItem } from "@/components/storefront/mobile-menu";
+import { ThemeToggle } from "@/components/storefront/theme-toggle";
 import { sectionHref } from "@/components/sections/section-link";
 import { Button } from "@repo/ui/components/ui/button";
 import type { Locale } from "@repo/core/i18nConfig";
@@ -151,6 +152,7 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
     <div className="flex items-center justify-end gap-0.5">
       {/* The utility bar already has the language switcher. */}
       {!header?.show_utility_bar && <div className="hidden sm:block">{languages}</div>}
+      <ThemeToggle label={text.theme} labels={text.themes} />
       <Button asChild variant="ghost" size="icon" aria-label={text.search}>
         <Link href={`/${lang}/shop`}>
           <SearchIcon />

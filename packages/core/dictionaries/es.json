@@ -303,7 +303,13 @@
         "other": "Carrito, {count} artículos"
       },
       "previous_announcement": "Anuncio anterior",
-      "next_announcement": "Anuncio siguiente"
+      "next_announcement": "Anuncio siguiente",
+      "theme": "Tema",
+      "themes": {
+        "light": "Claro",
+        "dark": "Oscuro",
+        "system": "Sistema"
+      }
     },
     "announcement": {
       "free_shipping": "Envío gratis en pedidos desde {amount}"

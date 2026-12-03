@@ -5,6 +5,7 @@ import { NewsletterForm } from "@/components/sections/newsletter-form";
 import { sectionHref } from "@/components/sections/section-link";
 import { CountryPicker } from "@/components/storefront/country-picker";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
+import { ThemeToggle } from "@/components/storefront/theme-toggle";
 import { CookieSettingsButton } from "@/components/tracking/cookie-consent";
 import type { Locale } from "@repo/core/i18nConfig";
 import { getDictionary } from "@repo/core/lib/i18n";
@@ -188,6 +189,11 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
                 }))}
               />
             )}
+            <ThemeToggle
+              label={dictionary.store.header.theme}
+              labels={dictionary.store.header.themes}
+              variant="footer"
+            />
             <LanguageSwitcher
               lang={lang}
               label={text.language}

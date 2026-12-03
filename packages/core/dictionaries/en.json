@@ -303,7 +303,13 @@
         "other": "Cart, {count} items"
       },
       "previous_announcement": "Previous announcement",
-      "next_announcement": "Next announcement"
+      "next_announcement": "Next announcement",
+      "theme": "Theme",
+      "themes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      }
     },
     "announcement": {
       "free_shipping": "Free shipping on orders over {amount}"

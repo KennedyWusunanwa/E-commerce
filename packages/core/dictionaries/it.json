@@ -303,7 +303,13 @@
         "other": "Carrello, {count} articoli"
       },
       "previous_announcement": "Annuncio precedente",
-      "next_announcement": "Annuncio successivo"
+      "next_announcement": "Annuncio successivo",
+      "theme": "Tema",
+      "themes": {
+        "light": "Chiaro",
+        "dark": "Scuro",
+        "system": "Sistema"
+      }
     },
     "announcement": {
       "free_shipping": "Spedizione gratuita per ordini da {amount}"

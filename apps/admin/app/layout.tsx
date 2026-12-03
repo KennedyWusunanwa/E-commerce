@@ -37,7 +37,7 @@ export default async function AdminRootLayout({ children }: LayoutProps<"/">) {
       className={`${geist_sans.variable} ${geist_mono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <QueryProvider>
             <StoreLanguagesProvider languages={languages}>
               {is_maintenance && (

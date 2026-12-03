@@ -49,7 +49,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} suppressHydrationWarning className={`${THEME_FONT_CLASSES} h-full antialiased`}>
       <body className="bg-background text-foreground flex min-h-full flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <QueryProvider>
             {/* Markets are public settings: every visitor gets the same page and the prices are
                 converted on their device (the "market" cookie). */}
