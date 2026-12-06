@@ -13,11 +13,19 @@ import { useAllSettings } from "@repo/core/hooks/use-site-settings";
 import { errorText, unwrap } from "@repo/core/lib/action-result";
 import type { AdminDictionary } from "@repo/core/lib/i18n";
 import { query_keys } from "@repo/core/lib/query-keys";
+import type { SiteAssetKind } from "@repo/core/lib/schemas/admin";
 import { SITE_SETTINGS, type SettingKey } from "@repo/core/lib/site-settings";
 import { formatDateTime } from "@repo/core/lib/utils/format";
 import { Card, CardContent } from "@repo/ui/components/ui/card";
 import { Skeleton } from "@repo/ui/components/ui/skeleton";
 import { SETTINGS_SECTIONS, type SettingsSectionKey } from "../sections";
+
+const SITE_ASSET_FIELDS: Partial<Record<SettingKey, SiteAssetKind>> = {
+  SITE_LOGO_URL: "logo",
+  SITE_LOGO_DARK_URL: "logo_dark",
+  SITE_FAVICON_URL: "favicon",
+  SITE_SOCIAL_IMAGE_URL: "social_image",
+};
 
 type SettingsSectionProps = {
   lang: string;
@@ -107,11 +115,11 @@ export function SettingsSection({
                 ? options.currencies
                 : entry.input === "markets"
                   ? options.currencies.filter((option) => isMarketCurrency(option.value))
-                : entry.input === "timezone"
-                  ? options.timezones
-                  : entry.input === "locale"
-                    ? options.locales
-                    : [];
+                  : entry.input === "timezone"
+                    ? options.timezones
+                    : entry.input === "locale"
+                      ? options.locales
+                      : [];
 
             return (
               <section
@@ -148,9 +156,7 @@ export function SettingsSection({
                     currency={currency}
                     lang={lang}
                     field_labels={item.fields ?? {}}
-                    asset_kind={
-                      entry.key === "SITE_LOGO_URL" ? "logo" : entry.key === "SITE_FAVICON_URL" ? "favicon" : undefined
-                    }
+                    asset_kind={SITE_ASSET_FIELDS[entry.key]}
                     dictionary={dictionary}
                     errors={errors}
                   />

@@ -25,6 +25,7 @@ export async function buildPageMetadata({
 }: PageMetadataInput): Promise<Metadata> {
   const site_name = await getSiteSetting("SITE_NAME");
   const favicon_url = await getSiteSetting("SITE_FAVICON_URL");
+  const social_image_url = await getSiteSetting("SITE_SOCIAL_IMAGE_URL");
   // hreflang for the published languages only: unpublished ones aren't meant to be found yet.
   const published = publishedLocales(await getSiteSetting("LANGUAGES"));
   const languages = Object.fromEntries(published.map((locale) => [locale, `${SITE_URL}/${locale}${path}`]));
@@ -33,7 +34,7 @@ export async function buildPageMetadata({
   return {
     title: full_title,
     description,
-    icons: favicon_url ? { icon: favicon_url } : undefined,
+    icons: { icon: favicon_url || "/store-icon.svg" },
     alternates: { canonical: `${SITE_URL}/${lang}${path}`, languages },
     openGraph: {
       title: full_title,
@@ -42,9 +43,9 @@ export async function buildPageMetadata({
       url: `${SITE_URL}/${lang}${path}`,
       locale: lang,
       type: "website",
-      // The store's link-preview picture (apps/store/public/og-image.png); pages with their own
-      // picture (products, blog posts) replace it.
-      images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: site_name }],
+      images: social_image_url
+        ? [{ url: social_image_url, alt: site_name }]
+        : [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: site_name }],
     },
     robots: is_private ? { index: false, follow: false } : undefined,
   };

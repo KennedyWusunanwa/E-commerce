@@ -16,7 +16,7 @@ export const bulk_ids_schema = z.array(id_schema).min(1).max(250);
 
 // ---------- Site assets ----------
 
-export const SITE_ASSET_KINDS = ["logo", "favicon"] as const;
+export const SITE_ASSET_KINDS = ["logo", "logo_dark", "favicon", "social_image"] as const;
 export type SiteAssetKind = (typeof SITE_ASSET_KINDS)[number];
 
 // ---------- Activity log ----------

@@ -18,6 +18,7 @@ export type MenuLink = z.infer<typeof menu_link_schema>;
 
 export const MAX_MENU_ITEMS = 12;
 export const MAX_FOOTER_COLUMNS = 4;
+export const MAX_HEADER_ACTIONS = 3;
 
 export const menu_item_schema = menu_link_schema.extend({
   // One level of submenu.
@@ -32,9 +33,15 @@ export const footer_column_schema = z.object({
 });
 export type FooterColumn = z.infer<typeof footer_column_schema>;
 
+const DEFAULT_HEADER_ACTIONS: MenuLink[] = [
+  { id: "brands", label: { en: "Brands", es: "Marcas", it: "Marchi" }, href: "/brands" },
+  { id: "quote", label: { en: "Get a quote", es: "Pedir precio", it: "Preventivo" }, href: "/contact" },
+];
+
 export const navigation_schema = z.object({
   // Empty = automatic: "Shop all" and the top-level categories.
   header: z.array(menu_item_schema).max(MAX_MENU_ITEMS),
+  header_actions: z.array(menu_link_schema).max(MAX_HEADER_ACTIONS).default(DEFAULT_HEADER_ACTIONS),
   footer: z.object({
     // Empty = automatic: a Shop column (categories) and a Help column (about, contact, legal…).
     columns: z.array(footer_column_schema).max(MAX_FOOTER_COLUMNS),
@@ -48,5 +55,6 @@ export type Navigation = z.infer<typeof navigation_schema>;
 
 export const DEFAULT_NAVIGATION: Navigation = {
   header: [],
+  header_actions: DEFAULT_HEADER_ACTIONS,
   footer: { columns: [], about_text: {}, show_contact: true, show_payments: true },
 };

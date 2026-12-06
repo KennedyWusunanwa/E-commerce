@@ -368,13 +368,14 @@ const CATEGORY_PHOTOS = {
   "conduits-accessories": "pvc-conduit-pipe-3m",
 };
 
-// The content kit (content/README.md): product photos and brand logos as PNG. null = no such file.
+// The content kit (content/README.md): product photos and brand logos and category photos. null = no such file.
 const CONTENT = new URL("../content/", import.meta.url);
 
-async function contentImage(folder, name) {
+async function contentImage(folder, name, extension = "png") {
+  const filename = `${name}.${extension}`;
   try {
-    const bytes = await readFile(new URL(`${folder}/${name}.png`, CONTENT));
-    return new File([bytes], `${name}.png`, { type: "image/png" });
+    const bytes = await readFile(new URL(`${folder}/${filename}`, CONTENT));
+    return new File([bytes], filename, { type: `image/${extension}` });
   } catch (error) {
     if (error.code === "ENOENT") return null;
     throw error;
@@ -398,7 +399,9 @@ export async function seedCatalog(backend) {
     const category_id = await backend.upsertCategory(category);
     category_ids[category.slug] = category_id;
     if (typeof backend.setCategoryImage === "function") {
-      const photo = await contentImage("product-photos", CATEGORY_PHOTOS[category.slug]);
+      const photo =
+        (await contentImage("category-photos", category.slug, "webp")) ??
+        (await contentImage("product-photos", CATEGORY_PHOTOS[category.slug]));
       if (photo && (await backend.setCategoryImage(category_id, photo))) images++;
     }
   }

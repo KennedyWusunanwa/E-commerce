@@ -181,7 +181,21 @@ export const SITE_SETTINGS = {
     is_public: true,
     input: "asset",
   }),
+  SITE_LOGO_DARK_URL: setting({
+    category: "general",
+    schema: z.union([z.url(), z.literal("")]),
+    default_value: "",
+    is_public: true,
+    input: "asset",
+  }),
   SITE_FAVICON_URL: setting({
+    category: "general",
+    schema: z.union([z.url(), z.literal("")]),
+    default_value: "",
+    is_public: true,
+    input: "asset",
+  }),
+  SITE_SOCIAL_IMAGE_URL: setting({
     category: "general",
     schema: z.union([z.url(), z.literal("")]),
     default_value: "",

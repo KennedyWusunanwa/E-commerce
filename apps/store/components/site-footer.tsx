@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { NewsletterForm } from "@/components/sections/newsletter-form";
-import { BrandLogo } from "@repo/core/components/brand-mark";
+import { SiteLogo } from "@/components/storefront/site-logo";
 import { sectionHref } from "@/components/sections/section-link";
 import { CountryPicker } from "@/components/storefront/country-picker";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
@@ -122,7 +122,12 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:flex lg:gap-12">
         <div className="flex flex-col gap-4 lg:flex-[1.5]">
           <Link href={`/${lang}`} className="w-fit">
-            <BrandLogo name={settings.SITE_NAME} />
+            <SiteLogo
+              name={settings.SITE_NAME}
+              logo_url={settings.SITE_LOGO_URL}
+              dark_logo_url={settings.SITE_LOGO_DARK_URL}
+              is_inverted={theme_footer?.color_scheme === "inverse"}
+            />
           </Link>
           {about_text && <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">{about_text}</p>}
           {socials.length > 0 && (

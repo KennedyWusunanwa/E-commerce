@@ -172,9 +172,17 @@
         "label": "Logo",
         "description": "Image shown in the header instead of the store name. Leave empty to use the name."
       },
+      "site_logo_dark_url": {
+        "label": "Logo on dark backgrounds",
+        "description": "Optional logo for dark header, footer and checkout backgrounds."
+      },
       "site_favicon_url": {
         "label": "Favicon",
         "description": "Browser tab icon. Square PNG, JPG or SVG."
+      },
+      "site_social_image_url": {
+        "label": "Social sharing image",
+        "description": "Default image shown when someone shares a store link."
       },
       "maintenance_mode": {
         "label": "Maintenance notice",
@@ -1713,6 +1721,7 @@
       "custom_page_hint": "Pages are saved as you type and aren't part of the theme. Publish or hide them in Online store → Pages.",
       "navigation": {
         "live_hint": "Menus are saved as you type and are live right away, for every theme.",
+        "header_actions": "Header action links",
         "header_menu": "Header menu",
         "header_automatic": "No menu yet: the store shows “Shop all” and your top categories.",
         "menu_items": "Menu links",

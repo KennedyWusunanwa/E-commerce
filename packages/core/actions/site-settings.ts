@@ -10,6 +10,7 @@ import { logActivity } from "@repo/core/lib/activity-log";
 import { authorize } from "@repo/core/lib/auth";
 import { SITE_ASSET_KINDS, type SiteAssetKind } from "@repo/core/lib/schemas/admin";
 import { reportError } from "@repo/core/lib/server-log";
+import { revalidateStore } from "@repo/core/lib/store-revalidate";
 import {
   isSettingKey,
   parseSetting,
@@ -66,8 +67,9 @@ export async function getAllSettings(): Promise<ActionResult<SettingEntry[]>> {
 }
 
 // Changes that affect every page (name, currency, maintenance…) must not wait for revalidation.
-function afterSettingChange() {
+async function afterSettingChange(is_public: boolean) {
   revalidatePath("/", "layout");
+  if (is_public) await revalidateStore();
 }
 
 // Backends that send their own emails (PocketBase) show the store name in them.
@@ -106,7 +108,7 @@ export async function updateSetting(input: { key: string; value: unknown }): Pro
       details: { key, before, after: value.data },
     });
     if (key === "SITE_NAME") await syncStoreName(value.data as string);
-    afterSettingChange();
+    await afterSettingChange(definition.is_public);
     return ok(null);
   } catch (error) {
     return failFrom(error, "site-settings", `updateSetting ${key}`);
@@ -133,7 +135,7 @@ export async function resetSetting(input: { key: string }): Promise<ActionResult
       details: { key, before },
     });
     if (key === "SITE_NAME") await syncStoreName(SITE_SETTINGS.SITE_NAME.default_value);
-    afterSettingChange();
+    await afterSettingChange(SITE_SETTINGS[key].is_public);
     return ok(null);
   } catch (error) {
     return failFrom(error, "site-settings", `resetSetting ${key}`);

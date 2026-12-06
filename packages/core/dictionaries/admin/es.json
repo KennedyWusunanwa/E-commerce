@@ -172,9 +172,17 @@
         "label": "Logotipo",
         "description": "Imagen que se muestra en la cabecera en lugar del nombre. Déjalo vacío para usar el nombre."
       },
+      "site_logo_dark_url": {
+        "label": "Logotipo sobre fondo oscuro",
+        "description": "Logotipo opcional para el encabezado, el pie y el pago con fondo oscuro."
+      },
       "site_favicon_url": {
         "label": "Favicon",
         "description": "Icono de la pestaña del navegador. PNG, JPG o SVG cuadrado."
+      },
+      "site_social_image_url": {
+        "label": "Imagen para compartir",
+        "description": "Imagen predeterminada al compartir un enlace de la tienda."
       },
       "maintenance_mode": {
         "label": "Aviso de mantenimiento",
@@ -1713,6 +1721,7 @@
       "custom_page_hint": "Las páginas se guardan mientras escribes y no forman parte del tema. Publícalas u ocúltalas en Tienda online → Páginas.",
       "navigation": {
         "live_hint": "Los menús se guardan mientras escribes y se publican al momento, para todos los temas.",
+        "header_actions": "Enlaces destacados de la cabecera",
         "header_menu": "Menú de la cabecera",
         "header_automatic": "Aún no hay menú: la tienda muestra “Ver todo” y tus categorías principales.",
         "menu_items": "Enlaces del menú",

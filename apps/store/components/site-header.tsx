@@ -5,12 +5,11 @@ import {
   UserIcon,
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import Link from "next/link";
 
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { AnnouncementBar, type AnnouncementMessage } from "@/components/storefront/announcement-bar";
-import { BrandLogo } from "@repo/core/components/brand-mark";
+import { SiteLogo } from "@/components/storefront/site-logo";
 import { CartButton } from "@/components/storefront/cart-button";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
 import { MobileMenu, type NavItem } from "@/components/storefront/mobile-menu";
@@ -106,10 +105,13 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
     ) : null;
   const logo = (
     <Link href={`/${lang}`} className="flex items-center">
-      <Logo
+      <SiteLogo
         name={settings.SITE_NAME}
         logo_url={header?.logo_url || settings.SITE_LOGO_URL}
+        dark_logo_url={header?.logo_url ? undefined : settings.SITE_LOGO_DARK_URL}
         width={header?.logo_width ?? 140}
+        is_inverted={header?.color_scheme === "inverse"}
+        priority
       />
     </Link>
   );
@@ -164,15 +166,16 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
       </ul>
     </nav>
   );
+  const action_links = settings.NAVIGATION.header_actions.map((item) => ({
+    id: item.id,
+    href: sectionHref(item.href, lang),
+    label: localized(item.label, locale),
+  }));
   const mobile_menu = (
     <MobileMenu
       site_name={settings.SITE_NAME}
       links={nav_links}
-      secondary_links={[
-        { href: `/${lang}/brands`, label: text.brands },
-        { href: `/${lang}/contact`, label: text.quote },
-        { href: `/${lang}/account`, label: text.account },
-      ]}
+      secondary_links={[...action_links, { href: `/${lang}/account`, label: text.account }]}
       labels={{ open: text.menu, title: text.menu_title, close: dictionary.common.close }}
     />
   );
@@ -265,39 +268,30 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
           <div className="hidden items-center justify-between gap-6 border-t lg:flex">
             <div className="min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{nav}</div>
             <div className="flex shrink-0 items-center gap-3">
-              <Link
-                href={`/${lang}/brands`}
-                className="text-muted-foreground hover:text-foreground text-sm font-medium whitespace-nowrap transition-colors"
-              >
-                {text.brands}
-              </Link>
-              <Button asChild size="sm" className="bg-brand text-brand-foreground hover:bg-brand/90 font-semibold">
-                <Link href={`/${lang}/contact`}>{text.quote}</Link>
-              </Button>
+              {action_links.map((item, index) =>
+                index === action_links.length - 1 ? (
+                  <Button
+                    key={item.id}
+                    asChild
+                    size="sm"
+                    className="bg-brand text-brand-foreground hover:bg-brand/90 font-semibold"
+                  >
+                    <Link href={item.href}>{item.label}</Link>
+                  </Button>
+                ) : (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-muted-foreground hover:text-foreground text-sm font-medium whitespace-nowrap transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </div>
       </header>
     </>
   );
-}
-
-function Logo({ name, logo_url, width }: { name: string; logo_url: string; width: number }) {
-  if (logo_url) {
-    // The logo can live on any host the admin chooses, so skip the image optimizer. The width
-    // comes from the theme (computed value); phones get at most 60% of it.
-    return (
-      <Image
-        src={logo_url}
-        alt={name}
-        width={width}
-        height={Math.round(width / 2)}
-        unoptimized
-        priority
-        style={{ width: `min(${width}px, ${Math.round(width * 0.6)}px + 10vw)` }}
-        className="h-auto max-h-16 object-contain"
-      />
-    );
-  }
-  return <BrandLogo name={name} />;
 }

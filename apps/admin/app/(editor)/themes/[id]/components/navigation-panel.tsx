@@ -10,6 +10,7 @@ import { errorText } from "@repo/core/lib/action-result";
 import type { AdminDictionary } from "@repo/core/lib/i18n";
 import {
   MAX_FOOTER_COLUMNS,
+  MAX_HEADER_ACTIONS,
   MAX_MENU_ITEMS,
   navigation_schema,
   type MenuLink,
@@ -159,6 +160,17 @@ export function NavigationPanel({
           )}
         />
       </section>
+
+      <ItemList
+        label={text.header_actions}
+        items={navigation.header_actions}
+        max={MAX_HEADER_ACTIONS}
+        onChange={(header_actions) => change({ ...navigation, header_actions })}
+        create={newLink}
+        labels={{ ...list_labels, add: text.add_link }}
+        is_disabled={context.is_disabled}
+        renderItem={linkFields}
+      />
 
       <section className="flex flex-col gap-4">
         <h3 className="text-sm font-semibold">{text.footer}</h3>

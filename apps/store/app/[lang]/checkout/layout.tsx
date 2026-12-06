@@ -1,8 +1,7 @@
 import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import Link from "next/link";
 
-import { BrandLogo } from "@repo/core/components/brand-mark";
+import { SiteLogo } from "@/components/storefront/site-logo";
 import { LiveThemeStyle } from "@/components/live-theme-style";
 import { getDictionary } from "@repo/core/lib/i18n";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
@@ -18,18 +17,11 @@ export default async function CheckoutLayout({ children, params }: LayoutProps<"
       <header className="border-b">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link href={`/${lang}`}>
-            {settings.SITE_LOGO_URL ? (
-              <Image
-                src={settings.SITE_LOGO_URL}
-                alt={settings.SITE_NAME}
-                width={160}
-                height={40}
-                unoptimized
-                className="h-8 w-auto"
-              />
-            ) : (
-              <BrandLogo name={settings.SITE_NAME} />
-            )}
+            <SiteLogo
+              name={settings.SITE_NAME}
+              logo_url={settings.SITE_LOGO_URL}
+              dark_logo_url={settings.SITE_LOGO_DARK_URL}
+            />
           </Link>
           <Link
             href={`/${lang}/cart`}

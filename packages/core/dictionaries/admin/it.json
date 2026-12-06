@@ -172,9 +172,17 @@
         "label": "Logo",
         "description": "Immagine mostrata nell'intestazione al posto del nome. Lascia vuoto per usare il nome."
       },
+      "site_logo_dark_url": {
+        "label": "Logo su sfondo scuro",
+        "description": "Logo facoltativo per intestazione, piè di pagina e pagamento su sfondo scuro."
+      },
       "site_favicon_url": {
         "label": "Favicon",
         "description": "Icona della scheda del browser. PNG, JPG o SVG quadrato."
+      },
+      "site_social_image_url": {
+        "label": "Immagine di condivisione",
+        "description": "Immagine predefinita quando si condivide un link del negozio."
       },
       "maintenance_mode": {
         "label": "Avviso di manutenzione",
@@ -1713,6 +1721,7 @@
       "custom_page_hint": "Le pagine si salvano mentre scrivi e non fanno parte del tema. Pubblicale o nascondile in Negozio online → Pagine.",
       "navigation": {
         "live_hint": "I menu si salvano mentre scrivi e sono subito online, per tutti i temi.",
+        "header_actions": "Link in evidenza nell’intestazione",
         "header_menu": "Menu dell'intestazione",
         "header_automatic": "Nessun menu: il negozio mostra “Vedi tutto” e le categorie principali.",
         "menu_items": "Link del menu",
