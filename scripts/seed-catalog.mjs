@@ -322,7 +322,7 @@ export const PRODUCTS = [
       { size: "25 mm", price: 1800, stock: 380 },
       { size: "32 mm", price: 2900, stock: 120 },
     ],
-    specs: { material: "Rigid PVC", standard: "BS EN 61386", warranty: "—" },
+    specs: { material: "Rigid PVC", standard: "BS EN 61386" },
   },
   {
     slug: "pvc-insulation-tape-10-pack",
@@ -335,7 +335,7 @@ export const PRODUCTS = [
       { size: "Pack of 10", ...BLACK, stock: 90 },
       { size: "Pack of 10", color: "Assorted", color_hex: "#c8201f", stock: 60 },
     ],
-    specs: { voltage: "Rated to 600 V", material: "PVC", warranty: "—" },
+    specs: { voltage: "Rated to 600 V", material: "PVC" },
   },
 ];
 
