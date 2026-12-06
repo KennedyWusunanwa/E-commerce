@@ -339,6 +339,48 @@ export const PRODUCTS = [
   },
 ];
 
+// Brands the store sells (Products → Collections): one automatic collection per brand, holding the
+// products tagged with the brand's slug, with the brand's logo as its picture.
+export const BRANDS = [
+  { slug: "schneider-electric", name: "Schneider Electric" },
+  { slug: "legrand", name: "Legrand" },
+  { slug: "abb", name: "ABB" },
+  { slug: "hager", name: "Hager" },
+  { slug: "philips", name: "Philips" },
+  { slug: "osram", name: "Osram" },
+  { slug: "jinko-solar", name: "Jinko Solar" },
+  { slug: "tropical-cable", name: "Tropical Cable" },
+  { slug: "fluke", name: "Fluke" },
+  { slug: "stanley", name: "Stanley" },
+  { slug: "dewalt", name: "DeWalt" },
+  { slug: "bosch", name: "Bosch" },
+];
+
+// Which product photo stands for each category.
+const CATEGORY_PHOTOS = {
+  "cables-wires": "single-core-copper-cable-100m",
+  "switches-sockets": "13a-double-switched-socket",
+  lighting: "led-bulb",
+  "circuit-protection": "mcb-single-pole",
+  "solar-inverters": "solar-panel-mono-550w",
+  "fans-cooling": "ceiling-fan-56-inch",
+  "tools-testers": "digital-multimeter",
+  "conduits-accessories": "pvc-conduit-pipe-3m",
+};
+
+// The content kit (content/README.md): product photos and brand logos as PNG. null = no such file.
+const CONTENT = new URL("../content/", import.meta.url);
+
+async function contentImage(folder, name) {
+  try {
+    const bytes = await readFile(new URL(`${folder}/${name}.png`, CONTENT));
+    return new File([bytes], `${name}.png`, { type: "image/png" });
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
 // Demo photos for the public template demo (scripts/demo.mjs): scripts/demo-assets/<name>.webp.
 const ASSETS = new URL("./demo-assets/", import.meta.url);
 
@@ -347,12 +389,18 @@ export async function demoAsset(name) {
   return new File([bytes], name, { type: "image/webp" });
 }
 
-// Safe to re-run: existing slugs are skipped. Photos are added in the admin.
-// Returns { category_ids, created }.
+// Safe to re-run: existing slugs are skipped, and pictures are only added where there are none.
+// Returns { category_ids, created, images, brands }.
 export async function seedCatalog(backend) {
+  let images = 0;
   const category_ids = {};
   for (const category of CATEGORIES) {
-    category_ids[category.slug] = await backend.upsertCategory(category);
+    const category_id = await backend.upsertCategory(category);
+    category_ids[category.slug] = category_id;
+    if (typeof backend.setCategoryImage === "function") {
+      const photo = await contentImage("product-photos", CATEGORY_PHOTOS[category.slug]);
+      if (photo && (await backend.setCategoryImage(category_id, photo))) images++;
+    }
   }
 
   // Specification fields (SQL backends; on PocketBase add them in Settings → Custom data).
@@ -371,32 +419,60 @@ export async function seedCatalog(backend) {
       category_id: category_ids[category],
       status: "active",
     });
-    if (!is_new) continue;
-
-    for (const [sort_order, variant] of variants.entries()) {
-      const { size, color = "", color_hex = "", price = 0, stock = 0 } = variant;
-      const sku = `${product.slug}-${size}-${color}`
-        .toUpperCase()
-        .replace(/²/g, "2")
-        .replace(/[^A-Z0-9]+/g, "-")
-        .replace(/-+$/, "");
-      await backend.upsertVariant({
-        product_id: id,
-        sku,
-        size,
-        color,
-        color_hex,
-        price_override: price,
-        stock,
-        sort_order,
-      });
+    if (is_new) {
+      for (const [sort_order, variant] of variants.entries()) {
+        const { size, color = "", color_hex = "", price = 0, stock = 0 } = variant;
+        const sku = `${product.slug}-${size}-${color}`
+          .toUpperCase()
+          .replace(/²/g, "2")
+          .replace(/[^A-Z0-9]+/g, "-")
+          .replace(/-+$/, "");
+        await backend.upsertVariant({
+          product_id: id,
+          sku,
+          size,
+          color,
+          color_hex,
+          price_override: price,
+          stock,
+          sort_order,
+        });
+      }
+      if (has_specs && specs) {
+        const values = Object.fromEntries(Object.entries(specs).map(([key, value]) => [key, { en: value }]));
+        await backend.setMetafieldValues({ owner: "product", owner_key: id, data: values });
+      }
+      created++;
     }
-    if (has_specs && specs) {
-      const values = Object.fromEntries(Object.entries(specs).map(([key, value]) => [key, { en: value }]));
-      await backend.setMetafieldValues({ owner: "product", owner_key: id, data: values });
+    if (!(await backend.productHasImages(id))) {
+      const photo = await contentImage("product-photos", product.slug);
+      if (photo) {
+        await backend.addProductImage(id, photo);
+        images++;
+      }
     }
-    created++;
   }
 
-  return { category_ids, created };
+  // Brand collections (SQL backends; on PocketBase create them in Products → Collections).
+  let brands = 0;
+  if (typeof backend.upsertCollection === "function") {
+    for (const [sort_order, brand] of BRANDS.entries()) {
+      const existing = await backend.findCollection(brand.slug);
+      if (existing?.image_url) continue;
+      const logo = await contentImage("brand-logos", brand.slug);
+      const image_url = logo
+        ? await backend.uploadMedia(new File([logo], `${brand.slug}-logo.png`, { type: logo.type }))
+        : "";
+      await backend.upsertCollection({
+        slug: brand.slug,
+        title: { en: brand.name },
+        image_url,
+        rules: { match: "all", conditions: [{ field: "tag", operator: "is", value: brand.slug }] },
+        sort_order,
+      });
+      if (!existing) brands++;
+    }
+  }
+
+  return { category_ids, created, images, brands };
 }

@@ -7,7 +7,7 @@
 // Every write is idempotent: categories/products upsert by slug, variants by SKU, users by email,
 // roles by name. No migrations are applied here (the app or `npm run db:setup` does that first).
 import { randomBytes, randomUUID, scrypt } from "node:crypto";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
@@ -287,12 +287,44 @@ async function pocketbaseBackend() {
 
 // ---------- SQL (SQLite + Supabase) ----------
 
-function sqlBackend(db, dialect, supabase_admin) {
+// Where seeded pictures go for the SQL backends, with the same paths the app uses
+// ("<folder>/<uuid>.<ext>"): the local uploads folder served at /media, or Supabase Storage's
+// public "media" bucket.
+const IMAGE_EXTENSIONS = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
+const encodePath = (relative) => relative.split("/").map(encodeURIComponent).join("/");
+
+function localFiles() {
+  const uploads = path.resolve(process.env.UPLOADS_DIR ?? path.join(repoRoot(), "data", "uploads"));
+  return {
+    async put(relative, file) {
+      const target = path.join(uploads, relative);
+      mkdirSync(path.dirname(target), { recursive: true });
+      writeFileSync(target, Buffer.from(await file.arrayBuffer()));
+    },
+    url: (relative) => `/media/${encodePath(relative)}`,
+  };
+}
+
+function supabaseFiles(client, base_url) {
+  return {
+    async put(relative, file) {
+      const { error } = await client.storage
+        .from("media")
+        .upload(relative, Buffer.from(await file.arrayBuffer()), { contentType: file.type, upsert: false });
+      if (error) throw error;
+    },
+    url: (relative) => `${base_url.replace(/\/$/, "")}/storage/v1/object/public/media/${encodePath(relative)}`,
+  };
+}
+
+function sqlBackend(db, dialect, supabase_admin, files) {
   // SQLite stores booleans as 0/1 and JSON as text; Postgres uses true/false. JSON is kept as
   // text in both (the app maps it through json() on read), so only booleans differ here.
   const bool = (value) => (dialect === "sqlite" ? (value ? 1 : 0) : value);
   const json = (value) => JSON.stringify(value ?? {});
   const parseJson = (value) => (typeof value === "string" ? JSON.parse(value || "{}") : (value ?? {}));
+
+  const newFilePath = (folder, file) => `${folder}/${randomUUID()}.${IMAGE_EXTENSIONS[file.type] ?? "bin"}`;
 
   async function findId(table, column, value) {
     const row = await db.selectFrom(table).select("id").where(column, "=", value).executeTakeFirst();
@@ -449,14 +481,92 @@ function sqlBackend(db, dialect, supabase_admin) {
         .execute();
     },
 
-    // Image upload from the CLI isn't implemented for SQL backends; images are added in the admin.
-    async addProductImage() {},
-    async productHasImages() {
+    async addProductImage(product_id, file) {
+      const relative = newFilePath(`products/${product_id}`, file);
+      await files.put(relative, file);
+      const existing = await db
+        .selectFrom("product_images")
+        .select("id")
+        .where("product_id", "=", product_id)
+        .execute();
+      await db
+        .insertInto("product_images")
+        .values({ id: randomUUID(), product_id, path: relative, sort_order: existing.length })
+        .execute();
+    },
+    async productHasImages(product_id) {
+      const row = await db
+        .selectFrom("product_images")
+        .select("id")
+        .where("product_id", "=", product_id)
+        .executeTakeFirst();
+      return Boolean(row);
+    },
+    // A picture in Content → Files; returns its public address.
+    async uploadMedia(file) {
+      const relative = newFilePath("media", file);
+      await files.put(relative, file);
+      await db
+        .insertInto("media")
+        .values({
+          id: randomUUID(),
+          path: relative,
+          name: file.name.slice(0, 200),
+          size: file.size,
+          alt: "",
+          type: file.type,
+        })
+        .execute();
+      return files.url(relative);
+    },
+    // A category's picture, only when it has none. Returns whether it was set.
+    async setCategoryImage(category_id, file) {
+      const row = await db.selectFrom("categories").select("image").where("id", "=", category_id).executeTakeFirst();
+      if (!row || row.image) return false;
+      const relative = newFilePath(`categories/${category_id}`, file);
+      await files.put(relative, file);
+      await db.updateTable("categories").set({ image: relative }).where("id", "=", category_id).execute();
       return true;
     },
-    // Not implemented for SQL backends either: the demo theme then shows its sections without photos.
-    async uploadMedia() {
-      return "";
+    // Products → Collections, by slug: { id, image_url } or null.
+    async findCollection(slug) {
+      const row = await db
+        .selectFrom("collections")
+        .select(["id", "image_url"])
+        .where("slug", "=", slug)
+        .executeTakeFirst();
+      return row ?? null;
+    },
+    // An automatic collection (rules), created once; an existing one only gets a missing picture.
+    async upsertCollection({ slug, title, image_url = "", rules, sort_order = 0 }) {
+      const existing = await db
+        .selectFrom("collections")
+        .select(["id", "image_url"])
+        .where("slug", "=", slug)
+        .executeTakeFirst();
+      if (existing) {
+        if (!existing.image_url && image_url) {
+          await db.updateTable("collections").set({ image_url }).where("id", "=", existing.id).execute();
+        }
+        return existing.id;
+      }
+      const new_id = randomUUID();
+      await db
+        .insertInto("collections")
+        .values({
+          id: new_id,
+          title: json(title),
+          slug,
+          description: json({}),
+          image_url,
+          kind: "automatic",
+          rules: json(rules),
+          sort: "title",
+          is_published: bool(true),
+          sort_order,
+        })
+        .execute();
+      return new_id;
     },
 
     async createUser({ email, password, name, verified = true, accepts_marketing = false }) {
@@ -752,7 +862,7 @@ export async function getSeedBackend() {
   if (backend === "pocketbase") return pocketbaseBackend();
   if (backend === "sqlite") {
     const db = new Kysely({ dialect: new SqliteDialect({ database: openSqlite(sqlitePath()) }) });
-    return sqlBackend(db, "sqlite", null);
+    return sqlBackend(db, "sqlite", null, localFiles());
   }
   if (backend === "supabase") {
     const connection_string = process.env.DATABASE_URL;
@@ -764,8 +874,8 @@ export async function getSeedBackend() {
     const db = new Kysely({
       dialect: new PostgresDialect({ pool: new pg.Pool({ connectionString: connection_string, max: 1 }) }),
     });
-    const admin = createClient(url, secret, { auth: { persistSession: false } }).auth.admin;
-    return sqlBackend(db, "supabase", admin);
+    const client = createClient(url, secret, { auth: { persistSession: false } });
+    return sqlBackend(db, "supabase", client.auth.admin, supabaseFiles(client, url));
   }
   throw new Error(`Unknown BACKEND=${backend}. Use "pocketbase", "sqlite" or "supabase".`);
 }

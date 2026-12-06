@@ -1,12 +1,22 @@
-// Loads sample categories, products and variants for LOCAL testing only. Safe to re-run:
-// existing slugs are skipped. Migrations never insert catalog data, so deploys start empty.
+// Loads the sample catalogue into the database BACKEND points at: categories with pictures,
+// products with variants, specifications and photos, and the brand collections with their logos
+// (content/README.md). Safe to re-run: existing slugs are skipped and pictures are only added where
+// there are none. Migrations never insert catalog data, so deploys start empty.
+import { existsSync } from "node:fs";
+
 import { getSeedBackend } from "./seed-backend.mjs";
 import { CATEGORIES, seedCatalog } from "./seed-catalog.mjs";
 
-process.loadEnvFile(".env.local");
+// Variables already set in the shell win over .env.local (for seeding another environment).
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const backend = await getSeedBackend();
-const { created } = await seedCatalog(backend);
-await backend.close();
-
-console.warn(`Seed done: ${CATEGORIES.length} categories checked, ${created} products created.`);
+try {
+  const { created, images, brands } = await seedCatalog(backend);
+  console.warn(
+    `Seed done (${backend.name}): ${CATEGORIES.length} categories checked, ${created} products created, ` +
+      `${images} pictures added, ${brands} brands created.`,
+  );
+} finally {
+  await backend.close();
+}
