@@ -1,5 +1,7 @@
 import "server-only";
 
+import { sql } from "kysely";
+
 import { BackendError } from "@repo/core/backend/errors";
 import type { ActivityBackend, InboxMessage, MessagesBackend, SettingsBackend } from "@repo/core/backend/types";
 import type { MessageStatus } from "@repo/core/lib/schemas/contact";
@@ -79,37 +81,42 @@ export function createActivity(ctx: SqlContext): ActivityBackend {
 }
 
 export function createSettings({ db, storage }: SqlContext): SettingsBackend {
+  // Read JSON as text on both databases. The Postgres driver otherwise unwraps JSON
+  // strings, which are indistinguishable from serialized JSON when passed to json().
+  const serialized_value = sql<string | null>`cast(${sql.ref("value")} as text)`.as("value");
+
   async function find(key: string) {
     return db
       .selectFrom("site_settings")
-      .select(["id", "key", "value", "updated_at"])
+      .select(["id", "key", serialized_value, "updated_at"])
       .where("key", "=", key)
       .executeTakeFirst();
   }
 
   return {
     async list() {
-      const rows = await db.selectFrom("site_settings").select(["key", "value", "updated_at"]).execute();
+      const rows = await db.selectFrom("site_settings").select(["key", serialized_value, "updated_at"]).execute();
       return rows.map((row) => ({
         key: row.key,
-        value: json<unknown>(row.value, null),
+        value: json<unknown>(row.value, row.value),
         updated_at: iso(row.updated_at),
       }));
     },
 
     async get(key) {
       const row = await find(key);
-      return row ? { key: row.key, value: json<unknown>(row.value, null), updated_at: iso(row.updated_at) } : null;
+      return row ? { key: row.key, value: json<unknown>(row.value, row.value), updated_at: iso(row.updated_at) } : null;
     },
 
     async save(row) {
       const existing = await find(row.key);
+      const value = JSON.stringify(row.value) ?? null;
       if (existing) {
         await db
           .updateTable("site_settings")
           .set({
             category: row.category,
-            value: row.value,
+            value,
             is_public: row.is_public,
             updated_by: row.updated_by,
             updated_at: nowIso(),
@@ -119,17 +126,17 @@ export function createSettings({ db, storage }: SqlContext): SettingsBackend {
       } else {
         await db
           .insertInto("site_settings")
-          .values({ id: newId(), ...row })
+          .values({ id: newId(), ...row, value })
           .execute();
       }
-      return existing ? json<unknown>(existing.value, null) : null;
+      return existing ? json<unknown>(existing.value, existing.value) : null;
     },
 
     async remove(key) {
       const existing = await find(key);
       if (!existing) return undefined;
       await db.deleteFrom("site_settings").where("id", "=", existing.id).execute();
-      return json<unknown>(existing.value, null);
+      return json<unknown>(existing.value, existing.value);
     },
 
     // The store sends its own emails (or Supabase does with its own templates): nothing to sync.
