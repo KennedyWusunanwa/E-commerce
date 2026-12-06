@@ -3,6 +3,7 @@ import { z } from "zod";
 import { localized_text_schema, type LocalizedText } from "@repo/core/lib/localized";
 
 // Payment methods (Settings → Payments): a list the owner builds, like Shopify's.
+// - paystack: Mobile Money and cards through Paystack's payment page; at most one.
 // - stripe: cards (and Apple Pay / Google Pay) through Stripe Checkout; at most one.
 // - cash_on_delivery: paid to the courier; at most one.
 // - manual: bank transfer, PayPal.me, pay in store… any number; the order waits as "unpaid"
@@ -10,7 +11,7 @@ import { localized_text_schema, type LocalizedText } from "@repo/core/lib/locali
 // Orders keep the method's id in `payment_method`; the order's `cod_fee` column holds the
 // method's fee (any method can have one).
 
-export const PAYMENT_TYPES = ["stripe", "cash_on_delivery", "manual"] as const;
+export const PAYMENT_TYPES = ["paystack", "stripe", "cash_on_delivery", "manual"] as const;
 export type PaymentType = (typeof PAYMENT_TYPES)[number];
 
 export const MAX_PAYMENT_METHODS = 20;
@@ -34,6 +35,19 @@ export type PaymentMethodConfig = z.infer<typeof payment_method_schema>;
 const text = (en: string, es: string, it: string): LocalizedText => ({ en, es, it });
 
 export const DEFAULT_PAYMENT_METHODS: PaymentMethodConfig[] = [
+  // Offered at checkout once the Paystack secret key is set (Settings → Payments).
+  {
+    id: "paystack",
+    type: "paystack",
+    is_enabled: true,
+    name: text("Mobile Money or card", "Mobile Money o tarjeta", "Mobile Money o carta"),
+    instructions: text(
+      "You'll finish the payment on Paystack's secure page: MTN MoMo, Telecel Cash, AirtelTigo Money or a bank card.",
+      "Terminarás el pago en la página segura de Paystack: MTN MoMo, Telecel Cash, AirtelTigo Money o tarjeta.",
+      "Completerai il pagamento sulla pagina sicura di Paystack: MTN MoMo, Telecel Cash, AirtelTigo Money o carta.",
+    ),
+    fee: 0,
+  },
   {
     id: "cash_on_delivery",
     type: "cash_on_delivery",
@@ -74,4 +88,5 @@ export const payment_methods_schema = z
   .max(MAX_PAYMENT_METHODS)
   .refine((methods) => new Set(methods.map((method) => method.id)).size === methods.length, "invalid")
   .refine((methods) => methods.filter((method) => method.type === "stripe").length <= 1, "invalid")
+  .refine((methods) => methods.filter((method) => method.type === "paystack").length <= 1, "invalid")
   .refine((methods) => methods.filter((method) => method.type === "cash_on_delivery").length <= 1, "invalid");

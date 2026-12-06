@@ -10,6 +10,7 @@ import type { CartLinesInput } from "@repo/core/lib/schemas/checkout";
 import type { DiscountAppliesTo } from "@repo/core/lib/schemas/discounts";
 import type { ShippingRate, SiteSettings } from "@repo/core/lib/site-settings";
 import type { PaymentMethodConfig } from "@repo/core/lib/schemas/payments";
+import { isPaystackReady } from "@repo/core/lib/paystack/paystack-server";
 import { isStripeReady } from "@repo/core/lib/stripe/stripe-server";
 import { allShippingRates, shippingRatesFor } from "@repo/core/lib/shipping";
 
@@ -177,12 +178,17 @@ export function findShippingRateFor(settings: SiteSettings, id: string, country:
   return shippingRatesFor(settings, country).find((rate) => rate.id === id) ?? null;
 }
 
-// The methods the checkout offers, in the owner's order. Card payments show only once Stripe is
-// fully set up (both keys).
+// The methods the checkout offers, in the owner's order. Online payments show only once their
+// provider is set up (Stripe: both keys; Paystack: the secret key).
 export async function checkoutPaymentMethods(settings: SiteSettings): Promise<PaymentMethodConfig[]> {
   const enabled = settings.PAYMENT_METHODS.filter((method) => method.is_enabled);
-  const has_stripe = enabled.some((method) => method.type === "stripe") && (await isStripeReady(settings));
-  return enabled.filter((method) => method.type !== "stripe" || has_stripe);
+  const [has_stripe, has_paystack] = await Promise.all([
+    enabled.some((method) => method.type === "stripe") ? isStripeReady(settings) : false,
+    enabled.some((method) => method.type === "paystack") ? isPaystackReady() : false,
+  ]);
+  return enabled.filter(
+    (method) => (method.type !== "stripe" || has_stripe) && (method.type !== "paystack" || has_paystack),
+  );
 }
 
 export const CHECKOUT_TTL_MS = 24 * 60 * 60 * 1000;

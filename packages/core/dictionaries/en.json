@@ -48,7 +48,7 @@
     "hosting_error": "The hosting provider refused the request. Check the domain and your hosting settings.",
     "theme_live": "The live theme can't be deleted. Publish another theme first.",
     "theme_never_published": "This theme has never been published, so there's nothing to go back to.",
-    "payment_unavailable": "Card payments aren't available right now. Please choose another payment method or try again later.",
+    "payment_unavailable": "Online payment isn't available right now. Please choose another payment method or try again later.",
     "secrets_unavailable": "Secrets can't be saved: set SETTINGS_ENCRYPTION_KEY on the server first.",
     "stripe_key_mismatch": "The publishable and secret keys must both be test keys or both live keys.",
     "stripe_key_invalid": "Stripe didn't accept this secret key. Check it in Stripe → Developers → API keys.",
@@ -72,7 +72,9 @@
     "metafield_key_taken": "Another field for the same kind of item already uses this key.",
     "campaign_sent": "This campaign has already been sent and can't be changed.",
     "campaign_no_recipients": "Nobody in this audience accepts marketing emails yet.",
-    "smtp_not_configured": "Email sending isn't set up yet (Settings → Email sending)."
+    "smtp_not_configured": "Email sending isn't set up yet (Settings → Email sending).",
+    "payment_failed": "The payment wasn't completed. Please try again or choose another payment method.",
+    "paystack_key_invalid": "Paystack didn't accept this key. Copy the secret key again from Paystack → Settings → API Keys & Webhooks."
   },
   "validation": {
     "required": "This field is required.",

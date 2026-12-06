@@ -19,6 +19,7 @@ import {
   splitRefund,
   type OrderStatus,
 } from "@repo/core/lib/orders";
+import { refundPaystackPayment } from "@repo/core/lib/paystack/paystack-server";
 import { refundStripePayment } from "@repo/core/lib/stripe/stripe-orders";
 import { toCsv } from "@repo/core/lib/utils/csv";
 import { readAdminOrder, readAdminOrders } from "@repo/core/lib/orders-read";
@@ -172,12 +173,17 @@ export async function refundOrder(input: RefundOrderInput): Promise<ActionResult
         : "";
     if (split.gift_card > 0 && !gift_card_id) return fail("refund_too_large");
 
+    // An online payment (Stripe or Paystack) is refunded through its provider.
     const card_payment = detail.payments.find(
-      (payment) => payment.provider === "stripe" && payment.status === "succeeded" && payment.provider_ref,
+      (payment) =>
+        (payment.provider === "stripe" || payment.provider === "paystack") &&
+        payment.status === "succeeded" &&
+        payment.provider_ref,
     );
-    // Stripe only gets back what it charged.
-    if (card_payment && split.money > 0 && !(await refundStripePayment(card_payment.provider_ref, split.money))) {
-      return fail("payment_unavailable");
+    // The provider only gets back what it charged.
+    if (card_payment && split.money > 0) {
+      const refund = card_payment.provider === "paystack" ? refundPaystackPayment : refundStripePayment;
+      if (!(await refund(card_payment.provider_ref, split.money))) return fail("payment_unavailable");
     }
 
     const result = await orders.refund(order, {

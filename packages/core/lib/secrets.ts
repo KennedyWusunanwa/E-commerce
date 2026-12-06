@@ -17,6 +17,7 @@ import { reportError } from "@repo/core/lib/server-log";
 export const SECRET_KEYS = [
   "STRIPE_SECRET_KEY",
   "STRIPE_WEBHOOK_SECRET",
+  "PAYSTACK_SECRET_KEY",
   "SMTP_PASSWORD",
   "META_CAPI_TOKEN",
   "ANTHROPIC_API_KEY",

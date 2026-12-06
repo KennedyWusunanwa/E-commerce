@@ -8,12 +8,14 @@ import {
   LandmarkIcon,
   PencilIcon,
   PlusIcon,
+  SmartphoneIcon,
   Trash2Icon,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { MethodDialog } from "./method-dialog";
+import { PaystackCard } from "./paystack-card";
 import { StripeCard } from "./stripe-card";
 import { SectionCard } from "@repo/admin-ui/components/detail-layout";
 import { Page } from "@repo/admin-ui/components/page";
@@ -40,7 +42,12 @@ type PaymentsScreenProps = {
   save_bar: AdminDictionary["admin_ui"]["save_bar"];
 };
 
-const ICONS = { stripe: CreditCardIcon, cash_on_delivery: BanknoteIcon, manual: LandmarkIcon } as const;
+const ICONS = {
+  paystack: SmartphoneIcon,
+  stripe: CreditCardIcon,
+  cash_on_delivery: BanknoteIcon,
+  manual: LandmarkIcon,
+} as const;
 
 export function PaymentsScreen(props: PaymentsScreenProps) {
   const overview = usePaymentsOverview();
@@ -79,6 +86,7 @@ function PaymentsForm({
   const locale = isLocale(lang) ? lang : LOCALES[0];
   const is_dirty = JSON.stringify(methods) !== JSON.stringify(overview.methods);
   const has_stripe = methods.some((method) => method.type === "stripe");
+  const has_paystack = methods.some((method) => method.type === "paystack");
 
   const update = (id: string, change: (method: PaymentMethodConfig) => PaymentMethodConfig) =>
     setMethods((list) => list.map((method) => (method.id === id ? change(method) : method)));
@@ -107,6 +115,20 @@ function PaymentsForm({
     };
     setMethods((list) => [...list, method]);
     openDialog(method);
+  }
+
+  function addPaystack() {
+    setMethods((list) => [
+      {
+        id: "paystack",
+        type: "paystack",
+        is_enabled: true,
+        name: { [locale]: dictionary.types.paystack },
+        instructions: {},
+        fee: 0,
+      },
+      ...list,
+    ]);
   }
 
   function addStripe() {
@@ -143,6 +165,7 @@ function PaymentsForm({
           {methods.map((method, index) => {
             const Icon = ICONS[method.type];
             const is_card_not_ready = method.type === "stripe" && !overview.stripe.is_ready;
+            const is_paystack_not_ready = method.type === "paystack" && !overview.paystack.is_ready;
             return (
               <li key={method.id} className="flex flex-wrap items-center gap-3 px-5 py-4">
                 <Icon className="text-muted-foreground size-5 shrink-0" aria-hidden />
@@ -152,6 +175,9 @@ function PaymentsForm({
                     <StatusBadge tone="neutral">{dictionary.types[method.type]}</StatusBadge>
                     {is_card_not_ready && method.is_enabled && (
                       <StatusBadge tone="attention">{dictionary.stripe.needs_keys}</StatusBadge>
+                    )}
+                    {is_paystack_not_ready && method.is_enabled && (
+                      <StatusBadge tone="attention">{dictionary.paystack.needs_key}</StatusBadge>
                     )}
                   </div>
                   {method.fee > 0 && (
@@ -217,15 +243,23 @@ function PaymentsForm({
             );
           })}
         </ul>
-        {can_edit && !has_stripe && (
-          <div className="border-t px-5 py-3">
-            <Button type="button" variant="link" size="sm" className="px-0" onClick={addStripe}>
-              {dictionary.add_stripe}
-            </Button>
+        {can_edit && (!has_stripe || !has_paystack) && (
+          <div className="flex flex-wrap gap-x-6 border-t px-5 py-3">
+            {!has_paystack && (
+              <Button type="button" variant="link" size="sm" className="px-0" onClick={addPaystack}>
+                {dictionary.add_paystack}
+              </Button>
+            )}
+            {!has_stripe && (
+              <Button type="button" variant="link" size="sm" className="px-0" onClick={addStripe}>
+                {dictionary.add_stripe}
+              </Button>
+            )}
           </div>
         )}
       </SectionCard>
 
+      {has_paystack && <PaystackCard overview={overview} can_edit={can_edit} dictionary={dictionary} errors={errors} />}
       {has_stripe && <StripeCard overview={overview} can_edit={can_edit} dictionary={dictionary} errors={errors} />}
 
       <MethodDialog

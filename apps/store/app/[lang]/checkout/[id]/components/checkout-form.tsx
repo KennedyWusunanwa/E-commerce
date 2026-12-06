@@ -34,6 +34,8 @@ type CheckoutFormProps = {
   errors: Dictionary["errors"];
   validation: Dictionary["validation"];
   loading_label: string;
+  // Back from a payment page (Paystack) without a completed payment.
+  has_payment_failed?: boolean;
 };
 
 function toDraft(address: CheckoutView["saved_addresses"][number] | undefined): AddressDraft {
@@ -50,6 +52,7 @@ export function CheckoutForm({
   errors,
   validation,
   loading_label,
+  has_payment_failed = false,
 }: CheckoutFormProps) {
   const router = useRouter();
   const quote = useQuoteCheckout();
@@ -118,7 +121,7 @@ export function CheckoutForm({
   // What the payment method takes after the gift card.
   const to_pay = totals.total - (gift_card?.amount ?? 0);
   const [field_errors, setFieldErrors] = useState<Record<string, string | undefined>>({});
-  const [payment_error, setPaymentError] = useState("");
+  const [payment_error, setPaymentError] = useState(has_payment_failed ? errors.payment_failed : "");
   const [is_summary_open, setIsSummaryOpen] = useState(false);
 
   const money = (cents: number) => formatCurrency(cents, market.currency, lang);
@@ -128,6 +131,8 @@ export function CheckoutForm({
   const selected = checkout.payment_methods.find((method) => method.id === payment_method);
   const is_cod = selected?.type === "cash_on_delivery";
   const is_card = selected?.type === "stripe";
+  // Paid on Paystack's own page after "Pay now".
+  const is_paystack = selected?.type === "paystack";
   const is_locked = Boolean(stripe_secret);
 
   function requote(
@@ -213,6 +218,11 @@ export function CheckoutForm({
         if (result.kind === "stripe") {
           setStripeSecret(result.client_secret);
           document.getElementById("payment")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        if (result.kind === "redirect") {
+          // Paystack's payment page; it sends the customer back to the thank-you page.
+          window.location.assign(result.url);
           return;
         }
         router.replace(`/${lang}/checkout/${checkout.id}/thank-you`);
@@ -521,7 +531,7 @@ export function CheckoutForm({
                 disabled={complete.isPending || quote.isPending || !selected}
               >
                 {complete.isPending && <Spinner aria-label={loading_label} />}
-                {is_card && to_pay > 0 ? dictionary.pay_now : dictionary.complete_order}
+                {(is_card || is_paystack) && to_pay > 0 ? dictionary.pay_now : dictionary.complete_order}
               </Button>
             )}
             <nav className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 border-t pt-4 text-xs">

@@ -12,7 +12,13 @@ import { formatNumber } from "@repo/core/lib/utils/format";
 type SettingsDictionary = AdminDictionary["themes"]["editor"]["settings"];
 
 const MIN_CONTRAST = 4.5;
-const PALETTE_KEYS = ["background", "foreground", "primary", "muted", "accent"] as const satisfies readonly (keyof Palette)[];
+const PALETTE_KEYS = [
+  "background",
+  "foreground",
+  "primary",
+  "muted",
+  "accent",
+] as const satisfies readonly (keyof Palette)[];
 
 type ThemeSettingsFormProps = {
   settings: ThemeSettings;

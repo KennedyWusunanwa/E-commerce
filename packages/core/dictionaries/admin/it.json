@@ -1827,11 +1827,13 @@
     "add_stripe": "Aggiungi pagamenti con carta (Stripe)",
     "new_manual_name": "Bonifico bancario",
     "types": {
+      "paystack": "Mobile Money e carta (Paystack)",
       "stripe": "Carta (Stripe)",
       "cash_on_delivery": "Contrassegno",
       "manual": "Manuale"
     },
     "edit_hint": {
+      "paystack": "Il nome che i clienti vedono per pagare con Mobile Money o carta.",
       "stripe": "Il nome che i clienti vedono per i pagamenti con carta.",
       "cash_on_delivery": "I clienti pagano il corriere alla consegna.",
       "manual": "I clienti pagano fuori dal negozio, ad esempio con bonifico."
@@ -1839,6 +1841,7 @@
     "name": "Nome al checkout",
     "instructions": "Istruzioni",
     "instructions_hint": {
+      "paystack": "Mostrato al checkout sotto il metodo.",
       "stripe": "",
       "cash_on_delivery": "Mostrate al checkout e nella pagina di ringraziamento.",
       "manual": "Mostrate al checkout, nella pagina di ringraziamento e nell'email di conferma: coordinate bancarie, causale…"
@@ -1873,6 +1876,26 @@
       "save": "Salva chiavi Stripe",
       "saved": "Chiavi Stripe salvate.",
       "encryption_missing": "Per salvare qui le chiavi segrete, imposta SETTINGS_ENCRYPTION_KEY (16+ caratteri casuali) nell'ambiente dell'admin e del negozio."
+    },
+    "add_paystack": "Aggiungi pagamenti con Mobile Money e carta (Paystack)",
+    "paystack": {
+      "title": "Paystack",
+      "description": "Mobile Money (MTN, Telecel, AirtelTigo) e carte bancarie. I clienti pagano sulla pagina sicura di Paystack e tornano al negozio.",
+      "connected": "Collegato",
+      "not_connected": "Non collegato",
+      "needs_key": "Manca la chiave Paystack",
+      "secret_key": "Chiave segreta",
+      "secret_hint": "Paystack → Settings → API Keys & Webhooks. Inizia con sk_test_ o sk_live_.",
+      "not_set": "Non ancora impostata.",
+      "saved_hint": "Una chiave è salvata. Scrivine una nuova per sostituirla.",
+      "from_env": "Impostata sul server (PAYSTACK_SECRET_KEY).",
+      "encryption_missing": "Qui non si possono salvare segreti: manca SETTINGS_ENCRYPTION_KEY sul server.",
+      "webhook_title": "URL del webhook",
+      "webhook_steps": "In Paystack → Settings → API Keys & Webhooks, incolla questo indirizzo come Webhook URL. Gli ordini vengono confermati anche quando il cliente torna al negozio; il webhook copre chi chiude la pagina prima.",
+      "copy": "Copia",
+      "save": "Salva chiave",
+      "saved": "Chiave Paystack salvata.",
+      "test_mode": "Chiave di test: non si muove denaro reale."
     }
   },
   "email_sending": {

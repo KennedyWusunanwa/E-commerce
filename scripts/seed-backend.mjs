@@ -436,7 +436,11 @@ function sqlBackend(db, dialect, supabase_admin) {
         .where("owner_key", "=", owner_key)
         .executeTakeFirst();
       if (existing) {
-        await db.updateTable("metafield_values").set({ data: json(data) }).where("id", "=", existing.id).execute();
+        await db
+          .updateTable("metafield_values")
+          .set({ data: json(data) })
+          .where("id", "=", existing.id)
+          .execute();
         return;
       }
       await db

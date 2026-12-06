@@ -54,6 +54,8 @@ import { reportError } from "@repo/core/lib/server-log";
 import { SITE_URL } from "@repo/core/lib/site-config";
 import type { ShippingRate, SiteSettings } from "@repo/core/lib/site-settings";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
+import { settlePaystackPayment, type PaystackOutcome } from "@repo/core/lib/paystack/paystack-orders";
+import { startPaystackPayment } from "@repo/core/lib/paystack/paystack-server";
 import { getStripe, stripeCurrency } from "@repo/core/lib/stripe/stripe-server";
 import { cookies, headers } from "next/headers";
 import { parseAttribution, type Attribution } from "@repo/core/lib/tracking/attribution";
@@ -67,6 +69,15 @@ import { maskGiftCardCode } from "@repo/core/lib/schemas/gift-cards";
 // Stripe Checkout Session URL.
 
 const session_id_schema = id_schema;
+// A Paystack transaction reference as it comes back in the return address.
+const paystack_return_schema = z.object({
+  session_id: session_id_schema,
+  reference: z
+    .string()
+    .min(1)
+    .max(100)
+    .regex(/^[\w.=-]+$/),
+});
 
 export type CheckoutShippingRate = { id: string; name: string; price: number; min_days: number; max_days: number };
 export type { CheckoutPaymentMethod };
@@ -424,7 +435,12 @@ export async function quoteCheckout(input: QuoteCheckoutInput): Promise<ActionRe
 // Cash on delivery and manual methods: the order is placed now. Card: a Stripe Checkout Session
 // is created and its client secret returned; the card form confirms the payment with Stripe and
 // the webhook (apps/store/app/api/stripe/webhook) places the order once Stripe says it's paid.
-export type CheckoutCompletion = { kind: "order"; order_number: number } | { kind: "stripe"; client_secret: string };
+// Paystack: the customer is sent to Paystack's payment page ("redirect"); the order is placed when
+// Paystack confirms the payment (its webhook, or the customer's return to the thank-you page).
+export type CheckoutCompletion =
+  | { kind: "order"; order_number: number }
+  | { kind: "stripe"; client_secret: string }
+  | { kind: "redirect"; url: string };
 
 export async function completeCheckout(input: CompleteCheckoutInput): Promise<ActionResult<CheckoutCompletion>> {
   const parsed = complete_checkout_schema.safeParse(input);
@@ -467,13 +483,7 @@ export async function completeCheckout(input: CompleteCheckoutInput): Promise<Ac
     if (!draft && data.discount_code && !discount) return fail("invalid_discount");
     if (discount && (await isDiscountUsedBy(discount, data.email))) return fail("discount_already_used");
     const totals = draft
-      ? draftTotals(
-          lines,
-          { ...draft, shipping_method: data.shipping_method },
-          settings,
-          paymentFee(method),
-          country,
-        )
+      ? draftTotals(lines, { ...draft, shipping_method: data.shipping_method }, settings, paymentFee(method), country)
       : totalsFor(
           settings,
           lines,
@@ -536,6 +546,10 @@ export async function completeCheckout(input: CompleteCheckoutInput): Promise<Ac
       const client_secret = await createStripeSession(ready, settings, locale);
       return client_secret ? ok({ kind: "stripe", client_secret }) : fail("payment_unavailable");
     }
+    if (method.type === "paystack") {
+      const url = await createPaystackPayment(ready, settings, locale);
+      return url ? ok({ kind: "redirect", url }) : fail("payment_unavailable");
+    }
 
     const placed = await placeSessionOrder(ready, settings, { status: "unpaid" });
     if (!placed) return fail("invalid_input");
@@ -543,6 +557,40 @@ export async function completeCheckout(input: CompleteCheckoutInput): Promise<Ac
     return ok({ kind: "order", order_number: placed.order_number });
   } catch (error) {
     return failFrom(error, "checkout", "completeCheckout");
+  }
+}
+
+// A Paystack payment for exactly the server's total. Each attempt gets its own reference; the
+// checkout session travels in the metadata and is checked again when the payment is settled.
+async function createPaystackPayment(session: CheckoutSession, settings: SiteSettings, locale: string) {
+  try {
+    return await startPaystackPayment({
+      email: session.email,
+      amount: session.total - session.gift_card_amount,
+      currency: (session.currency || settings.CURRENCY).toUpperCase(),
+      reference: `${session.id.replaceAll("-", "").slice(0, 24)}${Date.now().toString(36)}`,
+      callback_url: `${SITE_URL}/${locale}/checkout/${session.id}/thank-you`,
+      metadata: { checkout_session: session.id },
+    });
+  } catch (error) {
+    await reportError("checkout", "createPaystackPayment", error);
+    return null;
+  }
+}
+
+// The customer came back from Paystack's page with ?reference=…: settle that payment now instead
+// of waiting for the webhook. Public: the reference is only a pointer, Paystack is asked for the
+// payment and it must belong to this checkout.
+export async function confirmPaystackReturn(input: {
+  session_id: string;
+  reference: string;
+}): Promise<ActionResult<PaystackOutcome>> {
+  const parsed = paystack_return_schema.safeParse(input);
+  if (!parsed.success) return fail("invalid_input");
+  try {
+    return ok(await settlePaystackPayment(parsed.data.reference, parsed.data.session_id));
+  } catch (error) {
+    return failFrom(error, "checkout", "confirmPaystackReturn");
   }
 }
 

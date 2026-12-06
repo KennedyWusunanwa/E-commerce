@@ -156,7 +156,13 @@ export const PRODUCTS = [
       { size: "100 W", ...COOL, price: 26000, stock: 28 },
       { size: "200 W", ...COOL, price: 48000, stock: 9 },
     ],
-    specs: { voltage: "220–240 V AC", power: "50–200 W", ip_rating: "IP65", material: "Die-cast aluminium", warranty: "2 years" },
+    specs: {
+      voltage: "220–240 V AC",
+      power: "50–200 W",
+      ip_rating: "IP65",
+      material: "Die-cast aluminium",
+      warranty: "2 years",
+    },
   },
   {
     slug: "led-panel-light-round",
@@ -221,7 +227,13 @@ export const PRODUCTS = [
       { size: "12 way", price: 41000, stock: 9 },
       { size: "16 way", price: 52000, stock: 4 },
     ],
-    specs: { voltage: "230 V AC", current: "100 A", ip_rating: "IP40", material: "Powder-coated steel", warranty: "2 years" },
+    specs: {
+      voltage: "230 V AC",
+      current: "100 A",
+      ip_rating: "IP40",
+      material: "Powder-coated steel",
+      warranty: "2 years",
+    },
   },
   {
     slug: "solar-panel-mono-550w",
@@ -234,7 +246,13 @@ export const PRODUCTS = [
     is_featured: true,
     tags: ["solar"],
     variants: [{ size: "550 W", stock: 32 }],
-    specs: { voltage: "41.9 V (Vmp)", power: "550 W", current: "13.1 A (Imp)", ip_rating: "IP68 junction box", warranty: "12 years" },
+    specs: {
+      voltage: "41.9 V (Vmp)",
+      power: "550 W",
+      current: "13.1 A (Imp)",
+      ip_rating: "IP68 junction box",
+      warranty: "12 years",
+    },
   },
   {
     slug: "hybrid-solar-inverter",
@@ -296,9 +314,7 @@ export const PRODUCTS = [
     slug: "pvc-conduit-pipe-3m",
     category: "conduits-accessories",
     title: en("PVC conduit pipe, 3 m length"),
-    description: en(
-      "Rigid heavy-gauge PVC conduit for concealed and surface wiring. Price is per 3 m length.",
-    ),
+    description: en("Rigid heavy-gauge PVC conduit for concealed and surface wiring. Price is per 3 m length."),
     price: 1200,
     tags: ["conduit"],
     variants: [

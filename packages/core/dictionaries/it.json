@@ -48,7 +48,7 @@
     "hosting_error": "Il provider di hosting ha rifiutato la richiesta. Controlla il dominio e le impostazioni di hosting.",
     "theme_live": "Il tema pubblicato non può essere eliminato. Pubblica prima un altro tema.",
     "theme_never_published": "Questo tema non è mai stato pubblicato, quindi non c'è una versione a cui tornare.",
-    "payment_unavailable": "I pagamenti con carta non sono disponibili al momento. Scegli un altro metodo di pagamento o riprova più tardi.",
+    "payment_unavailable": "Il pagamento online non è disponibile al momento. Scegli un altro metodo o riprova più tardi.",
     "secrets_unavailable": "Impossibile salvare le chiavi segrete: imposta prima SETTINGS_ENCRYPTION_KEY sul server.",
     "stripe_key_mismatch": "La chiave pubblicabile e quella segreta devono essere entrambe di test o entrambe live.",
     "stripe_key_invalid": "Stripe non ha accettato questa chiave segreta. Controllala in Stripe → Sviluppatori → Chiavi API.",
@@ -72,7 +72,9 @@
     "metafield_key_taken": "Un altro campo dello stesso tipo di elemento usa già questa chiave.",
     "campaign_sent": "Questa campagna è già stata inviata e non si può modificare.",
     "campaign_no_recipients": "Nessuno di questi destinatari accetta ancora email di marketing.",
-    "smtp_not_configured": "L'invio delle email non è ancora configurato (Impostazioni → Invio email)."
+    "smtp_not_configured": "L'invio delle email non è ancora configurato (Impostazioni → Invio email).",
+    "payment_failed": "Il pagamento non è stato completato. Riprova o scegli un altro metodo di pagamento.",
+    "paystack_key_invalid": "Paystack non ha accettato questa chiave. Copia di nuovo la chiave segreta da Paystack → Settings → API Keys & Webhooks."
   },
   "validation": {
     "required": "Questo campo è obbligatorio.",

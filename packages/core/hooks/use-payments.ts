@@ -5,7 +5,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getPaymentsOverview,
   savePaymentMethods,
+  savePaystackKey,
   saveStripeKeys,
+  type PaystackKeyInput,
   type StripeKeysInput,
 } from "@repo/core/actions/payments";
 import { unwrap } from "@repo/core/lib/action-result";
@@ -33,6 +35,14 @@ export function useSaveStripeKeys() {
   const invalidate = useInvalidatePayments();
   return useMutation({
     mutationFn: async (input: StripeKeysInput) => unwrap(await saveStripeKeys(input)),
+    onSuccess: () => invalidate(),
+  });
+}
+
+export function useSavePaystackKey() {
+  const invalidate = useInvalidatePayments();
+  return useMutation({
+    mutationFn: async (input: PaystackKeyInput) => unwrap(await savePaystackKey(input)),
     onSuccess: () => invalidate(),
   });
 }

@@ -8,6 +8,7 @@ import { getBackend } from "@repo/core/backend/index";
 import { fail, ok, type ActionResult } from "@repo/core/lib/action-result";
 import { logActivity } from "@repo/core/lib/activity-log";
 import { authorize } from "@repo/core/lib/auth";
+import { isPaystackKeyValid } from "@repo/core/lib/paystack/paystack-server";
 import { payment_methods_schema, type PaymentMethodConfig } from "@repo/core/lib/schemas/payments";
 import { canStoreSecrets, saveSecret, secretStatus, type SecretStatus } from "@repo/core/lib/secrets";
 import { SITE_URL } from "@repo/core/lib/site-config";
@@ -15,7 +16,7 @@ import { SITE_SETTINGS } from "@repo/core/lib/site-settings";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
 import { revalidateStore } from "@repo/core/lib/store-revalidate";
 
-// Settings → Payments: the payment methods list and the Stripe connection.
+// Settings → Payments: the payment methods list and the Paystack and Stripe connections.
 
 export type PaymentsOverview = {
   methods: PaymentMethodConfig[];
@@ -24,6 +25,12 @@ export type PaymentsOverview = {
     secret_key: SecretStatus;
     webhook_secret: SecretStatus;
     // Paste in Stripe → Developers → Webhooks.
+    webhook_url: string;
+    is_ready: boolean;
+  };
+  paystack: {
+    secret_key: SecretStatus;
+    // Paste in Paystack → Settings → API Keys & Webhooks.
     webhook_url: string;
     is_ready: boolean;
   };
@@ -47,6 +54,11 @@ export async function getPaymentsOverview(): Promise<ActionResult<PaymentsOvervi
           Boolean(settings.STRIPE_PUBLISHABLE_KEY) &&
           secrets.STRIPE_SECRET_KEY.is_set &&
           secrets.STRIPE_WEBHOOK_SECRET.is_set,
+      },
+      paystack: {
+        secret_key: secrets.PAYSTACK_SECRET_KEY,
+        webhook_url: `${SITE_URL}/api/paystack/webhook`,
+        is_ready: secrets.PAYSTACK_SECRET_KEY.is_set,
       },
       can_store_secrets: canStoreSecrets(),
     });
@@ -156,5 +168,42 @@ export async function saveStripeKeys(input: StripeKeysInput): Promise<ActionResu
     return ok(null);
   } catch (error) {
     return failFrom(error, "payments", "saveStripeKeys");
+  }
+}
+
+const paystack_key_schema = z.object({
+  // "" = remove the saved key.
+  secret_key: z.union([
+    z
+      .string()
+      .trim()
+      .regex(/^sk_(test|live)_[A-Za-z0-9]+$/, "invalid"),
+    z.literal(""),
+  ]),
+});
+export type PaystackKeyInput = z.input<typeof paystack_key_schema>;
+
+export async function savePaystackKey(input: PaystackKeyInput): Promise<ActionResult<null>> {
+  const auth = await authorize("settings.edit", "change the Paystack key");
+  if (!auth.ok) return auth;
+  const parsed = paystack_key_schema.safeParse(input);
+  if (!parsed.success) return fail("paystack_key_invalid");
+  const { secret_key } = parsed.data;
+  if (secret_key && !canStoreSecrets()) return fail("secrets_unavailable");
+
+  try {
+    if (secret_key && !(await isPaystackKeyValid(secret_key))) return fail("paystack_key_invalid");
+    await saveSecret("PAYSTACK_SECRET_KEY", secret_key, auth.caller.user_id);
+    // Only that the key changed, never its value.
+    await logActivity({
+      actor_id: auth.caller.user_id,
+      action: "change the Paystack key",
+      target_type: "settings",
+      details: { is_removed: secret_key === "", is_live: secret_key.startsWith("sk_live_") },
+    });
+    await revalidateStore();
+    return ok(null);
+  } catch (error) {
+    return failFrom(error, "payments", "savePaystackKey");
   }
 }

@@ -1827,11 +1827,13 @@
     "add_stripe": "Add card payments (Stripe)",
     "new_manual_name": "Bank transfer",
     "types": {
+      "paystack": "Mobile Money & card (Paystack)",
       "stripe": "Card (Stripe)",
       "cash_on_delivery": "Cash on delivery",
       "manual": "Manual"
     },
     "edit_hint": {
+      "paystack": "The name customers see for Mobile Money and card payments.",
       "stripe": "The name customers see for card payments.",
       "cash_on_delivery": "Customers pay the courier when the order arrives.",
       "manual": "Customers pay outside the store, for example by bank transfer."
@@ -1839,6 +1841,7 @@
     "name": "Name at checkout",
     "instructions": "Instructions",
     "instructions_hint": {
+      "paystack": "Shown at checkout under the method.",
       "stripe": "",
       "cash_on_delivery": "Shown at checkout and on the thank-you page.",
       "manual": "Shown at checkout, on the thank-you page and in the confirmation email: bank details, reference to use…"
@@ -1873,6 +1876,26 @@
       "save": "Save Stripe keys",
       "saved": "Stripe keys saved.",
       "encryption_missing": "To save secret keys here, set SETTINGS_ENCRYPTION_KEY (16+ random characters) in the admin's and the store's environment."
+    },
+    "add_paystack": "Add Mobile Money and card payments (Paystack)",
+    "paystack": {
+      "title": "Paystack",
+      "description": "Mobile Money (MTN, Telecel, AirtelTigo) and bank cards. Customers pay on Paystack's secure page and come back to the store.",
+      "connected": "Connected",
+      "not_connected": "Not connected",
+      "needs_key": "Needs the Paystack key",
+      "secret_key": "Secret key",
+      "secret_hint": "Paystack → Settings → API Keys & Webhooks. Starts with sk_test_ or sk_live_.",
+      "not_set": "Not set yet.",
+      "saved_hint": "A key is saved. Type a new one to replace it.",
+      "from_env": "Set on the server (PAYSTACK_SECRET_KEY).",
+      "encryption_missing": "Secrets can't be saved here: SETTINGS_ENCRYPTION_KEY is missing on the server.",
+      "webhook_title": "Webhook URL",
+      "webhook_steps": "In Paystack → Settings → API Keys & Webhooks, paste this address as the Webhook URL. Orders are also confirmed when the customer returns to the store; the webhook covers customers who close the page early.",
+      "copy": "Copy",
+      "save": "Save key",
+      "saved": "Paystack key saved.",
+      "test_mode": "Test key: no real money moves."
     }
   },
   "email_sending": {

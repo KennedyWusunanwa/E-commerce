@@ -15,8 +15,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/[
   return buildPageMetadata({ lang, path: `/checkout/${id}`, title: dictionary.checkout.meta_title, is_private: true });
 }
 
-export default async function CheckoutPage({ params }: PageProps<"/[lang]/checkout/[id]">) {
+export default async function CheckoutPage({ params, searchParams }: PageProps<"/[lang]/checkout/[id]">) {
   const { lang, id } = await params;
+  const { payment } = await searchParams;
   const [result, dictionary] = await Promise.all([getCheckout(id), getDictionary(lang)]);
 
   if (!result.ok && result.error === "checkout_expired") {
@@ -43,6 +44,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
       errors={dictionary.errors}
       validation={dictionary.validation}
       loading_label={dictionary.common.loading}
+      has_payment_failed={payment === "failed"}
     />
   );
 }

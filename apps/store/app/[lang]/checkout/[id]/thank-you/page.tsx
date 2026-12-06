@@ -2,13 +2,13 @@ import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { ClearCart } from "./components/clear-cart";
 import { PaymentProcessing } from "./components/payment-processing";
 import { RichText } from "@/components/storefront/rich-text";
 import { discountLines } from "@repo/core/lib/checkout/pricing";
-import { getOrderConfirmation } from "@repo/core/actions/checkout";
+import { confirmPaystackReturn, getOrderConfirmation } from "@repo/core/actions/checkout";
 import { AddressBlock } from "@repo/core/components/address-block";
 import { Button } from "@repo/ui/components/ui/button";
 import { buildPageMetadata } from "@repo/core/lib/build-page-metadata";
@@ -28,8 +28,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/[
   });
 }
 
-export default async function ThankYouPage({ params }: PageProps<"/[lang]/checkout/[id]/thank-you">) {
+export default async function ThankYouPage({ params, searchParams }: PageProps<"/[lang]/checkout/[id]/thank-you">) {
   const { lang, id } = await params;
+  const { reference } = await searchParams;
+  // Back from Paystack's payment page: settle that payment before reading the order, so the
+  // confirmation shows even if Paystack's webhook is late. A failed payment returns to the checkout.
+  if (typeof reference === "string") {
+    const outcome = await confirmPaystackReturn({ session_id: id, reference });
+    if (outcome.ok && outcome.data === "failed") redirect(`/${lang}/checkout/${id}?payment=failed`);
+  }
   const [result, dictionary, tracking] = await Promise.all([
     getOrderConfirmation(id),
     getDictionary(lang),
