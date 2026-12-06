@@ -30,7 +30,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/shop/[slug
   });
   return {
     ...metadata,
-    openGraph: { ...metadata.openGraph, images: product.data.images.slice(0, 1) },
+    openGraph: {
+      ...metadata.openGraph,
+      // The product's first photo, or the store's picture while it has none.
+      ...(product.data.images.length > 0 ? { images: product.data.images.slice(0, 1) } : {}),
+    },
   };
 }
 

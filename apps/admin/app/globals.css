@@ -4,3 +4,73 @@
 @source "../../../packages/core";
 @source "../../../packages/ui";
 @source "../../../packages/admin-ui";
+
+/* Voltkrom admin: warm paper, graphite and one signal yellow, with a dark sidebar. These override
+   the neutral defaults in packages/ui/styles/globals.css; components keep using the tokens. */
+:root {
+  --background: #f6f5f1;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #f6f5f1;
+  --secondary: #ebe9e2;
+  --secondary-foreground: #1a1a1a;
+  --muted: #ebe9e2;
+  --muted-foreground: #66645e;
+  --accent: #ebe9e2;
+  --accent-foreground: #1a1a1a;
+  --border: #dedcd4;
+  --input: #d0cec5;
+  --ring: #8a8880;
+  --radius: 0.375rem;
+  --chart-1: #1a1a1a;
+  --chart-2: #fdd507;
+  --chart-3: #8a8880;
+  --chart-4: #c9c7be;
+  --chart-5: #5c5a54;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #dddbd3;
+  --sidebar-primary: #fdd507;
+  --sidebar-primary-foreground: #1a1a1a;
+  --sidebar-accent: #2c2c2a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2c2c2a;
+  --sidebar-ring: #8a8880;
+  --font-serif: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --background: #121212;
+  --foreground: #f1efe9;
+  --card: #1b1b1a;
+  --card-foreground: #f1efe9;
+  --popover: #1b1b1a;
+  --popover-foreground: #f1efe9;
+  --primary: #f1efe9;
+  --primary-foreground: #1a1a1a;
+  --secondary: #262624;
+  --secondary-foreground: #f1efe9;
+  --muted: #262624;
+  --muted-foreground: #a3a199;
+  --accent: #262624;
+  --accent-foreground: #f1efe9;
+  --border: #2e2e2c;
+  --input: #3a3a37;
+  --ring: #6f6d67;
+  --chart-1: #f1efe9;
+  --chart-2: #fdd507;
+  --chart-3: #8a8880;
+  --chart-4: #4a4a47;
+  --chart-5: #c9c7be;
+  --sidebar: #0e0e0e;
+  --sidebar-foreground: #dddbd3;
+  --sidebar-primary: #fdd507;
+  --sidebar-primary-foreground: #1a1a1a;
+  --sidebar-accent: #242422;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #242422;
+  --sidebar-ring: #6f6d67;
+}

@@ -43,7 +43,7 @@
       "settings_title": "Store settings",
       "settings_body": "Name, contact details, currency, shipping, payments and legal pages.",
       "products_title": "Products",
-      "products_body": "Add products, photos, sizes, colors and stock.",
+      "products_body": "Add products, photos, options, specifications and stock.",
       "range_label": "Date range",
       "ranges": {
         "last_7_days": "Last 7 days",
@@ -88,12 +88,12 @@
       "view_all": "View all",
       "out_of_stock": "Out of stock",
       "sizes_sold_out": {
-        "one": "{count} size sold out",
-        "other": "{count} sizes sold out"
+        "one": "{count} option sold out",
+        "other": "{count} options sold out"
       },
       "sizes_low": {
-        "one": "{count} size low",
-        "other": "{count} sizes low"
+        "one": "{count} option low",
+        "other": "{count} options low"
       },
       "unread_messages": "Unread messages",
       "unread_messages_hint": "Waiting for a reply"
@@ -541,7 +541,7 @@
       "reset_a_site_setting": "Reset a store setting",
       "save_a_view": "Saved a view",
       "search_the_admin": "Searched the admin",
-      "set_an_image_color": "Set an image color",
+      "set_an_image_color": "Set an image colour",
       "update_a_category": "Updated a category",
       "update_a_contact_message": "Updated a contact message",
       "update_a_product": "Updated a product",
@@ -829,15 +829,15 @@
       "gift_card_hint": "Paying for it issues a gift card worth the price (one per unit) and emails the code. Use variants for the amounts."
     },
     "variants": {
-      "hint": "Each combination of size and color is a variant with its own stock and SKU.",
+      "hint": "Each combination of option (rating, length, size) and colour is a variant with its own stock, price and SKU.",
       "generator_title": "Generate variants",
-      "sizes": "Sizes",
+      "sizes": "Options (rating, length, size)",
       "sizes_hint": "Separate with commas, e.g. XS, S, M, L, XL",
-      "colors": "Colors",
-      "color_name": "Color name",
+      "colors": "Colours or finishes",
+      "color_name": "Colour name",
       "color_value": "Swatch",
-      "add_color": "Add color",
-      "remove_color": "Remove color",
+      "add_color": "Add colour",
+      "remove_color": "Remove colour",
       "generate": "Add missing combinations",
       "generated": {
         "one": "{count} variant added. Remember to save.",
@@ -845,8 +845,8 @@
       },
       "add_variant": "Add variant",
       "columns": {
-        "color": "Color",
-        "size": "Size",
+        "color": "Colour",
+        "size": "Option",
         "sku": "SKU",
         "price": "Price",
         "stock": "Stock",
@@ -856,13 +856,13 @@
       "remove": "Remove variant",
       "save": "Save variants",
       "saved": "Variants saved.",
-      "empty": "No variants yet. Generate them from sizes and colors, or add one.",
+      "empty": "No variants yet. Generate them from options and colours, or add one.",
       "total_stock": "{stock} in stock",
       "sizes_count": {
-        "one": "{count} size",
-        "other": "{count} sizes"
+        "one": "{count} option",
+        "other": "{count} options"
       },
-      "no_color": "No color",
+      "no_color": "No colour",
       "bulk_stock": "Set all stock",
       "bulk_price": "Set all price"
     },
@@ -875,7 +875,7 @@
       "tab_products": "Products",
       "tab_categories": "Categories",
       "step_file": "1. Choose a CSV file",
-      "file_hint_products": "One row per variant (size/color). Rows with the same handle are one product. Missing categories are created.",
+      "file_hint_products": "One row per variant (option/colour). Rows with the same handle are one product. Missing categories are created.",
       "file_hint_categories": "One row per category. Use the parent column to put a category inside another one.",
       "choose_file": "Click to choose a CSV file",
       "choose_file_hint": "UTF-8 CSV, comma separated, up to 100 MB",
@@ -1319,7 +1319,7 @@
       "move_later": "Move later",
       "main": "Main image",
       "color": "Shown for",
-      "all_colors": "All colors",
+      "all_colors": "All colours",
       "empty": "No images yet"
     },
     "seo": {
@@ -1621,7 +1621,7 @@
         "eyebrow": "Small text above the title",
         "show_details": "Show contact details next to the form",
         "show_details_hint": "Email, phone and address from Settings → General.",
-        "product_main_hint": "Photos, price, sizes and the add-to-cart button. Move it, and add sections above or below it.",
+        "product_main_hint": "Photos, price, options and the add-to-cart button. Move it, and add sections above or below it.",
         "show_assurances": "Show delivery, returns and payment reassurances",
         "collection": "Collection",
         "choose_collection": "Choose a collection",
@@ -1786,7 +1786,7 @@
   "custom_pages": {
     "meta_title": "Pages",
     "title": "Pages",
-    "subtitle": "Extra pages for your store, like a size guide or a lookbook, built from the same sections as your theme.",
+    "subtitle": "Extra pages for your store, like a wiring guide or a brand page, built from the same sections as your theme.",
     "add": "Add page",
     "empty_title": "No pages yet",
     "empty_body": "Create a page, then build it in the theme editor.",
@@ -1810,7 +1810,7 @@
     "add_body": "It starts hidden: publish it once its content is ready.",
     "title_label": "Title",
     "slug_label": "Address",
-    "slug_hint": "Lowercase letters, numbers and hyphens, like size-guide.",
+    "slug_hint": "Lowercase letters, numbers and hyphens, like wiring-guide.",
     "published_label": "Published",
     "published_hint": "Hidden pages can only be seen in the theme editor.",
     "seo_title": "Search engine title",
@@ -2037,7 +2037,7 @@
       "low": "Low stock",
       "out": "Out of stock"
     },
-    "search_placeholder": "Search by product, SKU, size or colour",
+    "search_placeholder": "Search by product, SKU, option or colour",
     "columns": {
       "product": "Product",
       "sku": "SKU",
@@ -2436,7 +2436,7 @@
       },
       "descriptions": {
         "sales_by_product": "Units sold and item sales per product, before order discounts and shipping.",
-        "sales_by_variant": "Units sold and item sales per size and colour.",
+        "sales_by_variant": "Units sold and item sales per option and colour.",
         "sales_by_channel": "Orders by where the customer came from: an ad, a campaign link, another site, a draft order or directly.",
         "sales_by_discount": "Orders that used each discount and how much it took off.",
         "sales_by_country": "Orders by delivery country.",
@@ -3034,7 +3034,7 @@
   },
   "custom_data": {
     "title": "Custom data",
-    "subtitle": "Extra fields for products, collections and customers, like fabric, care instructions or a birthday.",
+    "subtitle": "Extra fields for products, collections and customers, like voltage, IP rating, a datasheet or a birthday.",
     "add": "Add field",
     "owners": {
       "product": "Products",

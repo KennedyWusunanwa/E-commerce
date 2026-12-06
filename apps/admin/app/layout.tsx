@@ -1,7 +1,7 @@
 import "@/app/globals.css";
 
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Manrope } from "next/font/google";
 
 import { Toaster } from "@repo/ui/components/ui/sonner";
 import { buildAdminMetadata, getAdminLocale } from "@repo/core/lib/admin-locale";
@@ -11,10 +11,11 @@ import { QueryProvider } from "@repo/core/providers/query-provider";
 import { StoreLanguagesProvider } from "@repo/core/providers/store-languages";
 import { ThemeProvider } from "@repo/core/providers/theme-provider";
 
-const geist_sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
-const geist_mono = Geist_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
-// Display serif kept so shared components using font-display render the same as in the store.
-const fraunces = Fraunces({ variable: "--font-serif", subsets: ["latin"] });
+// The same faces as the store: IBM Plex Sans for the interface, IBM Plex Mono for codes and
+// figures (font-mono), Manrope for titles (font-display).
+const plex_sans = IBM_Plex_Sans({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
+const plex_mono = IBM_Plex_Mono({ variable: "--font-mono-face", subsets: ["latin"], weight: ["400", "500"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildAdminMetadata();
@@ -34,7 +35,7 @@ export default async function AdminRootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={lang}
       suppressHydrationWarning
-      className={`${geist_sans.variable} ${geist_mono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${plex_sans.variable} ${plex_mono.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>

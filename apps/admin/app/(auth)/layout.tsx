@@ -1,4 +1,5 @@
 import { LanguageSelect } from "./components/language-select";
+import { BrandLogo } from "@repo/core/components/brand-mark";
 import { getAdminLocale } from "@repo/core/lib/admin-locale";
 import { getAdminDictionary } from "@repo/core/lib/i18n";
 import { languageOptions } from "@repo/core/lib/locale/language-options";
@@ -11,7 +12,7 @@ export default async function AdminAuthLayout({ children }: { children: React.Re
 
   return (
     <main className="bg-muted/40 flex flex-1 flex-col items-center justify-center gap-6 px-4 py-12">
-      <p className="text-lg font-semibold tracking-tight">{site_name}</p>
+      <BrandLogo name={site_name} />
       <div className="bg-background w-full max-w-sm rounded-xl border p-6 shadow-sm">{children}</div>
       <LanguageSelect lang={lang} label={dictionary.admin_shell.language} options={languageOptions()} />
     </main>

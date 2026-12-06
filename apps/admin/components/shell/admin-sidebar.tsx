@@ -26,6 +26,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+
+import { BrandMark } from "@repo/core/components/brand-mark";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -163,10 +165,13 @@ export function AdminSidebar({ lang, site_name, nav_items, settings_item, dictio
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/" onClick={closeOnPhone}>
-                <span className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-md text-sm font-semibold">
-                  {site_name.charAt(0).toUpperCase()}
+                {/* Wrapped: the menu button would shrink a bare icon to 16px. */}
+                <span className="flex size-8 shrink-0">
+                  <BrandMark />
                 </span>
-                <span className="truncate font-semibold">{site_name}</span>
+                <span className="font-display truncate text-lg leading-none font-extrabold tracking-[-0.045em] lowercase">
+                  {site_name}
+                </span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

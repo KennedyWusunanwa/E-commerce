@@ -49,7 +49,7 @@ export function Page({
             )}
             <div className="flex min-w-0 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-xl font-semibold tracking-tight">{title}</h1>
+                <h1 className="font-display truncate text-2xl font-bold tracking-[-0.03em]">{title}</h1>
                 {title_meta}
               </div>
               {subtitle && <p className="text-muted-foreground text-sm">{subtitle}</p>}

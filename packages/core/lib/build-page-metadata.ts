@@ -42,6 +42,9 @@ export async function buildPageMetadata({
       url: `${SITE_URL}/${lang}${path}`,
       locale: lang,
       type: "website",
+      // The store's link-preview picture (apps/store/public/og-image.png); pages with their own
+      // picture (products, blog posts) replace it.
+      images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: site_name }],
     },
     robots: is_private ? { index: false, follow: false } : undefined,
   };

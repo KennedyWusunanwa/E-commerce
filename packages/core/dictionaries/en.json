@@ -652,7 +652,14 @@
       "eyebrow": "Legal"
     },
     "missing": "This page is being prepared. If you have any questions in the meantime, please get in touch.",
-    "contact_cta": "Contact us"
+    "contact_cta": "Contact us",
+    "not_found": {
+      "eyebrow": "Error 404",
+      "title": "This page isn't on the shelf.",
+      "body": "The link may be old, or the product may have been removed. Search the catalogue or start again from the home page.",
+      "home": "Back to home",
+      "shop": "Browse all products"
+    }
   },
   "contact": {
     "meta_title": "Contact",

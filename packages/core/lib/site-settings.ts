@@ -129,6 +129,31 @@ export const shipping_zones_schema = z
     return new Set(ids).size === ids.length;
   }, "duplicate_rate");
 
+// Starting text for the legal pages (Settings → Legal), written for a store in Ghana. A starting
+// point for the owner to edit and have checked, not legal advice. Paragraphs are separated by a
+// blank line.
+const DEFAULT_PRIVACY_POLICY = [
+  "This policy explains what personal information we collect when you use this store, why we collect it and what you can do about it. We handle personal data in line with Ghana's Data Protection Act, 2012 (Act 843).",
+  "What we collect. When you place an order or open an account we collect your name, email address, phone number and delivery address, and we keep a record of what you ordered. When you write to us through the contact form we keep your message. We do not store card or Mobile Money details: payments are handled by our payment provider, Paystack, on its own secure page.",
+  "Why we use it. We use your details to process and deliver your orders, to send you order updates, to answer your questions and to keep the records the law requires. We send marketing emails or messages only if you have asked for them, and every one includes a way to stop.",
+  "Who we share it with. We share only what is needed with the companies that help us run the store: the payment provider, delivery couriers, and our website and email providers. We do not sell your information.",
+  "Cookies. The store uses cookies that are needed for the cart, checkout and sign-in to work. With your permission we also use cookies to measure visits and advertising. You can change your choice at any time from Cookie settings at the bottom of every page.",
+  "How long we keep it. We keep order records for as long as tax and consumer law require, and account details until you ask us to close the account.",
+  "Your rights. You can ask to see the information we hold about you, to have it corrected or deleted, and to stop marketing messages. To do so, write to us through the contact page. You may also complain to the Data Protection Commission of Ghana.",
+].join("\n\n");
+
+const DEFAULT_TERMS = [
+  "These terms apply to every order placed through this store. By placing an order you agree to them.",
+  "Products and prices. We describe and photograph products as accurately as we can. Prices are shown in Ghana cedis and include the taxes stated at checkout. We may correct an obvious pricing mistake; if we do, we will tell you and you may cancel the order for a full refund.",
+  "Orders. Your order is an offer to buy. It is accepted when we confirm it by email. If a product turns out to be unavailable we will tell you and refund anything you have paid for it.",
+  "Payment. You can pay with Mobile Money or a bank card through Paystack, or with cash on delivery where it is offered. Goods remain ours until they are paid for in full.",
+  "Delivery. Delivery options, costs and estimated times are shown at checkout. Times are estimates. Please check the goods when they arrive and tell us within 48 hours if something is missing or damaged.",
+  "Returns. Unused products in their original packaging can be returned within the period shown on the product page for a refund or exchange. Cable cut to length and items that have been installed or used cannot be returned unless they are faulty.",
+  "Warranty. Products carry the manufacturer's warranty stated on the product page. The warranty does not cover damage from incorrect installation, misuse or power surges.",
+  "Safety. Electrical products must be installed by a qualified electrician and in line with the wiring regulations that apply in Ghana. We are not responsible for loss or damage caused by incorrect installation or use.",
+  "Law. These terms are governed by the laws of Ghana. Nothing in them limits rights you have under Ghanaian consumer law.",
+].join("\n\n");
+
 export const SITE_SETTINGS = {
   // General
   SITE_NAME: setting({
@@ -423,14 +448,14 @@ export const SITE_SETTINGS = {
   PRIVACY_POLICY: setting({
     category: "content",
     schema: localized_text_schema,
-    default_value: {},
+    default_value: { en: DEFAULT_PRIVACY_POLICY },
     is_public: true,
     input: "localized_long_text",
   }),
   TERMS_AND_CONDITIONS: setting({
     category: "content",
     schema: localized_text_schema,
-    default_value: {},
+    default_value: { en: DEFAULT_TERMS },
     is_public: true,
     input: "localized_long_text",
   }),

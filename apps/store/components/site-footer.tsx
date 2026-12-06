@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { NewsletterForm } from "@/components/sections/newsletter-form";
-import { BrandLogo } from "@/components/storefront/brand-mark";
+import { BrandLogo } from "@repo/core/components/brand-mark";
 import { sectionHref } from "@/components/sections/section-link";
 import { CountryPicker } from "@/components/storefront/country-picker";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";

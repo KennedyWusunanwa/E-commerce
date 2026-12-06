@@ -176,7 +176,7 @@ export function ProductVariants({
             <Input
               id="variant-sizes"
               value={sizes_text}
-              placeholder="XS, S, M, L, XL"
+              placeholder="6 A, 10 A, 16 A"
               aria-describedby="variant-sizes-hint"
               onChange={(event) => setSizesText(event.target.value)}
             />

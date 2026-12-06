@@ -652,7 +652,14 @@
       "eyebrow": "Note legali"
     },
     "missing": "Stiamo preparando questa pagina. Se nel frattempo hai domande, scrivici.",
-    "contact_cta": "Contattaci"
+    "contact_cta": "Contattaci",
+    "not_found": {
+      "eyebrow": "Errore 404",
+      "title": "Questa pagina non è sullo scaffale.",
+      "body": "Il link potrebbe essere vecchio o il prodotto rimosso. Cerca nel catalogo o riparti dalla home.",
+      "home": "Torna alla home",
+      "shop": "Vedi tutti i prodotti"
+    }
   },
   "contact": {
     "meta_title": "Contatti",

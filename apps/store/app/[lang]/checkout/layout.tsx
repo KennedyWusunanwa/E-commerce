@@ -2,7 +2,7 @@ import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
-import { BrandLogo } from "@/components/storefront/brand-mark";
+import { BrandLogo } from "@repo/core/components/brand-mark";
 import { LiveThemeStyle } from "@/components/live-theme-style";
 import { getDictionary } from "@repo/core/lib/i18n";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";

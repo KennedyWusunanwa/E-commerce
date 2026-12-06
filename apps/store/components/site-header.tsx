@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { AnnouncementBar, type AnnouncementMessage } from "@/components/storefront/announcement-bar";
-import { BrandLogo } from "@/components/storefront/brand-mark";
+import { BrandLogo } from "@repo/core/components/brand-mark";
 import { CartButton } from "@/components/storefront/cart-button";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
 import { MobileMenu, type NavItem } from "@/components/storefront/mobile-menu";

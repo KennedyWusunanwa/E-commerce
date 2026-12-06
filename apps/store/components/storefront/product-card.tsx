@@ -151,17 +151,8 @@ export function ProductCard({
             {title}
           </Link>
         </h3>
-        <div className={cn(is_framed && "mt-auto pt-1")}>
-          <ProductPrice
-            price={product.price}
-            compare_at_price={product.compare_at_price}
-            currency={currency}
-            lang={lang}
-            from_label={product.has_price_range ? dictionary.from : undefined}
-          />
-        </div>
         {product.colors.length > 1 && (
-          <ul className="mt-1 flex items-center gap-1.5" aria-label={dictionary.colors}>
+          <ul className="flex items-center gap-1.5 py-0.5" aria-label={dictionary.colors}>
             {product.colors.slice(0, MAX_SWATCHES).map((color) => (
               <li
                 key={color.name}
@@ -179,6 +170,15 @@ export function ProductCard({
             )}
           </ul>
         )}
+        <div className={cn(is_framed && "mt-auto pt-1")}>
+          <ProductPrice
+            price={product.price}
+            compare_at_price={product.compare_at_price}
+            currency={currency}
+            lang={lang}
+            from_label={product.has_price_range ? dictionary.from : undefined}
+          />
+        </div>
       </div>
     </article>
   );
