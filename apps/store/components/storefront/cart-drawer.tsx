@@ -1,6 +1,6 @@
 "use client";
 
-import { LockIcon, MinusIcon, PlusIcon, ShoppingBagIcon, Trash2Icon } from "lucide-react";
+import { LockIcon, MinusIcon, PlusIcon, ShoppingCartSimpleIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -90,7 +90,7 @@ export function CartDrawer({
           </div>
         ) : items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-            <ShoppingBagIcon className="text-muted-foreground size-10" strokeWidth={1.25} aria-hidden />
+            <ShoppingCartSimpleIcon className="text-muted-foreground size-10" aria-hidden />
             <p className="font-medium">{dictionary.empty_title}</p>
             <p className="text-muted-foreground text-sm">{dictionary.empty_body}</p>
             <Button variant="outline" className="h-11" onClick={close}>
@@ -167,7 +167,7 @@ export function CartDrawer({
                           aria-label={dictionary.remove.replace("{title}", line.title)}
                           onClick={() => removeItem(line.variant_id)}
                         >
-                          <Trash2Icon />
+                          <TrashIcon />
                         </Button>
                       </div>
                     </div>

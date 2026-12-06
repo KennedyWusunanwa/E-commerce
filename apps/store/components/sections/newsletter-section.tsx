@@ -14,7 +14,7 @@ export function NewsletterSection({ section, lang, dictionary }: NewsletterSecti
   return (
     <section className="bg-muted/50 border-y">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-14 text-center sm:py-16">
-        {heading && <h2 className="font-display text-3xl font-medium tracking-tight">{heading}</h2>}
+        {heading && <h2 className="font-display text-3xl font-bold tracking-[-0.03em]">{heading}</h2>}
         {body && <p className="text-muted-foreground max-w-md">{body}</p>}
         <NewsletterForm
           id={`newsletter-${section.id}`}

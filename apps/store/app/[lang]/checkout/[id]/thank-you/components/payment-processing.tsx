@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircleIcon } from "lucide-react";
+import { CircleNotchIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -26,8 +26,8 @@ export function PaymentProcessing({ title, body, slow }: PaymentProcessingProps)
 
   return (
     <div role="status" className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-24 text-center">
-      <LoaderCircleIcon className="text-muted-foreground size-10 animate-spin" strokeWidth={1.5} aria-hidden />
-      <h1 className="font-display text-2xl font-medium tracking-tight">{title}</h1>
+      <CircleNotchIcon className="text-muted-foreground size-10 animate-spin" aria-hidden />
+      <h1 className="font-display text-2xl font-bold tracking-[-0.03em]">{title}</h1>
       <p className="text-muted-foreground">{is_slow ? slow : body}</p>
     </div>
   );

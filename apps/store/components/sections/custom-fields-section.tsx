@@ -77,20 +77,24 @@ export function CustomFieldsSection({ section, fields, lang, text }: CustomField
   const heading = localized(section.settings.heading, locale);
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-10">
-      <div className="max-w-2xl">
-        {heading && <h2 className="font-display mb-6 text-2xl font-medium tracking-tight">{heading}</h2>}
-        <dl className="divide-y border-y">
-          {shown.map((field) => (
-            <div key={field.key} className="grid gap-1 py-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-4">
-              <dt className="text-muted-foreground text-sm">{localized(field.name, locale) || field.key}</dt>
-              <dd className="text-sm">
-                <FieldValue field={field} lang={lang} text={text} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <section className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      {heading && (
+        <h2 className="font-display border-t pt-5 text-2xl font-bold tracking-[-0.03em] sm:text-[2rem] sm:leading-tight">
+          {heading}
+        </h2>
+      )}
+      <dl className="divide-y border-y">
+        {shown.map((field) => (
+          <div key={field.key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3">
+            <dt className="text-muted-foreground font-mono text-xs leading-5 tracking-[0.08em] uppercase">
+              {localized(field.name, locale) || field.key}
+            </dt>
+            <dd className="text-sm font-medium">
+              <FieldValue field={field} lang={lang} text={text} />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

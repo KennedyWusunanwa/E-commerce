@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "lucide-react";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
 import type { OrderSummary } from "@repo/core/actions/account";
@@ -45,7 +45,7 @@ export function OrderList({
             <span className="text-sm font-medium tabular-nums">
               {formatCurrency(order.total, order.currency || default_currency, lang)}
             </span>
-            <ChevronRightIcon className="text-muted-foreground size-4 shrink-0" aria-hidden />
+            <CaretRightIcon className="text-muted-foreground size-4 shrink-0" aria-hidden />
           </Link>
         </li>
       ))}

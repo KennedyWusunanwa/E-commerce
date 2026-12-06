@@ -24,26 +24,37 @@ type ProductCardProps = {
   card_style?: ThemeSettings["product_card"];
 };
 
-// What each theme card style changes: the frame, the image corners, the text and the badges.
+// What each theme card style changes: the frame, the picture's shape and fit, the text and the badges.
 const CARD_STYLES = {
-  plain: { article: "", image: "rounded-lg", body: "", title: "", badge: "bg-background/90 rounded-full" },
-  framed: {
-    article: "bg-card rounded-lg border p-3",
-    image: "rounded-md",
-    body: "items-center text-center",
+  plain: {
+    article: "gap-3",
+    media: "aspect-[3/4] rounded-lg",
+    fit: "object-cover",
+    body: "",
     title: "",
     badge: "bg-background/90 rounded-full",
   },
+  // Catalogue card: a ruled frame, a square picture shown whole, text on the left.
+  framed: {
+    article: "bg-card hover:border-foreground/40 h-full overflow-hidden rounded-lg border transition-colors",
+    media: "aspect-square border-b",
+    fit: "object-contain p-3 sm:p-4",
+    body: "gap-1.5 p-3 sm:p-4",
+    title: "line-clamp-2",
+    badge: "rounded-sm",
+  },
   minimal: {
-    article: "",
-    image: "rounded-none",
+    article: "gap-3",
+    media: "aspect-[3/4] rounded-none",
+    fit: "object-cover",
     body: "gap-0.5",
     title: "text-xs tracking-wide uppercase",
     badge: "bg-background/90 rounded-none",
   },
   bold: {
-    article: "border-foreground border-2",
-    image: "rounded-none",
+    article: "border-foreground gap-3 border-2",
+    media: "aspect-[3/4] rounded-none",
+    fit: "object-cover",
     body: "px-3 pb-3",
     title: "font-semibold uppercase",
     badge: "bg-primary text-primary-foreground rounded-none",
@@ -59,14 +70,16 @@ export function ProductCard({
   card_style = "plain",
 }: ProductCardProps) {
   const style = CARD_STYLES[card_style];
+  const is_framed = card_style === "framed";
   const title = localized(product.title, lang as Locale);
   const discount = discountPercent(product.price, product.compare_at_price);
   const is_new = product.is_new;
   const extra_colors = product.colors.length - MAX_SWATCHES;
+  const badge = "px-2 py-1 font-mono text-[0.6875rem] leading-none font-medium tracking-[0.06em] uppercase";
 
   return (
-    <article className={cn("group relative flex flex-col gap-3", style.article)}>
-      <div className={cn("bg-muted relative aspect-[3/4] overflow-hidden", style.image)}>
+    <article className={cn("group relative flex flex-col", style.article)}>
+      <div className={cn("bg-muted relative overflow-hidden", is_framed && "bg-card", style.media)}>
         {product.image ? (
           <>
             <Image
@@ -76,7 +89,8 @@ export function ProductCard({
               priority={is_priority}
               sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
               className={cn(
-                "object-cover transition duration-500 group-hover:scale-[1.03]",
+                "transition duration-500 group-hover:scale-[1.03]",
+                style.fit,
                 product.hover_image && "group-hover:opacity-0",
               )}
             />
@@ -86,50 +100,66 @@ export function ProductCard({
                 alt=""
                 fill
                 sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-                className="object-cover opacity-0 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                className={cn(
+                  "opacity-0 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100",
+                  style.fit,
+                )}
               />
             )}
           </>
         ) : (
-          // No photo yet: a calm placeholder with the product name instead of a broken image.
-          <div className="from-muted to-secondary flex size-full items-center justify-center bg-gradient-to-br p-6">
-            <span className="font-display text-muted-foreground line-clamp-3 text-center text-xl">{title}</span>
+          // No photo yet: the socket outline as a calm placeholder instead of a broken image.
+          <div className="flex size-full items-center justify-center" aria-hidden>
+            <svg viewBox="0 0 64 64" className="text-border size-2/5">
+              <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="currentColor" strokeWidth="2" />
+              <rect x="28" y="12" width="8" height="18" rx="1.5" fill="currentColor" />
+              <rect x="11" y="38" width="16" height="8" rx="1.5" fill="currentColor" />
+              <rect x="37" y="38" width="16" height="8" rx="1.5" fill="currentColor" />
+            </svg>
           </div>
         )}
 
         <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
           {product.is_sold_out ? (
-            <span className={cn("px-2.5 py-1 text-xs font-medium", style.badge)}>{dictionary.sold_out}</span>
+            <span className={cn(badge, style.badge, is_framed && "bg-muted text-muted-foreground")}>
+              {dictionary.sold_out}
+            </span>
           ) : discount > 0 ? (
             <span
               className={cn(
-                "text-destructive px-2.5 py-1 text-xs font-semibold",
+                badge,
+                "text-destructive",
                 style.badge,
+                is_framed && "bg-foreground text-background",
                 card_style === "bold" && "text-primary-foreground",
               )}
             >
               -{discount}%
             </span>
           ) : is_new ? (
-            <span className={cn("px-2.5 py-1 text-xs font-medium", style.badge)}>{dictionary.new}</span>
+            <span className={cn(badge, style.badge, is_framed && "bg-brand text-brand-foreground")}>
+              {dictionary.new}
+            </span>
           ) : null}
         </div>
         <WishlistButton product_id={product.id} dictionary={dictionary.wishlist} className="absolute top-2 right-2" />
       </div>
 
-      <div className={cn("flex flex-col gap-1", style.body)}>
-        <h3 className={cn("text-sm leading-snug font-medium", style.title)}>
+      <div className={cn("flex flex-1 flex-col gap-1", style.body)}>
+        <h3 className={cn("text-sm leading-snug font-medium text-pretty", style.title)}>
           <Link href={`/${lang}/shop/${product.slug}`} className="after:absolute after:inset-0">
             {title}
           </Link>
         </h3>
-        <ProductPrice
-          price={product.price}
-          compare_at_price={product.compare_at_price}
-          currency={currency}
-          lang={lang}
-          from_label={product.has_price_range ? dictionary.from : undefined}
-        />
+        <div className={cn(is_framed && "mt-auto pt-1")}>
+          <ProductPrice
+            price={product.price}
+            compare_at_price={product.compare_at_price}
+            currency={currency}
+            lang={lang}
+            from_label={product.has_price_range ? dictionary.from : undefined}
+          />
+        </div>
         {product.colors.length > 1 && (
           <ul className="mt-1 flex items-center gap-1.5" aria-label={dictionary.colors}>
             {product.colors.slice(0, MAX_SWATCHES).map((color) => (

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { NewsletterForm } from "@/components/sections/newsletter-form";
+import { BrandLogo } from "@/components/storefront/brand-mark";
 import { sectionHref } from "@/components/sections/section-link";
 import { CountryPicker } from "@/components/storefront/country-picker";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
@@ -89,6 +90,7 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
     address.country ? countryName(address.country, lang) : "",
   ].filter(Boolean);
   const payment_methods = enabledPaymentNames(settings, locale);
+  const language_options = languageOptions(publishedLocales(settings.LANGUAGES));
 
   return (
     <footer
@@ -100,7 +102,7 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col gap-1">
               {newsletter_heading && (
-                <h2 className="font-display text-2xl font-medium tracking-tight">{newsletter_heading}</h2>
+                <h2 className="font-display text-2xl font-bold tracking-[-0.03em]">{newsletter_heading}</h2>
               )}
               {newsletter_body && <p className="text-muted-foreground text-sm">{newsletter_body}</p>}
             </div>
@@ -118,13 +120,13 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
       )}
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:flex lg:gap-12">
         <div className="flex flex-col gap-4 lg:flex-[1.5]">
-          <Link href={`/${lang}`} className="font-display w-fit text-2xl font-medium tracking-tight">
-            {settings.SITE_NAME}
+          <Link href={`/${lang}`} className="w-fit">
+            <BrandLogo name={settings.SITE_NAME} />
           </Link>
           {about_text && <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">{about_text}</p>}
           {socials.length > 0 && (
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium">{text.follow}</span>
+              <span className="text-muted-foreground font-mono text-xs tracking-[0.1em] uppercase">{text.follow}</span>
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 {socials.map(([network, url]) => (
                   <li key={network}>
@@ -149,7 +151,7 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
 
         {footer.show_contact && (
           <div className="flex flex-col gap-3 lg:flex-1">
-            <h2 className="text-sm font-medium">{text.contact_title}</h2>
+            <h2 className="text-muted-foreground font-mono text-xs tracking-[0.1em] uppercase">{text.contact_title}</h2>
             <address className="text-muted-foreground flex flex-col gap-1.5 text-sm not-italic">
               {settings.SITE_CONTACT.email && (
                 <a href={`mailto:${settings.SITE_CONTACT.email}`} className="hover:text-foreground">
@@ -194,12 +196,9 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
               labels={dictionary.store.header.themes}
               variant="footer"
             />
-            <LanguageSwitcher
-              lang={lang}
-              label={text.language}
-              options={languageOptions(publishedLocales(settings.LANGUAGES))}
-              variant="footer"
-            />
+            {language_options.length > 1 && (
+              <LanguageSwitcher lang={lang} label={text.language} options={language_options} variant="footer" />
+            )}
           </div>
         </div>
       </div>
@@ -210,7 +209,7 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
 function FooterColumn({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div className="flex flex-col gap-3 lg:flex-1">
-      <h2 className="text-sm font-medium">{title}</h2>
+      <h2 className="text-muted-foreground font-mono text-xs tracking-[0.1em] uppercase">{title}</h2>
       <ul className="flex flex-col gap-2 text-sm">
         {links.map((link, index) => (
           <li key={`${index}-${link.href}`}>

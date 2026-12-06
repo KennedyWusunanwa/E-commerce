@@ -35,7 +35,11 @@ export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
         currency={settings.CURRENCY}
         free_shipping_threshold={settings.FREE_SHIPPING_THRESHOLD}
         tax_included={settings.TAX_INCLUDED}
-        assurances={trustBadges(settings, dictionary.store.trust, lang).map(({ title, body, amount }) => ({ title, body, amount }))}
+        assurances={trustBadges(settings, dictionary.store.trust, lang).map(({ title, body, amount }) => ({
+          title,
+          body,
+          amount,
+        }))}
         dictionary={dictionary.cart}
         errors={dictionary.errors}
         loading_label={dictionary.common.loading}

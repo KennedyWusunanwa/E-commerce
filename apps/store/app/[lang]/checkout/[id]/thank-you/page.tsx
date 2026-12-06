@@ -1,4 +1,4 @@
-import { CircleCheckIcon } from "lucide-react";
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -83,12 +83,12 @@ export default async function ThankYouPage({ params }: PageProps<"/[lang]/checko
       />
       <div className="flex flex-col gap-8">
         <div className="flex items-start gap-4">
-          <CircleCheckIcon className="text-primary mt-1 size-10 shrink-0" strokeWidth={1.25} aria-hidden />
+          <CheckCircleIcon className="text-primary mt-1 size-10 shrink-0" aria-hidden />
           <div className="flex flex-col gap-1">
             <p className="text-muted-foreground text-sm">
               {text.order_number.replace("{number}", String(order.order_number))}
             </p>
-            <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{text.title}</h1>
+            <h1 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{text.title}</h1>
           </div>
         </div>
 

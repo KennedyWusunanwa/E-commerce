@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOutIcon } from "lucide-react";
+import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -67,7 +67,7 @@ export function AccountNav({ lang, dictionary, errors }: AccountNavProps) {
         onClick={onSignOut}
         disabled={sign_out.isPending}
       >
-        <LogOutIcon />
+        <SignOutIcon />
         <span className="max-sm:sr-only">{dictionary.sign_out}</span>
       </Button>
     </div>

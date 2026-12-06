@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -246,7 +246,7 @@ export default async function AccountOrderPage({ params }: PageProps<"/[lang]/ac
                         className="flex w-fit items-center gap-1 font-medium underline-offset-4 hover:underline"
                       >
                         {text.track_package}
-                        <ExternalLinkIcon className="size-3.5" aria-hidden />
+                        <ArrowSquareOutIcon className="size-3.5" aria-hidden />
                       </a>
                     )}
                   </div>

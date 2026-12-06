@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -50,7 +50,7 @@ export function LanguageSwitcher({ lang, label, options, variant = "header" }: L
           <span className={cn(variant === "header" && "hidden text-xs font-semibold uppercase sm:inline")}>
             {variant === "header" ? current.value : current.label}
           </span>
-          <ChevronDownIcon className="text-muted-foreground size-3.5" />
+          <CaretDownIcon className="text-muted-foreground size-3.5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-40">

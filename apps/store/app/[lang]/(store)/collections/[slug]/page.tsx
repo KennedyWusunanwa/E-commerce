@@ -81,7 +81,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           </div>
         )}
         <div className="flex max-w-2xl flex-col gap-3">
-          <h1 className="font-display text-3xl font-medium tracking-tight md:text-4xl">{title}</h1>
+          <h1 className="font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">{title}</h1>
           {description && (
             <div className="text-muted-foreground flex flex-col gap-2 leading-relaxed">
               {description.split(/\n{2,}/).map((paragraph) => (

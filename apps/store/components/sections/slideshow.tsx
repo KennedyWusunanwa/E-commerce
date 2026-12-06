@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -47,7 +47,7 @@ export function Slideshow({ slides, autoplay_seconds, height, alignment, is_firs
   const step = (delta: number) => setIndex((value) => (value + delta + count) % count);
   const is_left = alignment === "left";
   const heading_class =
-    "font-display max-w-3xl text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-6xl";
+    "font-display max-w-3xl text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-balance sm:text-6xl";
 
   return (
     <section
@@ -133,7 +133,7 @@ export function Slideshow({ slides, autoplay_seconds, height, alignment, is_firs
             aria-label={labels.previous}
             className="bg-background/80 text-foreground hover:bg-background rounded-full p-1.5 shadow-sm"
           >
-            <ChevronLeftIcon className="size-4" aria-hidden />
+            <CaretLeftIcon className="size-4" aria-hidden />
           </button>
           <div className="flex items-center gap-1.5">
             {slides.map((slide, slide_index) => (
@@ -156,7 +156,7 @@ export function Slideshow({ slides, autoplay_seconds, height, alignment, is_firs
             aria-label={labels.next}
             className="bg-background/80 text-foreground hover:bg-background rounded-full p-1.5 shadow-sm"
           >
-            <ChevronRightIcon className="size-4" aria-hidden />
+            <CaretRightIcon className="size-4" aria-hidden />
           </button>
         </div>
       )}

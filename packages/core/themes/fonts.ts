@@ -6,6 +6,7 @@ export const FONTS = {
   inter: { label: "Inter", variable: "--font-inter", kind: "sans" },
   dm_sans: { label: "DM Sans", variable: "--font-dm-sans", kind: "sans" },
   manrope: { label: "Manrope", variable: "--font-manrope", kind: "sans" },
+  ibm_plex_sans: { label: "IBM Plex Sans", variable: "--font-plex-sans", kind: "sans" },
   fraunces: { label: "Fraunces", variable: "--font-fraunces", kind: "serif" },
   playfair: { label: "Playfair Display", variable: "--font-playfair", kind: "serif" },
   cormorant: { label: "Cormorant Garamond", variable: "--font-cormorant", kind: "serif" },

@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog/[
         <Link href={`/${lang}/blog`} className="text-muted-foreground hover:text-foreground text-sm">
           ← {text.back}
         </Link>
-        <h1 className="font-display text-3xl font-medium tracking-tight text-balance md:text-5xl">{title}</h1>
+        <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl">{title}</h1>
         <p className="text-muted-foreground flex flex-wrap items-center gap-x-2 text-sm">
           {post.published_at && <time dateTime={post.published_at}>{formatDate(post.published_at, lang)}</time>}
           {post.author && (

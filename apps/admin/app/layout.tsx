@@ -12,7 +12,7 @@ import { StoreLanguagesProvider } from "@repo/core/providers/store-languages";
 import { ThemeProvider } from "@repo/core/providers/theme-provider";
 
 const geist_sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
-const geist_mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const geist_mono = Geist_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 // Display serif kept so shared components using font-display render the same as in the store.
 const fraunces = Fraunces({ variable: "--font-serif", subsets: ["latin"] });
 

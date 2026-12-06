@@ -18,7 +18,7 @@ export function RichTextSection({ section, lang }: { section: SectionOf<"rich_te
         is_center && "items-center text-center",
       )}
     >
-      {heading && <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{heading}</h2>}
+      {heading && <h2 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{heading}</h2>}
       {body && <RichText text={body} className={cn("text-base sm:text-lg", is_center && "items-center")} />}
     </section>
   );

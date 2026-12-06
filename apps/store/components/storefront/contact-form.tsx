@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheckIcon } from "lucide-react";
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -58,7 +58,7 @@ export function ContactForm({ dictionary, common, errors, validation }: ContactF
   if (sent_to) {
     return (
       <div role="status" className="flex flex-col items-start gap-4 rounded-xl border p-8">
-        <CircleCheckIcon className="text-primary size-8" strokeWidth={1.5} aria-hidden />
+        <CheckCircleIcon className="text-primary size-8" aria-hidden />
         <div className="flex flex-col gap-1">
           <p className="text-lg font-semibold">{dictionary.sent_title}</p>
           <p className="text-muted-foreground">

@@ -22,7 +22,7 @@ export default async function UnsubscribePage({ params, searchParams }: PageProp
   const dictionary = await getDictionary(lang);
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 py-16 text-center">
-      <h1 className="font-display text-3xl font-medium tracking-tight">{dictionary.unsubscribe.title}</h1>
+      <h1 className="font-display text-3xl font-bold tracking-[-0.03em]">{dictionary.unsubscribe.title}</h1>
       <UnsubscribeForm
         lang={lang}
         user_id={first(query.u)}

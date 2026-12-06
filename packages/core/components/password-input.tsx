@@ -1,6 +1,6 @@
 "use client";
 
-import { EyeIcon, EyeOffIcon } from "lucide-react";
+import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState, type ComponentProps } from "react";
 
 import { Button } from "@repo/ui/components/ui/button";
@@ -27,7 +27,7 @@ export function PasswordInput({ show_label, hide_label, className, ...props }: P
         aria-pressed={is_visible}
         onClick={() => setIsVisible((value) => !value)}
       >
-        {is_visible ? <EyeOffIcon /> : <EyeIcon />}
+        {is_visible ? <EyeSlashIcon /> : <EyeIcon />}
       </Button>
     </div>
   );

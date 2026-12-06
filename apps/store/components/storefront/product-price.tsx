@@ -21,8 +21,14 @@ export function ProductPrice({ price, compare_at_price, currency, lang, from_lab
   const formatted = prices.format(prices.price(price));
 
   return (
-    <p className={cn("flex flex-wrap items-baseline gap-x-2", size === "lg" ? "text-2xl" : "text-sm")}>
-      <span className={cn("font-medium tabular-nums", is_on_sale && "text-destructive")}>
+    <p className={cn("flex flex-wrap items-baseline gap-x-2", size === "lg" ? "text-3xl" : "text-[0.9375rem]")}>
+      <span
+        className={cn(
+          "font-display font-bold tabular-nums",
+          size === "lg" ? "tracking-[-0.03em]" : "tracking-[-0.01em]",
+          is_on_sale && "text-destructive",
+        )}
+      >
         {from_label ? from_label.replace("{price}", formatted) : formatted}
       </span>
       {is_on_sale && (

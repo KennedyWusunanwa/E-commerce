@@ -309,7 +309,10 @@
         "light": "Claro",
         "dark": "Oscuro",
         "system": "Sistema"
-      }
+      },
+      "search_placeholder": "Busca cables, interruptores, disyuntores…",
+      "whatsapp": "WhatsApp",
+      "categories_label": "Todas las categorías"
     },
     "announcement": {
       "free_shipping": "Envío gratis en pedidos desde {amount}"
@@ -364,7 +367,7 @@
       "show_results": "Ver resultados",
       "category": "Categoría",
       "all_categories": "Todos los productos",
-      "size": "Talla",
+      "size": "Tamaño / potencia",
       "clothing_sizes": "Tallas de ropa",
       "shoe_sizes": "Tallas de calzado",
       "color": "Color",
@@ -394,8 +397,8 @@
       "shop": "Tienda",
       "breadcrumb": "Ruta de navegación",
       "color": "Color",
-      "size": "Talla",
-      "select_size": "Elige una talla",
+      "size": "Opción",
+      "select_size": "Elige una opción",
       "quantity": "Cantidad",
       "decrease": "Reducir cantidad",
       "increase": "Aumentar cantidad",
@@ -511,7 +514,7 @@
     "custom_fields": {
       "yes": "Sí",
       "no": "No",
-      "open_file": "Abrir archivo"
+      "open_file": "Descargar ficha técnica"
     }
   },
   "cart": {

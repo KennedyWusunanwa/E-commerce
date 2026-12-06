@@ -22,7 +22,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
   if (!result.ok && result.error === "checkout_expired") {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-24 text-center">
-        <h1 className="font-display text-3xl font-medium">{dictionary.checkout.expired_title}</h1>
+        <h1 className="font-display text-3xl font-bold">{dictionary.checkout.expired_title}</h1>
         <p className="text-muted-foreground">{dictionary.checkout.expired_body}</p>
         <Button asChild size="lg">
           <Link href={`/${lang}/cart`}>{dictionary.checkout.back_to_cart}</Link>

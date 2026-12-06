@@ -1,4 +1,10 @@
-import { BanknoteIcon, ChevronDownIcon, RotateCcwIcon, ShieldCheckIcon, TruckIcon } from "lucide-react";
+import {
+  ArrowCounterClockwiseIcon,
+  CaretDownIcon,
+  MoneyIcon,
+  ShieldCheckIcon,
+  TruckIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
 import { getProductReviews } from "@repo/core/actions/reviews";
@@ -48,9 +54,9 @@ export async function ProductMainSection({ section, product, lang, settings, dic
       ? { Icon: TruckIcon, label: text.free_shipping.replace("{amount}", money(settings.FREE_SHIPPING_THRESHOLD)) }
       : null,
     settings.RETURNS_DAYS > 0
-      ? { Icon: RotateCcwIcon, label: text.returns.replace("{days}", String(settings.RETURNS_DAYS)) }
+      ? { Icon: ArrowCounterClockwiseIcon, label: text.returns.replace("{days}", String(settings.RETURNS_DAYS)) }
       : null,
-    hasCashOnDelivery(settings) ? { Icon: BanknoteIcon, label: text.cod } : null,
+    hasCashOnDelivery(settings) ? { Icon: MoneyIcon, label: text.cod } : null,
     { Icon: ShieldCheckIcon, label: text.secure },
   ].filter((item) => item !== null);
 
@@ -137,12 +143,12 @@ export async function ProductMainSection({ section, product, lang, settings, dic
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-2">
                 {product.category && (
-                  <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">
+                  <p className="text-muted-foreground font-mono text-xs tracking-[0.12em] uppercase">
                     {localized(product.category.name, locale)}
                   </p>
                 )}
                 <div className="flex items-start justify-between gap-3">
-                  <h1 className="font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl">
+                  <h1 className="font-display text-3xl leading-tight font-bold tracking-[-0.03em] sm:text-4xl">
                     {title}
                   </h1>
                   <WishlistButton product_id={product.id} dictionary={dictionary.store.wishlist} variant="inline" />
@@ -172,7 +178,7 @@ export async function ProductMainSection({ section, product, lang, settings, dic
               />
 
               {section.settings.show_assurances && (
-                <ul className="bg-muted/40 flex flex-col gap-3 rounded-lg p-4 text-sm">
+                <ul className="flex flex-col gap-3 rounded-lg border p-4 text-sm">
                   {assurances.map(({ Icon, label }) => (
                     <li key={label} className="flex items-center gap-3">
                       <Icon className="text-muted-foreground size-4 shrink-0" aria-hidden />
@@ -230,7 +236,7 @@ function Disclosure({ title, is_open, children }: { title: string; is_open?: boo
     <details className="group py-4" open={is_open}>
       <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium [&::-webkit-details-marker]:hidden">
         {title}
-        <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+        <CaretDownIcon className="size-4 transition-transform group-open:rotate-180" aria-hidden />
       </summary>
       <div className="pt-3">{children}</div>
     </details>

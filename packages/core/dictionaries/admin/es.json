@@ -1474,6 +1474,7 @@
     "delete_body": "Se eliminan el tema y sus versiones. Tu tienda no cambia.",
     "deleted": "Tema eliminado.",
     "templates": {
+      "voltkrom": "Material eléctrico: grafito sobre papel cálido, un amarillo de señal y etiquetas mono para las especificaciones.",
       "atelier": "Editorial y sereno: títulos con serifa, neutros suaves y el logo junto al menú.",
       "minimal": "Mucho espacio en blanco, una tipografía limpia, esquinas rectas y botones con borde.",
       "bold": "Estilo streetwear: mayúsculas condensadas, un color de acento fuerte y una cabecera oscura.",
@@ -1665,6 +1666,7 @@
         "color_foreground": "Texto",
         "color_primary": "Botones y acentos",
         "color_muted": "Superficies suaves",
+        "color_accent": "Color de señal",
         "contrast_warning": "El texto puede leerse mal sobre este fondo (contraste {ratio}:1, lo ideal es al menos 4,5:1).",
         "typography": "Tipografía",
         "heading_font": "Títulos",

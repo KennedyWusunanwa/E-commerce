@@ -1,6 +1,6 @@
 "use client";
 
-import { HeartIcon } from "lucide-react";
+import { HeartIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { useWishlist } from "@repo/core/hooks/use-wishlist";
 import { cn } from "@repo/ui/lib/utils";
@@ -33,7 +33,7 @@ export function WishlistButton({ product_id, dictionary, variant = "overlay", cl
         className,
       )}
     >
-      <HeartIcon className={cn("size-4", is_saved && "fill-current")} aria-hidden />
+      <HeartIcon className="size-4" weight={is_saved ? "fill" : "regular"} aria-hidden />
     </button>
   );
 }

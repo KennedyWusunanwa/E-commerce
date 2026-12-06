@@ -39,8 +39,10 @@ import {
   type StoreProductCard,
 } from "@repo/core/actions/storefront";
 import { trustBadges, TrustBadges } from "@/components/storefront/trust-badges";
+import type { Locale } from "@repo/core/i18nConfig";
 import type { ActionResult } from "@repo/core/lib/action-result";
 import { getDictionary } from "@repo/core/lib/i18n";
+import { localized } from "@repo/core/lib/localized";
 import type { SectionOf, ThemeSection, ThemeSettings } from "@repo/core/lib/schemas/theme";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
 import { colorSchemeClass } from "@repo/core/themes/css";
@@ -174,11 +176,19 @@ export async function ThemeSections({
   function renderSection(section: ThemeSection, index: number) {
     switch (section.type) {
       case "hero":
-        return <HeroSection key={section.id} section={section} lang={lang} is_first={index === 0 && !has_listing} />;
+        return (
+          <HeroSection
+            key={section.id}
+            section={section}
+            lang={lang}
+            is_first={index === 0 && !has_listing}
+            eyebrow={localized(settings.SITE_DESCRIPTION, lang as Locale)}
+          />
+        );
       case "trust_badges":
         return (
           <section key={section.id} className="border-b">
-            <div className="mx-auto max-w-7xl px-4 py-8">
+            <div className="mx-auto max-w-7xl">
               <TrustBadges badges={trustBadges(settings, dictionary.store.trust, lang)} />
             </div>
           </section>

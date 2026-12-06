@@ -1,4 +1,4 @@
-import { MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
+import { EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { countryName } from "@repo/core/lib/locale/countries";
 import type { SiteSettings } from "@repo/core/lib/site-settings";
@@ -22,7 +22,12 @@ export function ContactDetails({ settings, lang, labels }: ContactDetailsProps) 
   const whatsapp_number = contact.whatsapp.replace(/\D/g, "");
 
   const rows = [
-    contact.email && { Icon: MailIcon, label: labels.email, value: contact.email, href: `mailto:${contact.email}` },
+    contact.email && {
+      Icon: EnvelopeSimpleIcon,
+      label: labels.email,
+      value: contact.email,
+      href: `mailto:${contact.email}`,
+    },
     contact.phone && {
       Icon: PhoneIcon,
       label: labels.phone,
@@ -30,12 +35,12 @@ export function ContactDetails({ settings, lang, labels }: ContactDetailsProps) 
       href: `tel:${contact.phone.replace(/\s+/g, "")}`,
     },
     whatsapp_number && {
-      Icon: MessageCircleIcon,
+      Icon: WhatsappLogoIcon,
       label: labels.whatsapp,
       value: contact.whatsapp,
       href: `https://wa.me/${whatsapp_number}`,
     },
-  ].filter((row) => Boolean(row)) as { Icon: typeof MailIcon; label: string; value: string; href: string }[];
+  ].filter((row) => Boolean(row)) as { Icon: typeof EnvelopeSimpleIcon; label: string; value: string; href: string }[];
 
   return (
     <div className="flex flex-col gap-6 text-sm">

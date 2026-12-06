@@ -1,6 +1,6 @@
 "use client";
 
-import { LockIcon, MinusIcon, PlusIcon, ShoppingBagIcon, Trash2Icon } from "lucide-react";
+import { LockIcon, MinusIcon, PlusIcon, ShoppingCartSimpleIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -102,7 +102,7 @@ export function CartView({
   }
 
   const heading = (
-    <h1 className="font-display mb-8 text-3xl font-medium tracking-tight sm:text-5xl">{dictionary.title}</h1>
+    <h1 className="font-display mb-8 text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{dictionary.title}</h1>
   );
 
   if (priced.isPending) {
@@ -123,8 +123,8 @@ export function CartView({
   if (lines.length === 0 || (priced.data && priced.data.lines.length === 0)) {
     return (
       <div className="flex flex-col items-center gap-5 py-20 text-center">
-        <ShoppingBagIcon className="text-muted-foreground size-10" strokeWidth={1.25} aria-hidden />
-        <h1 className="font-display text-3xl font-medium tracking-tight">{dictionary.empty_title}</h1>
+        <ShoppingCartSimpleIcon className="text-muted-foreground size-10" aria-hidden />
+        <h1 className="font-display text-3xl font-bold tracking-[-0.03em]">{dictionary.empty_title}</h1>
         <p className="text-muted-foreground">{dictionary.empty_body}</p>
         {removed.length > 0 && <p className="text-sm">{dictionary.items_removed}</p>}
         <Button asChild size="lg" className="h-12 px-8">
@@ -218,7 +218,7 @@ export function CartView({
                       aria-label={dictionary.remove.replace("{title}", line.title)}
                       onClick={() => removeItem(line.variant_id)}
                     >
-                      <Trash2Icon />
+                      <TrashIcon />
                     </Button>
                   </div>
                 </div>

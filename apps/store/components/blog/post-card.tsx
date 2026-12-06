@@ -41,7 +41,7 @@ export function PostCard({ post, lang, is_priority = false }: PostCardProps) {
               {formatDate(post.published_at, lang)}
             </time>
           )}
-          <h2 className="font-display text-xl font-medium tracking-tight group-hover:underline">{title}</h2>
+          <h2 className="font-display text-xl font-bold tracking-[-0.03em] group-hover:underline">{title}</h2>
           {excerpt && <p className="text-muted-foreground line-clamp-3 text-sm leading-relaxed">{excerpt}</p>}
         </div>
       </Link>

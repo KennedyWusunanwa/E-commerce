@@ -16,7 +16,7 @@ export function PostBody({ blocks, lang }: { blocks: BlogBlock[]; lang: string }
           case "heading": {
             const text = localized(block.text, locale);
             return text ? (
-              <h2 key={block.id} className="font-display mt-4 text-2xl font-medium tracking-tight">
+              <h2 key={block.id} className="font-display mt-4 text-2xl font-bold tracking-[-0.03em]">
                 {text}
               </h2>
             ) : null;

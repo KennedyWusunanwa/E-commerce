@@ -38,7 +38,7 @@ export function ImageWithTextSection({ section, lang }: { section: SectionOf<"im
         )}
       </div>
       <div className="flex flex-col items-start gap-5">
-        {heading && <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{heading}</h2>}
+        {heading && <h2 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{heading}</h2>}
         {body && <RichText text={body} className="text-base" />}
         {button && (
           <Button asChild size="lg" className="h-12 px-8">

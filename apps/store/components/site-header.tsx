@@ -1,9 +1,16 @@
-import { MailIcon, PhoneIcon, SearchIcon, UserIcon } from "lucide-react";
+import {
+  EnvelopeSimpleIcon,
+  MagnifyingGlassIcon,
+  PhoneIcon,
+  UserIcon,
+  WhatsappLogoIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
 import { getStoreCategories } from "@repo/core/actions/storefront";
 import { AnnouncementBar, type AnnouncementMessage } from "@/components/storefront/announcement-bar";
+import { BrandLogo } from "@/components/storefront/brand-mark";
 import { CartButton } from "@/components/storefront/cart-button";
 import { LanguageSwitcher } from "@/components/storefront/language-switcher";
 import { MobileMenu, type NavItem } from "@/components/storefront/mobile-menu";
@@ -22,7 +29,7 @@ import { colorSchemeClass } from "@repo/core/themes/css";
 import { PREVIEW_SECTION_ATTRIBUTE } from "@repo/core/themes/preview";
 import { cn } from "@repo/ui/lib/utils";
 
-const MAX_NAV_CATEGORIES = 5;
+const MAX_NAV_CATEGORIES = 8;
 
 type SiteHeaderProps = {
   lang: string;
@@ -75,10 +82,7 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
   const custom_messages: AnnouncementMessage[] = (announcement_bar?.messages ?? [])
     .map((message) => ({ text: localized(message.text, locale), href: sectionHref(message.href, lang) }))
     .filter((message) => message.text);
-  const free_shipping =
-    settings.FREE_SHIPPING_THRESHOLD > 0
-      ? dictionary.store.announcement.free_shipping
-      : "";
+  const free_shipping = settings.FREE_SHIPPING_THRESHOLD > 0 ? dictionary.store.announcement.free_shipping : "";
   const messages: AnnouncementMessage[] =
     custom_messages.length > 0
       ? custom_messages
@@ -92,14 +96,14 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
           ]
         : [];
   const show_announcement = !announcement_bar?.is_hidden && messages.length > 0;
-  const { phone, email } = settings.SITE_CONTACT;
-  const languages = (
-    <LanguageSwitcher
-      lang={lang}
-      label={dictionary.store.footer.language}
-      options={languageOptions(publishedLocales(settings.LANGUAGES))}
-    />
-  );
+  const { phone, email, whatsapp } = settings.SITE_CONTACT;
+  const tagline = localized(settings.SITE_DESCRIPTION, locale);
+  const language_options = languageOptions(publishedLocales(settings.LANGUAGES));
+  // One language: nothing to switch.
+  const languages =
+    language_options.length > 1 ? (
+      <LanguageSwitcher lang={lang} label={dictionary.store.footer.language} options={language_options} />
+    ) : null;
   const logo = (
     <Link href={`/${lang}`} className="flex items-center">
       <Logo
@@ -109,20 +113,40 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
       />
     </Link>
   );
+  // A plain GET form: the shop page reads ?q=, so search works without JavaScript.
+  const search = (id: string) => (
+    <form action={`/${lang}/shop`} role="search" className="relative w-full">
+      <label htmlFor={id} className="sr-only">
+        {text.search}
+      </label>
+      <MagnifyingGlassIcon
+        className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2"
+        aria-hidden
+      />
+      <input
+        id={id}
+        type="search"
+        name="q"
+        placeholder={text.search_placeholder}
+        autoComplete="off"
+        className="bg-card border-input placeholder:text-muted-foreground focus-visible:border-foreground h-11 w-full rounded-md border pr-4 pl-10 text-sm outline-none transition-colors"
+      />
+    </form>
+  );
   const nav = (
     <nav aria-label={text.nav_label} className="hidden lg:block">
-      <ul className={cn("flex items-center gap-7", layout === "centered" && "justify-center")}>
+      <ul className={cn("flex items-center gap-x-7", layout === "centered" && "justify-center")}>
         {nav_links.map((link, index) => (
           <li key={`${index}-${link.href}`} className="group relative">
             <Link
               href={link.href}
-              className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
+              className="text-muted-foreground hover:text-foreground block py-3 text-sm font-medium whitespace-nowrap transition-colors"
             >
               {link.label}
             </Link>
             {link.children && link.children.length > 0 && (
               // Opens on hover and on keyboard focus (focus-within), no JavaScript needed.
-              <ul className="bg-popover text-popover-foreground invisible absolute top-full left-1/2 z-50 mt-2 min-w-48 -translate-x-1/2 rounded-md border p-1.5 opacity-0 shadow-md transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 before:absolute before:inset-x-0 before:-top-2 before:h-2">
+              <ul className="bg-popover text-popover-foreground invisible absolute top-full left-1/2 z-50 min-w-48 -translate-x-1/2 rounded-md border p-1.5 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 {link.children.map((child, child_index) => (
                   <li key={`${child_index}-${child.href}`}>
                     <Link
@@ -151,13 +175,8 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
   const icons = (
     <div className="flex items-center justify-end gap-0.5">
       {/* The utility bar already has the language switcher. */}
-      {!header?.show_utility_bar && <div className="hidden sm:block">{languages}</div>}
+      {!header?.show_utility_bar && languages && <div className="hidden sm:block">{languages}</div>}
       <ThemeToggle label={text.theme} labels={text.themes} />
-      <Button asChild variant="ghost" size="icon" aria-label={text.search}>
-        <Link href={`/${lang}/shop`}>
-          <SearchIcon />
-        </Link>
-      </Button>
       <Button asChild variant="ghost" size="icon" aria-label={text.account} className="hidden sm:inline-flex">
         <Link href={`/${lang}/account`}>
           <UserIcon />
@@ -166,6 +185,7 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
       <CartButton lang={lang} label={text.cart} count_label={text.cart_count} />
     </div>
   );
+  const utility_link = "hover:text-foreground flex items-center gap-1.5 transition-colors";
 
   return (
     <>
@@ -184,59 +204,62 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
         </div>
       )}
       {header?.show_utility_bar && (
-        <div className="bg-muted text-muted-foreground hidden border-b text-xs sm:block">
+        <div className="theme-inverted bg-background text-muted-foreground hidden text-xs sm:block">
           <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4">
+            <p className="flex items-center gap-2.5 font-mono tracking-[0.1em] uppercase">
+              <span className="bg-brand size-2 shrink-0" aria-hidden />
+              {tagline}
+            </p>
             <div className="flex items-center gap-5">
               {phone && (
-                <a
-                  href={`tel:${phone.replace(/\s+/g, "")}`}
-                  className="hover:text-foreground flex items-center gap-1.5"
-                >
+                <a href={`tel:${phone.replace(/\s+/g, "")}`} className={utility_link}>
                   <PhoneIcon className="size-3.5" aria-hidden />
                   {phone}
                 </a>
               )}
+              {whatsapp && (
+                <a
+                  href={`https://wa.me/${whatsapp.replace(/\D+/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={utility_link}
+                >
+                  <WhatsappLogoIcon className="size-3.5" aria-hidden />
+                  {text.whatsapp}
+                </a>
+              )}
               {email && (
-                <a href={`mailto:${email}`} className="hover:text-foreground flex items-center gap-1.5">
-                  <MailIcon className="size-3.5" aria-hidden />
+                <a href={`mailto:${email}`} className={utility_link}>
+                  <EnvelopeSimpleIcon className="size-3.5" aria-hidden />
                   {email}
                 </a>
               )}
+              {languages}
             </div>
-            {languages}
           </div>
         </div>
       )}
       <header
         {...previewMark(is_preview, "group:header")}
         className={cn(
-          "bg-background/90 supports-[backdrop-filter]:bg-background/75 text-foreground z-40 border-b backdrop-blur",
+          "bg-background/95 supports-[backdrop-filter]:bg-background/85 text-foreground z-40 border-b backdrop-blur",
           header?.is_sticky !== false && "sticky top-0",
           colorSchemeClass(header?.color_scheme ?? "default"),
           layout === "inverted" && "theme-inverted bg-background supports-[backdrop-filter]:bg-background",
         )}
       >
-        {layout === "centered" ? (
-          <div className="mx-auto max-w-7xl px-4">
-            <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
-              <div className="flex items-center">{mobile_menu}</div>
-              {logo}
-              {icons}
-            </div>
-            <div className="hidden pb-3 lg:block">{nav}</div>
+        <div className="mx-auto max-w-7xl px-4">
+          {/* Logo, search and the account icons; the logo is centred on small screens. */}
+          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 lg:flex lg:gap-8">
+            <div className="flex items-center lg:hidden">{mobile_menu}</div>
+            <div className="flex justify-center lg:justify-start">{logo}</div>
+            <div className="hidden max-w-2xl flex-1 lg:block">{search("header-search")}</div>
+            <div className="lg:ml-auto">{icons}</div>
           </div>
-        ) : (
-          <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 lg:flex lg:justify-between">
-            <div className="flex items-center gap-1 lg:gap-10">
-              {mobile_menu}
-              <div className="hidden lg:flex">{logo}</div>
-              {nav}
-            </div>
-            {/* Centered logo on small screens, like most fashion stores. */}
-            <div className="flex justify-center lg:hidden">{logo}</div>
-            {icons}
-          </div>
-        )}
+          <div className="pb-3 lg:hidden">{search("header-search-mobile")}</div>
+          {/* The category menu on its own ruled row. */}
+          <div className="hidden border-t lg:block">{nav}</div>
+        </div>
       </header>
     </>
   );
@@ -259,5 +282,5 @@ function Logo({ name, logo_url, width }: { name: string; logo_url: string; width
       />
     );
   }
-  return <span className="font-display truncate text-xl font-medium tracking-tight sm:text-2xl">{name}</span>;
+  return <BrandLogo name={name} />;
 }

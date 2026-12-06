@@ -1,7 +1,8 @@
-import { ShoppingBagIcon } from "lucide-react";
+import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/storefront/brand-mark";
 import { LiveThemeStyle } from "@/components/live-theme-style";
 import { getDictionary } from "@repo/core/lib/i18n";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
@@ -16,7 +17,7 @@ export default async function CheckoutLayout({ children, params }: LayoutProps<"
       <LiveThemeStyle />
       <header className="border-b">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link href={`/${lang}`} className="font-display text-xl font-medium tracking-tight sm:text-2xl">
+          <Link href={`/${lang}`}>
             {settings.SITE_LOGO_URL ? (
               <Image
                 src={settings.SITE_LOGO_URL}
@@ -27,7 +28,7 @@ export default async function CheckoutLayout({ children, params }: LayoutProps<"
                 className="h-8 w-auto"
               />
             ) : (
-              settings.SITE_NAME
+              <BrandLogo name={settings.SITE_NAME} />
             )}
           </Link>
           <Link
@@ -35,7 +36,7 @@ export default async function CheckoutLayout({ children, params }: LayoutProps<"
             aria-label={dictionary.checkout.return_to_cart}
             className="text-muted-foreground hover:text-foreground"
           >
-            <ShoppingBagIcon className="size-5" />
+            <ShoppingCartSimpleIcon className="size-5" />
           </Link>
         </div>
       </header>

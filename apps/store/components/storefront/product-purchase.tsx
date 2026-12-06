@@ -1,6 +1,6 @@
 "use client";
 
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -173,7 +173,10 @@ export function ProductPurchase({
         />
         {discount > 0 && (
           <span className="bg-destructive/10 text-destructive rounded-full px-2.5 py-1 text-xs font-semibold">
-            {dictionary.save.replace("{amount}", market.format(market.price(compare_at_price) - market.price(display_price)))}
+            {dictionary.save.replace(
+              "{amount}",
+              market.format(market.price(compare_at_price) - market.price(display_price)),
+            )}
           </span>
         )}
       </div>
@@ -308,7 +311,7 @@ export function ProductPurchase({
           ref={add_button}
           type="button"
           size="lg"
-          className="h-12 flex-1 text-base"
+          className="bg-brand text-brand-foreground hover:bg-brand/90 h-12 flex-1 text-base font-semibold"
           disabled={is_button_disabled}
           onClick={onAdd}
         >
@@ -327,14 +330,12 @@ export function ProductPurchase({
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{title}</p>
-            <p className="text-muted-foreground text-sm tabular-nums">
-              {market.format(market.price(display_price))}
-            </p>
+            <p className="text-muted-foreground text-sm tabular-nums">{market.format(market.price(display_price))}</p>
           </div>
           <Button
             type="button"
             size="lg"
-            className="h-11"
+            className="bg-brand text-brand-foreground hover:bg-brand/90 h-11 font-semibold"
             disabled={is_button_disabled}
             tabIndex={is_bar_visible ? 0 : -1}
             onClick={onAdd}

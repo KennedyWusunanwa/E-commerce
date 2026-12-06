@@ -309,7 +309,10 @@
         "light": "Light",
         "dark": "Dark",
         "system": "System"
-      }
+      },
+      "search_placeholder": "Search cables, switches, breakers…",
+      "whatsapp": "WhatsApp",
+      "categories_label": "All categories"
     },
     "announcement": {
       "free_shipping": "Free shipping on orders over {amount}"
@@ -343,7 +346,7 @@
       "new": "New",
       "from": "From {price}",
       "more_colors": "+{count}",
-      "colors": "Available colors",
+      "colors": "Available colours",
       "wishlist": {
         "add": "Save to wishlist",
         "remove": "Remove from wishlist"
@@ -364,10 +367,10 @@
       "show_results": "Show results",
       "category": "Category",
       "all_categories": "All products",
-      "size": "Size",
+      "size": "Size / rating",
       "clothing_sizes": "Clothing sizes",
       "shoe_sizes": "Shoe sizes",
-      "color": "Color",
+      "color": "Colour",
       "price": "Price",
       "min": "Min",
       "max": "Max",
@@ -393,9 +396,9 @@
       "home": "Home",
       "shop": "Shop",
       "breadcrumb": "Breadcrumb",
-      "color": "Color",
-      "size": "Size",
-      "select_size": "Select a size",
+      "color": "Colour",
+      "size": "Option",
+      "select_size": "Choose an option",
       "quantity": "Quantity",
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",
@@ -511,7 +514,7 @@
     "custom_fields": {
       "yes": "Yes",
       "no": "No",
-      "open_file": "Open file"
+      "open_file": "Download datasheet"
     }
   },
   "cart": {

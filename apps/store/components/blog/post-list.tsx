@@ -30,7 +30,7 @@ export function PostList({ title, subtitle, posts, lang, href, back, empty_text,
             ← {back.label}
           </Link>
         )}
-        <h1 className="font-display text-3xl font-medium tracking-tight md:text-4xl">{title}</h1>
+        <h1 className="font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">{title}</h1>
         {subtitle && <p className="text-muted-foreground leading-relaxed">{subtitle}</p>}
       </header>
 

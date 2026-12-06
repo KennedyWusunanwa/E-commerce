@@ -62,7 +62,7 @@ export default async function ThemePreviewPage({ params, searchParams }: PagePro
   const list = data.pages.collection.find((section) => section.type === "product_list");
   const listing = newest?.ok ? (
     <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:py-14">
-      <h1 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">{dictionary.store.shop.title}</h1>
+      <h1 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{dictionary.store.shop.title}</h1>
       <ProductGrid
         products={newest.data}
         lang={lang}

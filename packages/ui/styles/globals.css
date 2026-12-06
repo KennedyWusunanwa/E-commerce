@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-mono-face);
   --font-heading: var(--font-sans);
   /* Storefront display headings (font-display). shadcn components keep font-heading. */
   --font-display: var(--font-serif);
@@ -43,6 +43,9 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  /* The brand's signal colour and the text that sits on it. */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -72,6 +75,8 @@
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
+  --brand: #fdd507;
+  --brand-foreground: #1a1a1a;
   /* Status tones (admin badges): a soft fill and the text that sits on it. */
   --success: oklch(0.93 0.06 155);
   --success-foreground: oklch(0.37 0.1 155);
@@ -153,6 +158,21 @@
    width, so the loop is seamless. The duration comes from the section's speed. */
 @theme {
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  /* Words sharpening into place (storefront BlurText). Delay per word: --blur-in-delay. */
+  --animate-blur-in: blur-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--blur-in-delay, 0s) both;
+
+  @keyframes blur-in {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(0.25em);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
 
   @keyframes marquee {
     from {

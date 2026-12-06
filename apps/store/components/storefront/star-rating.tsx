@@ -1,4 +1,4 @@
-import { StarIcon } from "lucide-react";
+import { StarIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { cn } from "@repo/ui/lib/utils";
 
@@ -18,7 +18,7 @@ export function StarRating({ rating, label, className }: StarRatingProps) {
     <span role="img" aria-label={label} className={cn("relative inline-flex shrink-0", className)}>
       <span className="text-muted-foreground/40 flex" aria-hidden>
         {STARS.map((star) => (
-          <StarIcon key={star} className="size-[1em] fill-current" />
+          <StarIcon key={star} className="size-[1em]" weight="fill" />
         ))}
       </span>
       <span
@@ -27,7 +27,7 @@ export function StarRating({ rating, label, className }: StarRatingProps) {
         aria-hidden
       >
         {STARS.map((star) => (
-          <StarIcon key={star} className="size-[1em] shrink-0 fill-current" />
+          <StarIcon key={star} className="size-[1em] shrink-0" weight="fill" />
         ))}
       </span>
     </span>

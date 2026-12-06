@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
+    // Agent skills (third-party scripts, not app code).
+    ".claude/**",
     "**/.next/**",
     "**/out/**",
     "**/build/**",

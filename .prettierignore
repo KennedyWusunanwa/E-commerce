@@ -7,3 +7,4 @@ packages/backend-pocketbase/pocketbase-types.ts
 *.md
 packages/ui/styles/globals.css
 packages/ui/lib/utils.ts
+.claude

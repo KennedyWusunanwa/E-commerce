@@ -1,6 +1,6 @@
 "use client";
 
-import { ShoppingBagIcon } from "lucide-react";
+import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@repo/ui/components/ui/button";
 import { useCartDrawerStore } from "@repo/core/store/cart-drawer-store";
 import { selectCartCount, useCartStore } from "@repo/core/store/cart-store";
@@ -25,7 +25,7 @@ export function CartButton({ lang, label, count_label }: CartButtonProps) {
       aria-label={count > 0 ? formatPlural(count, count_label, lang) : label}
       onClick={open}
     >
-      <ShoppingBagIcon />
+      <ShoppingCartSimpleIcon />
       {count > 0 && (
         <span
           aria-hidden

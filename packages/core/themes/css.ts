@@ -38,7 +38,19 @@ function mix(color: string, percent: number, base: string): string {
 }
 
 // Any CSS colour per slot; only `primary` must be hex (its text colour is computed from it).
-type PaletteValues = Record<keyof Palette, string>;
+type PaletteValues = { background: string; foreground: string; primary: string; muted: string };
+
+// Cards sit a step above the page: lighter on a light page, slightly raised on a dark one.
+function cardColor(background: string, foreground: string): string {
+  if (!/^#[0-9a-f]{6}$/i.test(background)) return background;
+  return luminance(background) > 0.5 ? mix("#ffffff", 60, background) : mix(foreground, 5, background);
+}
+
+// The signal colour (palette.accent, else the primary colour) and the text on it.
+function brandVars(palette: Palette): string {
+  const brand = palette.accent ?? palette.primary;
+  return `--brand:${brand};--brand-foreground:${readableOn(brand)};`;
+}
 
 function paletteVars(palette: PaletteValues): string {
   const { background, foreground, primary, muted } = palette;
@@ -46,7 +58,7 @@ function paletteVars(palette: PaletteValues): string {
   const vars: Record<string, string> = {
     "--background": background,
     "--foreground": foreground,
-    "--card": background,
+    "--card": cardColor(background, foreground),
     "--card-foreground": foreground,
     "--popover": background,
     "--popover-foreground": foreground,
@@ -102,8 +114,8 @@ export function colorSchemeClass(scheme: ColorScheme): string {
 export function themeCss(settings: ThemeSettings): string {
   const { light, dark } = settings.colors;
   const rules = [
-    `:root{${paletteVars(light)}--radius:${RADIUS[settings.radius]};--font-sans:${fontStack(settings.fonts.body)};--font-serif:${fontStack(settings.fonts.heading)};}`,
-    `.dark{${paletteVars(dark)}}`,
+    `:root{${paletteVars(light)}${brandVars(light)}--radius:${RADIUS[settings.radius]};--font-sans:${fontStack(settings.fonts.body)};--font-serif:${fontStack(settings.fonts.heading)};}`,
+    `.dark{${paletteVars(dark)}${brandVars(dark)}}`,
     // A block that uses the swapped colours: bg-background inside it is the theme's text colour.
     `.theme-inverted{${paletteVars(inverted(light))}}`,
     `.dark .theme-inverted{${paletteVars(inverted(dark))}}`,

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -51,7 +51,7 @@ export function AnnouncementBar({ messages, autoplay_seconds, className, labels 
             aria-label={labels.previous}
             className="shrink-0 rounded p-0.5 opacity-70 hover:opacity-100"
           >
-            <ChevronLeftIcon className="size-4" aria-hidden />
+            <CaretLeftIcon className="size-4" aria-hidden />
           </button>
         )}
         <p aria-live={autoplay_seconds === 0 ? "polite" : "off"} className="min-w-0 flex-1 truncate text-center">
@@ -70,7 +70,7 @@ export function AnnouncementBar({ messages, autoplay_seconds, className, labels 
             aria-label={labels.next}
             className="shrink-0 rounded p-0.5 opacity-70 hover:opacity-100"
           >
-            <ChevronRightIcon className="size-4" aria-hidden />
+            <CaretRightIcon className="size-4" aria-hidden />
           </button>
         )}
       </div>

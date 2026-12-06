@@ -29,7 +29,7 @@ export function RichText({ text, className }: { text: string; className?: string
       {parseRichText(text).map((block, index) => {
         if (block.type === "heading") {
           return (
-            <h2 key={index} className="font-display text-foreground mt-4 text-2xl font-medium tracking-tight">
+            <h2 key={index} className="font-display text-foreground mt-4 text-2xl font-bold tracking-[-0.03em]">
               {block.text}
             </h2>
           );

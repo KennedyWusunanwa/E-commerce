@@ -1,6 +1,6 @@
 "use client";
 
-import { MenuIcon } from "lucide-react";
+import { ListIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -32,7 +32,7 @@ export function MobileMenu({ site_name, links, secondary_links, labels }: Mobile
     <Sheet open={is_open} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="lg:hidden" aria-label={labels.open}>
-          <MenuIcon />
+          <ListIcon />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" closeLabel={labels.close} className="w-[85vw] max-w-sm gap-0">

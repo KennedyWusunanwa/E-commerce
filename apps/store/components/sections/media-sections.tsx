@@ -1,4 +1,4 @@
-import { ArrowRightIcon, StarIcon } from "lucide-react";
+import { ArrowRightIcon, StarIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -6,6 +6,8 @@ import type { CSSProperties } from "react";
 import { sectionButton } from "./section-link";
 import { Slideshow } from "./slideshow";
 import type { StoreCollectionTile } from "@repo/core/actions/storefront";
+import { HeadingTag } from "@/components/storefront/heading-tag";
+import { Reveal } from "@/components/storefront/reveal";
 import { SectionHeading } from "@/components/storefront/section-heading";
 import { Button } from "@repo/ui/components/ui/button";
 import type { Locale } from "@repo/core/i18nConfig";
@@ -78,7 +80,7 @@ export function MarqueeSection({ section, lang }: { section: SectionOf<"marquee"
         style={style}
         className={cn(
           "animate-marquee flex w-max motion-reduce:animate-none",
-          is_large ? "font-display text-3xl tracking-tight sm:text-4xl" : "text-sm font-medium tracking-wide",
+          is_large ? "font-display text-3xl tracking-[-0.03em] sm:text-4xl" : "text-sm font-bold tracking-wide",
         )}
       >
         {list(false)}
@@ -121,13 +123,9 @@ export function CollectionListSection({
                   />
                 )}
               </div>
-              <span className="font-display flex items-center gap-2 text-lg font-medium">
+              <span className="font-display flex items-center gap-2 text-lg font-bold">
                 {localized(collection.title, locale)}
-                <ArrowRightIcon
-                  className="size-4 transition-transform group-hover:translate-x-1"
-                  strokeWidth={1.5}
-                  aria-hidden
-                />
+                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
             </Link>
           </li>
@@ -144,49 +142,62 @@ export function MulticolumnSection({ section, lang }: { section: SectionOf<"mult
   const is_center = settings.alignment === "center";
   if (settings.items.length === 0 && !heading) return null;
   return (
-    <section className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:py-16">
+    <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:gap-10 sm:py-16">
       {heading && (
-        <h2 className={cn("font-display text-2xl font-medium tracking-tight sm:text-3xl", is_center && "text-center")}>
+        <h2
+          className={cn(
+            "font-display border-t pt-5 text-2xl font-bold tracking-[-0.03em] text-balance sm:text-[2rem] sm:leading-tight",
+            is_center && "text-center",
+          )}
+        >
           {heading}
         </h2>
       )}
-      <ul className={cn("grid grid-cols-1 gap-10", GRID_COLUMNS[settings.columns])}>
-        {settings.items.map((item) => {
+      <ol className={cn("grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2", GRID_COLUMNS[settings.columns])}>
+        {settings.items.map((item, index) => {
           const title = localized(item.heading, locale);
           const body = localized(item.body, locale);
           const button = sectionButton(item.button, lang);
           return (
-            <li
-              key={item.id}
-              className={cn("flex flex-col gap-3", is_center ? "items-center text-center" : "items-start")}
-            >
-              {item.image_url && (
-                <div className="bg-muted relative mb-2 aspect-[4/3] w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={item.image_url}
-                    alt=""
-                    fill
-                    unoptimized
-                    sizes="(min-width: 1024px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              {title && <h3 className="text-lg font-medium">{title}</h3>}
-              {body && <p className="text-muted-foreground text-sm leading-relaxed text-pretty">{body}</p>}
-              {button && (
-                <Link
-                  href={button.href}
-                  className="group flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
-                >
-                  {button.label}
-                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                </Link>
-              )}
+            <li key={item.id}>
+              <Reveal
+                delay={index * 0.06}
+                className={cn("flex flex-col gap-3", is_center ? "items-center text-center" : "items-start")}
+              >
+                {item.image_url ? (
+                  <div className="bg-muted relative mb-1 aspect-[4/3] w-full overflow-hidden rounded-lg">
+                    <Image
+                      src={item.image_url}
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  // No picture: the item's number, so a row of items reads as steps.
+                  <span className="text-muted-foreground flex w-full items-center gap-3 font-mono text-xs tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                    <span className="bg-border h-px flex-1" aria-hidden />
+                  </span>
+                )}
+                {title && <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{title}</h3>}
+                {body && <p className="text-muted-foreground text-sm leading-relaxed text-pretty">{body}</p>}
+                {button && (
+                  <Link
+                    href={button.href}
+                    className="group flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+                  >
+                    {button.label}
+                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  </Link>
+                )}
+              </Reveal>
             </li>
           );
         })}
-      </ul>
+      </ol>
     </section>
   );
 }
@@ -209,52 +220,71 @@ export function ImageBannerSection({
   const button = sectionButton(settings.button, lang);
   const has_image = Boolean(settings.image_url);
   const is_left = settings.alignment === "left";
-  const heading_class = "font-display max-w-3xl text-4xl font-medium tracking-tight text-balance sm:text-5xl";
+  const heading_class =
+    "font-display max-w-3xl text-3xl leading-[1.05] font-extrabold tracking-[-0.035em] text-balance sm:text-5xl";
+
+  // No picture: a call-to-action band. Heading on the left, the detail and the button on the right.
+  if (!has_image) {
+    return (
+      <section>
+        <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          {heading && (
+            <HeadingTag is_first={is_first} className={heading_class}>
+              {heading}
+            </HeadingTag>
+          )}
+          <div className="flex flex-col items-start gap-5">
+            {body && <p className="text-muted-foreground max-w-md text-base text-pretty sm:text-lg">{body}</p>}
+            {button && (
+              <Button
+                asChild
+                size="lg"
+                className="bg-brand text-brand-foreground hover:bg-brand/90 h-12 px-7 text-base"
+              >
+                <Link href={button.href}>
+                  {button.label}
+                  <ArrowRightIcon aria-hidden />
+                </Link>
+              </Button>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section
-      className={cn(
-        "relative flex items-center overflow-hidden",
-        BANNER_HEIGHTS[settings.height],
-        !has_image && "bg-muted/50",
-      )}
-    >
-      {has_image && (
-        <>
-          <Image
-            src={settings.image_url}
-            alt=""
-            fill
-            priority={is_first}
-            unoptimized
-            sizes="100vw"
-            className="object-cover"
-          />
-          {/* Tinted with the theme's primary colour, like the hero; the strength is the owner's
-              setting (a computed value). */}
-          <div className="bg-primary absolute inset-0" style={{ opacity: settings.overlay / 100 }} />
-        </>
-      )}
+    <section className={cn("relative flex items-center overflow-hidden", BANNER_HEIGHTS[settings.height])}>
+      <Image
+        src={settings.image_url}
+        alt=""
+        fill
+        priority={is_first}
+        unoptimized
+        sizes="100vw"
+        className="object-cover"
+      />
+      {/* Tinted with the theme's primary colour, like the hero; the strength is the owner's
+          setting (a computed value). */}
+      <div className="bg-primary absolute inset-0" style={{ opacity: settings.overlay / 100 }} />
       <div
         className={cn(
-          "relative mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-14",
+          "text-primary-foreground relative mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-14",
           is_left ? "items-start text-left" : "items-center text-center",
-          has_image && "text-primary-foreground",
         )}
       >
-        {heading &&
-          (is_first ? <h1 className={heading_class}>{heading}</h1> : <h2 className={heading_class}>{heading}</h2>)}
-        {body && (
-          <p className={cn("max-w-xl text-balance sm:text-lg", !has_image && "text-muted-foreground")}>{body}</p>
+        {heading && (
+          <HeadingTag is_first={is_first} className={heading_class}>
+            {heading}
+          </HeadingTag>
         )}
+        {body && <p className="max-w-xl text-pretty sm:text-lg">{body}</p>}
         {button && (
           <Button
             asChild
             size="lg"
-            data-on-image={has_image || undefined}
-            className={cn(
-              "mt-2 h-12 px-8 text-base",
-              has_image && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
-            )}
+            data-on-image
+            className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 mt-2 h-12 px-7 text-base"
           >
             <Link href={button.href}>{button.label}</Link>
           </Button>
@@ -282,7 +312,7 @@ export function TestimonialsSection({
   return (
     <section className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:py-16">
       {heading && (
-        <h2 className="font-display text-center text-2xl font-medium tracking-tight sm:text-3xl">{heading}</h2>
+        <h2 className="font-display text-center text-2xl font-bold tracking-[-0.03em] sm:text-3xl">{heading}</h2>
       )}
       <ul className={cn("grid grid-cols-1 gap-6", GRID_COLUMNS[items.length >= 3 ? 3 : 2])}>
         {items.map((item) => (
@@ -296,7 +326,8 @@ export function TestimonialsSection({
                 {Array.from({ length: 5 }, (_, star) => (
                   <StarIcon
                     key={star}
-                    className={cn("size-4", star < item.rating ? "fill-current" : "opacity-25")}
+                    className={cn("size-4", star >= item.rating && "opacity-25")}
+                    weight="fill"
                     aria-hidden
                   />
                 ))}

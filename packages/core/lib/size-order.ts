@@ -1,4 +1,5 @@
-// Clothing sizes in the order shoppers expect; anything else (numbers, "One size") follows.
+// Clothing sizes in the order shoppers expect; anything else follows in natural order, so
+// ratings read "7 W, 9 W, 12 W" and "1.5 mm², 2.5 mm², 10 mm²".
 const SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL"];
 
 export function compareSizes(a: string, b: string): number {
@@ -10,5 +11,5 @@ export function compareSizes(a: string, b: string): number {
   const number_a = Number(a);
   const number_b = Number(b);
   if (!Number.isNaN(number_a) && !Number.isNaN(number_b)) return number_a - number_b;
-  return a.localeCompare(b);
+  return a.localeCompare(b, "en", { numeric: true });
 }

@@ -42,7 +42,7 @@ export function ProductReviews({
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
         <div className="flex flex-col gap-4">
-          <h2 id="reviews-title" className="font-display text-2xl font-medium tracking-tight">
+          <h2 id="reviews-title" className="font-display text-2xl font-bold tracking-[-0.03em]">
             {dictionary.title}
           </h2>
           {summary.count > 0 ? (

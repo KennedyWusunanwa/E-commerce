@@ -24,8 +24,18 @@ export function ProductGallery({ images, title, labels }: ProductGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="from-muted to-secondary flex aspect-[4/5] items-center justify-center rounded-lg bg-gradient-to-br p-8">
-        <span className="font-display text-muted-foreground text-center text-3xl">{title}</span>
+      // No photo yet: the socket outline, like the product cards.
+      <div
+        role="img"
+        aria-label={title}
+        className="bg-card flex aspect-square items-center justify-center rounded-lg border lg:aspect-[5/4]"
+      >
+        <svg viewBox="0 0 64 64" className="text-border size-1/4" aria-hidden>
+          <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="currentColor" strokeWidth="2" />
+          <rect x="28" y="12" width="8" height="18" rx="1.5" fill="currentColor" />
+          <rect x="11" y="38" width="16" height="8" rx="1.5" fill="currentColor" />
+          <rect x="37" y="38" width="16" height="8" rx="1.5" fill="currentColor" />
+        </svg>
       </div>
     );
   }
@@ -38,14 +48,14 @@ export function ProductGallery({ images, title, labels }: ProductGalleryProps) {
           className="-mx-4 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {images.map((image, index) => (
-            <div key={image} className="relative aspect-[4/5] w-full shrink-0 snap-center">
+            <div key={image} className="bg-card relative aspect-square w-full shrink-0 snap-center">
               <Image
                 src={image}
                 alt={alt(index)}
                 fill
                 priority={index === 0}
                 sizes="100vw"
-                className="bg-muted object-cover"
+                className="object-contain p-4"
               />
             </div>
           ))}
@@ -69,7 +79,10 @@ export function ProductGallery({ images, title, labels }: ProductGalleryProps) {
         {images.map((image, index) => (
           <div
             key={image}
-            className={cn("bg-muted relative aspect-[4/5] overflow-hidden rounded-lg", index === 0 && "col-span-2")}
+            className={cn(
+              "bg-card relative aspect-square overflow-hidden rounded-lg border",
+              index === 0 && "col-span-2 aspect-[5/4]",
+            )}
           >
             <Image
               src={image}
@@ -77,7 +90,7 @@ export function ProductGallery({ images, title, labels }: ProductGalleryProps) {
               fill
               priority={index === 0}
               sizes={index === 0 ? "(min-width: 1280px) 760px, 60vw" : "(min-width: 1280px) 380px, 30vw"}
-              className="object-cover"
+              className="object-contain p-6"
             />
           </div>
         ))}

@@ -17,7 +17,8 @@ export const languages_schema = z
   .refine((list) => new Set(list.map((item) => item.code)).size === list.length, "duplicate")
   .refine((list) => list.some((item) => item.is_published), "none_published");
 
-export const DEFAULT_LANGUAGES: StoreLanguage[] = LOCALES.map((code) => ({ code, is_published: true }));
+// English is live; the other built-in languages are ready to publish in Settings → Languages.
+export const DEFAULT_LANGUAGES: StoreLanguage[] = LOCALES.map((code) => ({ code, is_published: code === "en" }));
 
 export function publishedLocales(languages: readonly StoreLanguage[]): Locale[] {
   const published = languages.filter((item) => item.is_published).map((item) => item.code);

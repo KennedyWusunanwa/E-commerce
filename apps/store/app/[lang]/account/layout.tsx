@@ -17,7 +17,7 @@ export default async function AccountLayout({ children, params }: LayoutProps<"/
       <SiteHeader lang={lang} />
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:py-10">
         <div className="flex flex-col gap-1">
-          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{dictionary.account.title}</h1>
+          <h1 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{dictionary.account.title}</h1>
           <p className="text-muted-foreground text-sm">
             {dictionary.account.greeting.replace("{name}", user.name || user.email)}
           </p>

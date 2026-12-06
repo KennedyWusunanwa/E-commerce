@@ -1,6 +1,6 @@
 "use client";
 
-import { StarIcon } from "lucide-react";
+import { StarIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -108,10 +108,8 @@ export function ReviewForm({ product_id, lang, dictionary, common, errors, valid
                   className="focus-visible:ring-ring rounded-sm p-0.5 focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <StarIcon
-                    className={cn(
-                      "size-6",
-                      star <= rating ? "fill-foreground text-foreground" : "text-muted-foreground",
-                    )}
+                    className={cn("size-6", star <= rating ? "text-foreground" : "text-muted-foreground")}
+                    weight={star <= rating ? "fill" : "regular"}
                     aria-hidden
                   />
                 </button>

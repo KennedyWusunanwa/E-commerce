@@ -309,7 +309,10 @@
         "light": "Chiaro",
         "dark": "Scuro",
         "system": "Sistema"
-      }
+      },
+      "search_placeholder": "Cerca cavi, interruttori, magnetotermici…",
+      "whatsapp": "WhatsApp",
+      "categories_label": "Tutte le categorie"
     },
     "announcement": {
       "free_shipping": "Spedizione gratuita per ordini da {amount}"
@@ -364,7 +367,7 @@
       "show_results": "Mostra risultati",
       "category": "Categoria",
       "all_categories": "Tutti i prodotti",
-      "size": "Taglia",
+      "size": "Misura / potenza",
       "clothing_sizes": "Taglie abbigliamento",
       "shoe_sizes": "Taglie scarpe",
       "color": "Colore",
@@ -394,8 +397,8 @@
       "shop": "Negozio",
       "breadcrumb": "Percorso",
       "color": "Colore",
-      "size": "Taglia",
-      "select_size": "Scegli una taglia",
+      "size": "Opzione",
+      "select_size": "Scegli un'opzione",
       "quantity": "Quantità",
       "decrease": "Diminuisci quantità",
       "increase": "Aumenta quantità",
@@ -511,7 +514,7 @@
     "custom_fields": {
       "yes": "Sì",
       "no": "No",
-      "open_file": "Apri file"
+      "open_file": "Scarica la scheda tecnica"
     }
   },
   "cart": {

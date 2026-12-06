@@ -20,7 +20,7 @@ export function ContentPage({ eyebrow, title, text, fallback, contact, aside }: 
     <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
       <header className="mb-12 flex max-w-3xl flex-col gap-3">
         <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">{eyebrow}</p>
-        <h1 className="font-display text-4xl leading-tight font-medium tracking-tight text-balance sm:text-6xl">
+        <h1 className="font-display text-4xl leading-tight font-bold tracking-[-0.03em] text-balance sm:text-6xl">
           {title}
         </h1>
       </header>

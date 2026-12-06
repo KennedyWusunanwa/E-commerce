@@ -1,6 +1,6 @@
 "use client";
 
-import { MailCheckIcon } from "lucide-react";
+import { EnvelopeOpenIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -46,7 +46,7 @@ export function ResetPasswordForm({ lang, dictionary, errors, validation, loadin
   if (sent_to) {
     return (
       <div role="status" className="flex flex-col items-center gap-3 rounded-xl border p-6 text-center">
-        <MailCheckIcon className="text-muted-foreground size-8" aria-hidden />
+        <EnvelopeOpenIcon className="text-muted-foreground size-8" aria-hidden />
         <p className="font-medium">{dictionary.sent_title}</p>
         <p className="text-muted-foreground text-sm">{dictionary.sent_body.replace("{email}", sent_to)}</p>
         <Link href={`/${lang}/auth/login`} className="text-sm font-medium underline-offset-4 hover:underline">

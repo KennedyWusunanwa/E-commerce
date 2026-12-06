@@ -1474,6 +1474,7 @@
     "delete_body": "The theme and its versions are deleted. Your store isn't affected.",
     "deleted": "Theme deleted.",
     "templates": {
+      "voltkrom": "Electrical supplies: graphite on warm paper, one signal yellow, mono labels for specifications.",
       "atelier": "Editorial and calm: serif headings, soft neutrals, the logo next to the menu.",
       "minimal": "Lots of white space, one clean typeface, square corners and outlined buttons.",
       "bold": "Streetwear energy: condensed capitals, a strong accent colour and a dark header.",
@@ -1665,6 +1666,7 @@
         "color_foreground": "Text",
         "color_primary": "Buttons and accents",
         "color_muted": "Soft surfaces",
+        "color_accent": "Signal colour",
         "contrast_warning": "Text may be hard to read on this background (contrast {ratio}:1, aim for at least 4.5:1).",
         "typography": "Typography",
         "heading_font": "Headings",

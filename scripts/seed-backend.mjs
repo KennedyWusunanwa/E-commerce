@@ -403,6 +403,48 @@ function sqlBackend(db, dialect, supabase_admin) {
       return row?.product_id ?? null;
     },
 
+    // Settings → Custom data: a field definition (by owner + key) and one owner's values.
+    async upsertMetafieldDefinition({ owner, key, name, type, is_storefront = true, position = 0 }) {
+      const existing = await db
+        .selectFrom("metafield_definitions")
+        .select("id")
+        .where("owner", "=", owner)
+        .where("key", "=", key)
+        .executeTakeFirst();
+      if (existing) return existing.id;
+      const new_id = randomUUID();
+      await db
+        .insertInto("metafield_definitions")
+        .values({
+          id: new_id,
+          owner,
+          key,
+          name: json(name),
+          description: json({}),
+          type,
+          is_storefront: bool(is_storefront),
+          position,
+        })
+        .execute();
+      return new_id;
+    },
+    async setMetafieldValues({ owner, owner_key, data }) {
+      const existing = await db
+        .selectFrom("metafield_values")
+        .select("id")
+        .where("owner", "=", owner)
+        .where("owner_key", "=", owner_key)
+        .executeTakeFirst();
+      if (existing) {
+        await db.updateTable("metafield_values").set({ data: json(data) }).where("id", "=", existing.id).execute();
+        return;
+      }
+      await db
+        .insertInto("metafield_values")
+        .values({ id: randomUUID(), owner, owner_key, data: json(data), updated_by: null })
+        .execute();
+    },
+
     // Image upload from the CLI isn't implemented for SQL backends; images are added in the admin.
     async addProductImage() {},
     async productHasImages() {

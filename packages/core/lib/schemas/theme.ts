@@ -23,6 +23,8 @@ export const palette_schema = z.object({
   primary: hex_color_schema,
   // Soft surfaces: banners, placeholders, image tiles.
   muted: hex_color_schema,
+  // The brand's signal colour (highlights, the main call to action). None = the primary colour.
+  accent: hex_color_schema.optional(),
 });
 export type Palette = z.infer<typeof palette_schema>;
 

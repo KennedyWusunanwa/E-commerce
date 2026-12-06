@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "lucide-react";
+import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -15,7 +15,7 @@ import { cn } from "@repo/ui/lib/utils";
 
 // The simpler content sections: page title, FAQ, gallery, video, spacer, contact form.
 
-const heading_class = "font-display text-3xl font-medium tracking-tight sm:text-4xl";
+const heading_class = "font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl";
 
 export function PageHeaderSection({ section, lang }: { section: SectionOf<"page_header">; lang: string }) {
   const locale = lang as Locale;
@@ -33,7 +33,7 @@ export function PageHeaderSection({ section, lang }: { section: SectionOf<"page_
     >
       {eyebrow && <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">{eyebrow}</p>}
       {heading && (
-        <h1 className="font-display max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-6xl">
+        <h1 className="font-display max-w-3xl text-4xl leading-tight font-bold tracking-[-0.03em] text-balance sm:text-6xl">
           {heading}
         </h1>
       )}
@@ -54,17 +54,24 @@ export function FaqSection({ section, lang }: { section: SectionOf<"faq">; lang:
   if (items.length === 0) return null;
   const heading = localized(section.settings.heading, locale);
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10 sm:py-14">
-      {heading && <h2 className={heading_class}>{heading}</h2>}
+    <section className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      {heading && (
+        <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-balance sm:text-[2rem] sm:leading-tight">
+          {heading}
+        </h2>
+      )}
       <div className="divide-y border-y">
         {items.map((item) => (
           // Native <details>: accessible and works without JavaScript.
           <details key={item.id} className="group py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
               {item.question}
-              <ChevronDownIcon className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+              <PlusIcon
+                className="size-4 shrink-0 transition-transform duration-200 group-open:rotate-45"
+                aria-hidden
+              />
             </summary>
-            {item.answer && <RichText text={item.answer} className="pt-3 text-sm" />}
+            {item.answer && <RichText text={item.answer} className="max-w-2xl pt-3 text-sm" />}
           </details>
         ))}
       </div>

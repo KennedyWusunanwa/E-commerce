@@ -1,4 +1,4 @@
-import { SearchIcon, XIcon } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -8,7 +8,6 @@ import { getShopFacets, getShopProducts, getStoreCategories } from "@repo/core/a
 import { ThemeSections } from "@/components/sections/theme-sections";
 import { ProductGrid } from "@/components/storefront/product-grid";
 import { Button } from "@repo/ui/components/ui/button";
-import { Input } from "@repo/ui/components/ui/input";
 import type { Locale } from "@repo/core/i18nConfig";
 import { buildPageMetadata } from "@repo/core/lib/build-page-metadata";
 import { getDictionary } from "@repo/core/lib/i18n";
@@ -86,7 +85,6 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/[la
     lang,
     filters,
     categories: all_categories,
-    sizes: facets.ok ? facets.data.sizes : [],
     colors: facets.ok ? facets.data.colors : [],
     currency: settings.CURRENCY,
     dictionary: text,
@@ -101,24 +99,9 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/[la
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
       <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex max-w-2xl flex-col gap-2">
-          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">{title}</h1>
+          <h1 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{title}</h1>
           {description && <p className="text-muted-foreground">{description}</p>}
         </div>
-        {/* Plain GET form: search works even before JavaScript loads. */}
-        <form action={base} role="search" className="relative w-full md:w-72">
-          <SearchIcon
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
-            aria-hidden
-          />
-          <Input
-            type="search"
-            name="q"
-            defaultValue={filters.q}
-            aria-label={text.search_label}
-            placeholder={text.search_placeholder}
-            className="h-10 pl-9"
-          />
-        </form>
       </div>
 
       <div className={show_filters ? "grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]" : "flex flex-col"}>

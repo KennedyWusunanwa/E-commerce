@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon, CircleAlertIcon, CreditCardIcon } from "lucide-react";
+import { CaretDownIcon, CreditCardIcon, WarningCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
@@ -269,7 +269,7 @@ export function CheckoutForm({
         >
           <span className="flex items-center gap-1.5 font-medium">
             {is_summary_open ? dictionary.hide_summary : dictionary.show_summary}
-            <ChevronDownIcon className={cn("size-4 transition-transform", is_summary_open && "rotate-180")} />
+            <CaretDownIcon className={cn("size-4 transition-transform", is_summary_open && "rotate-180")} />
           </span>
           <span className="text-base font-semibold tabular-nums">{money(totals.total)}</span>
         </button>
@@ -408,7 +408,7 @@ export function CheckoutForm({
                 role="alert"
                 className="border-destructive/40 bg-destructive/5 text-destructive flex items-start gap-2 rounded-md border px-3 py-3 text-sm"
               >
-                <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <WarningCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {payment_error}
               </div>
             )}

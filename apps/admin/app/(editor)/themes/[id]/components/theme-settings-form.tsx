@@ -12,7 +12,7 @@ import { formatNumber } from "@repo/core/lib/utils/format";
 type SettingsDictionary = AdminDictionary["themes"]["editor"]["settings"];
 
 const MIN_CONTRAST = 4.5;
-const PALETTE_KEYS = ["background", "foreground", "primary", "muted"] as const satisfies readonly (keyof Palette)[];
+const PALETTE_KEYS = ["background", "foreground", "primary", "muted", "accent"] as const satisfies readonly (keyof Palette)[];
 
 type ThemeSettingsFormProps = {
   settings: ThemeSettings;
@@ -38,7 +38,7 @@ export function ThemeSettingsForm({ settings, onChange, dictionary, context }: T
             key={key}
             id={`color-${mode}-${key}`}
             label={dictionary[`color_${key}`]}
-            value={colors[key]}
+            value={colors[key] ?? colors.primary}
             onChange={(value) => set({ colors: { ...settings.colors, [mode]: { ...colors, [key]: value } } })}
             context={context}
           />

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition, type FormEvent } from "react";
@@ -20,7 +20,6 @@ type ShopFiltersProps = {
   lang: string;
   filters: Filters;
   categories: StoreCategory[];
-  sizes: string[];
   colors: StoreColor[];
   currency: string;
   dictionary: Dictionary["store"]["shop"];
@@ -28,16 +27,7 @@ type ShopFiltersProps = {
   onApplied?: () => void;
 };
 
-export function ShopFilters({
-  lang,
-  filters,
-  categories,
-  sizes,
-  colors,
-  currency,
-  dictionary,
-  onApplied,
-}: ShopFiltersProps) {
+export function ShopFilters({ lang, filters, categories, colors, currency, dictionary, onApplied }: ShopFiltersProps) {
   const router = useRouter();
   const [is_pending, startTransition] = useTransition();
   const locale = lang as Locale;
@@ -57,14 +47,6 @@ export function ShopFilters({
   }
 
   const parents = categories.filter((category) => !category.parent);
-  // Group sizes by type (audit X3): numeric sizes are shoe sizes, everything else (XS–XL, "One size") is clothing.
-  const shoe_sizes = sizes.filter((size) => /^\d/.test(size.trim()));
-  const clothing_sizes = sizes.filter((size) => !/^\d/.test(size.trim()));
-  const size_groups = [
-    ...(clothing_sizes.length > 0 ? [{ label: dictionary.clothing_sizes, items: clothing_sizes }] : []),
-    ...(shoe_sizes.length > 0 ? [{ label: dictionary.shoe_sizes, items: shoe_sizes }] : []),
-  ];
-
   return (
     <div className={cn("flex flex-col gap-8 transition-opacity", is_pending && "opacity-60")} aria-busy={is_pending}>
       <FilterGroup title={dictionary.category}>
@@ -101,37 +83,6 @@ export function ShopFilters({
           ))}
         </ul>
       </FilterGroup>
-
-      {sizes.length > 0 && (
-        <FilterGroup title={dictionary.size}>
-          <div className="flex flex-col gap-4">
-            {size_groups.map((group) => (
-              <div key={group.label} className="flex flex-col gap-2">
-                <span className="text-muted-foreground text-xs font-medium">{group.label}</span>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((size) => {
-                    const is_active = filters.size === size;
-                    return (
-                      <button
-                        key={size}
-                        type="button"
-                        aria-pressed={is_active}
-                        onClick={() => apply({ size: is_active ? "" : size })}
-                        className={cn(
-                          "min-w-11 rounded-md border px-3 py-1.5 text-sm transition-colors",
-                          is_active ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground",
-                        )}
-                      >
-                        {size}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </FilterGroup>
-      )}
 
       {colors.length > 0 && (
         <FilterGroup title={dictionary.color}>
@@ -210,7 +161,7 @@ function FilterGroup({ title, children }: { title: string; children: React.React
     <details className="group flex flex-col gap-3" open>
       <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium [&::-webkit-details-marker]:hidden">
         {title}
-        <ChevronDownIcon
+        <CaretDownIcon
           className="text-muted-foreground size-4 transition-transform group-open:rotate-180"
           aria-hidden
         />

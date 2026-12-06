@@ -1,6 +1,6 @@
 "use client";
 
-import { GiftIcon, TagIcon, XIcon } from "lucide-react";
+import { GiftIcon, TagIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
