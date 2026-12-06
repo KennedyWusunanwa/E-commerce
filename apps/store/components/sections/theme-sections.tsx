@@ -269,7 +269,15 @@ export async function ThemeSections({
       case "marquee":
         return <MarqueeSection key={section.id} section={section} lang={lang} />;
       case "collection_list":
-        return <CollectionListSection key={section.id} section={section} collections={collections} lang={lang} />;
+        return (
+          <CollectionListSection
+            key={section.id}
+            section={section}
+            collections={collections}
+            lang={lang}
+            view_all_label={dictionary.store.home.view_all}
+          />
+        );
       case "custom_fields":
         return (
           <CustomFieldsSection

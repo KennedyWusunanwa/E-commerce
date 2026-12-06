@@ -1,0 +1,59 @@
+handle,title_en,title_es,title_it,description_en,description_es,description_it,category,price,compare_at_price,status,featured,tags,size,color,color_hex,sku,variant_price,stock,image_urls
+single-core-copper-cable-100m,"Single-core copper cable, 100 m coil",,,"PVC-insulated single-core copper cable for fixed wiring in conduit. Sold as a full 100 m coil. Pick the conductor size for your circuit: 1.5 mm² for lighting, 2.5 mm² for sockets, 4 mm² and 6 mm² for cookers, water heaters and air conditioners.",,,cables-wires,520.00,,active,yes,cable|copper,1.5 mm²,Red,#c8201f,SINGLE-CORE-COPPER-CABLE-100M-1-5-MM2-RED,,40,https://images.unsplash.com/photo-1764866085369-44c7ef1a18f3?w=1600&h=1600&fit=crop&fm=png
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,1.5 mm²,Black,#1c1c1c,SINGLE-CORE-COPPER-CABLE-100M-1-5-MM2-BLACK,,40,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,1.5 mm²,Green/yellow,#3f9b3f,SINGLE-CORE-COPPER-CABLE-100M-1-5-MM2-GREEN-YELLOW,,40,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,2.5 mm²,Red,#c8201f,SINGLE-CORE-COPPER-CABLE-100M-2-5-MM2-RED,840.00,35,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,2.5 mm²,Black,#1c1c1c,SINGLE-CORE-COPPER-CABLE-100M-2-5-MM2-BLACK,840.00,35,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,2.5 mm²,Green/yellow,#3f9b3f,SINGLE-CORE-COPPER-CABLE-100M-2-5-MM2-GREEN-YELLOW,840.00,35,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,4 mm²,Red,#c8201f,SINGLE-CORE-COPPER-CABLE-100M-4-MM2-RED,1350.00,12,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,4 mm²,Black,#1c1c1c,SINGLE-CORE-COPPER-CABLE-100M-4-MM2-BLACK,1350.00,12,
+single-core-copper-cable-100m,,,,,,,,520.00,,,,,6 mm²,Red,#c8201f,SINGLE-CORE-COPPER-CABLE-100M-6-MM2-RED,1980.00,6,
+twin-and-earth-cable-50m,"Twin and earth flat cable, 50 m",,,Flat twin and earth cable for surface wiring of lighting and socket circuits. Two insulated cores and a bare earth conductor in a grey PVC sheath.,,,cables-wires,610.00,,active,no,cable,1.5 mm²,,,TWIN-AND-EARTH-CABLE-50M-1-5-MM2,,18,https://images.unsplash.com/photo-1644238017851-21f15062c213?w=1600&h=1600&fit=crop&fm=png
+twin-and-earth-cable-50m,,,,,,,,610.00,,,,,2.5 mm²,,,TWIN-AND-EARTH-CABLE-50M-2-5-MM2,920.00,14,
+13a-double-switched-socket,13 A double switched socket,,,Two-gang 13 A switched socket outlet with a slim moulded plate and safety shutters. Fits a standard 2-gang box.,,,switches-sockets,55.00,,active,yes,socket,Standard,White,#f7f7f5,13A-DOUBLE-SWITCHED-SOCKET-STANDARD-WHITE,,120,https://images.unsplash.com/photo-1612257911111-074bd8388f88?w=1600&h=1600&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&fp-z=2.3&fm=png
+13a-double-switched-socket,,,,,,,,55.00,,,,,With 2 USB ports,White,#f7f7f5,13A-DOUBLE-SWITCHED-SOCKET-WITH-2-USB-PORTS-WHITE,98.00,45,
+plate-light-switch,10 A plate light switch,,,"One-way or two-way plate switch for lighting circuits, with a quiet rocker and screw terminals. Choose the number of gangs.",,,switches-sockets,25.00,,active,no,switch,1 gang,White,#f7f7f5,PLATE-LIGHT-SWITCH-1-GANG-WHITE,,200,https://images.unsplash.com/photo-1623707430101-9e74cefe05e2?w=1600&h=1600&fit=crop&fm=png
+plate-light-switch,,,,,,,,25.00,,,,,2 gang,White,#f7f7f5,PLATE-LIGHT-SWITCH-2-GANG-WHITE,35.00,150,
+plate-light-switch,,,,,,,,25.00,,,,,3 gang,White,#f7f7f5,PLATE-LIGHT-SWITCH-3-GANG-WHITE,48.00,80,
+plate-light-switch,,,,,,,,25.00,,,,,4 gang,White,#f7f7f5,PLATE-LIGHT-SWITCH-4-GANG-WHITE,62.00,0,
+extension-board-4-way,4-way extension board with surge protection,,,"Four individually switched 13 A sockets on a heavy-duty lead, with a surge protector and an overload cut-out.",,,switches-sockets,95.00,115.00,active,no,extension,3 m lead,,,EXTENSION-BOARD-4-WAY-3-M-LEAD,,60,https://images.unsplash.com/photo-1637920951583-ff7221021e21?w=1600&h=1600&fit=crop&fm=png
+extension-board-4-way,,,,,,,,95.00,,,,,5 m lead,,,EXTENSION-BOARD-4-WAY-5-M-LEAD,125.00,30,
+led-bulb,"LED bulb, B22 bayonet cap",,,"Energy-saving LED bulb with a B22 bayonet cap. Instant full brightness, no flicker, and about 15,000 hours of use.",,,lighting,18.00,,active,yes,led|bulb,7 W,Warm white,#ffd9a0,LED-BULB-7-W-WARM-WHITE,15.00,300,https://images.unsplash.com/photo-1674659719067-8735479ba10c?w=1600&h=1600&fit=crop&fm=png
+led-bulb,,,,,,,,18.00,,,,,7 W,Cool white,#f2f7ff,LED-BULB-7-W-COOL-WHITE,15.00,300,
+led-bulb,,,,,,,,18.00,,,,,9 W,Warm white,#ffd9a0,LED-BULB-9-W-WARM-WHITE,,400,
+led-bulb,,,,,,,,18.00,,,,,9 W,Cool white,#f2f7ff,LED-BULB-9-W-COOL-WHITE,,400,
+led-bulb,,,,,,,,18.00,,,,,12 W,Warm white,#ffd9a0,LED-BULB-12-W-WARM-WHITE,24.00,250,
+led-bulb,,,,,,,,18.00,,,,,12 W,Cool white,#f2f7ff,LED-BULB-12-W-COOL-WHITE,24.00,250,
+led-bulb,,,,,,,,18.00,,,,,15 W,Cool white,#f2f7ff,LED-BULB-15-W-COOL-WHITE,30.00,120,
+led-floodlight-ip65,"LED floodlight, IP65",,,"Slim die-cast aluminium floodlight for compounds, signs and car parks. Sealed to IP65 against dust and rain, with an adjustable bracket.",,,lighting,145.00,,active,yes,led|outdoor,50 W,Cool white,#f2f7ff,LED-FLOODLIGHT-IP65-50-W-COOL-WHITE,,45,https://images.unsplash.com/photo-1729973484097-84d0ef41c2fe?w=1600&h=1600&fit=crop&fm=png
+led-floodlight-ip65,,,,,,,,145.00,,,,,100 W,Cool white,#f2f7ff,LED-FLOODLIGHT-IP65-100-W-COOL-WHITE,260.00,28,
+led-floodlight-ip65,,,,,,,,145.00,,,,,200 W,Cool white,#f2f7ff,LED-FLOODLIGHT-IP65-200-W-COOL-WHITE,480.00,9,
+led-panel-light-round,"Recessed LED panel light, round",,,"Slim recessed ceiling panel with a separate driver. Even, glare-free light for homes, shops and offices.",,,lighting,60.00,,active,no,led|ceiling,12 W,Warm white,#ffd9a0,LED-PANEL-LIGHT-ROUND-12-W-WARM-WHITE,45.00,90,https://images.unsplash.com/photo-1714462187247-add7ed99e5d2?w=1600&h=1600&fit=crop&fm=png
+led-panel-light-round,,,,,,,,60.00,,,,,12 W,Cool white,#f2f7ff,LED-PANEL-LIGHT-ROUND-12-W-COOL-WHITE,45.00,90,
+led-panel-light-round,,,,,,,,60.00,,,,,18 W,Warm white,#ffd9a0,LED-PANEL-LIGHT-ROUND-18-W-WARM-WHITE,,110,
+led-panel-light-round,,,,,,,,60.00,,,,,18 W,Cool white,#f2f7ff,LED-PANEL-LIGHT-ROUND-18-W-COOL-WHITE,,110,
+led-panel-light-round,,,,,,,,60.00,,,,,24 W,Cool white,#f2f7ff,LED-PANEL-LIGHT-ROUND-24-W-COOL-WHITE,82.00,40,
+mcb-single-pole,"Miniature circuit breaker, single pole",,,Type C single-pole MCB for final circuits in homes and shops. Clips onto a standard 35 mm DIN rail. Choose the current rating for the circuit.,,,circuit-protection,38.00,,active,yes,breaker|mcb,6 A,,,MCB-SINGLE-POLE-6-A,,80,https://images.unsplash.com/photo-1576446470246-499c738d1c8e?w=1600&h=1600&fit=crop&fm=png
+mcb-single-pole,,,,,,,,38.00,,,,,10 A,,,MCB-SINGLE-POLE-10-A,,72,
+mcb-single-pole,,,,,,,,38.00,,,,,16 A,,,MCB-SINGLE-POLE-16-A,,64,
+mcb-single-pole,,,,,,,,38.00,,,,,20 A,,,MCB-SINGLE-POLE-20-A,,56,
+mcb-single-pole,,,,,,,,38.00,,,,,32 A,,,MCB-SINGLE-POLE-32-A,,48,
+mcb-single-pole,,,,,,,,38.00,,,,,40 A,,,MCB-SINGLE-POLE-40-A,46.00,40,
+mcb-single-pole,,,,,,,,38.00,,,,,63 A,,,MCB-SINGLE-POLE-63-A,46.00,32,
+rccb-2-pole-30ma,"Residual current circuit breaker, 2 pole, 30 mA",,,"Trips in milliseconds when current leaks to earth, protecting people from electric shock. Fit one ahead of socket and bathroom circuits.",,,circuit-protection,185.00,,active,no,breaker|rccb,40 A,,,RCCB-2-POLE-30MA-40-A,,25,https://images.unsplash.com/photo-1635335874521-7987db781153?w=1600&h=1600&fit=crop&fm=png
+rccb-2-pole-30ma,,,,,,,,185.00,,,,,63 A,,,RCCB-2-POLE-30MA-63-A,215.00,18,
+consumer-unit-metal,Metal consumer unit with main switch,,,"Steel distribution board with a 100 A main switch, DIN rail, neutral and earth bars. Breakers are sold separately.",,,circuit-protection,320.00,365.00,active,no,distribution,8 way,,,CONSUMER-UNIT-METAL-8-WAY,,14,https://images.unsplash.com/photo-1607631697491-61972eecf928?w=1600&h=1600&fit=crop&fm=png
+consumer-unit-metal,,,,,,,,320.00,,,,,12 way,,,CONSUMER-UNIT-METAL-12-WAY,410.00,9,
+consumer-unit-metal,,,,,,,,320.00,,,,,16 way,,,CONSUMER-UNIT-METAL-16-WAY,520.00,4,
+solar-panel-mono-550w,"Monocrystalline solar panel, 550 W",,,Half-cut monocrystalline panel with an anodised aluminium frame and MC4 connectors. For home and commercial rooftop systems.,,,solar-inverters,1650.00,,active,yes,solar,550 W,,,SOLAR-PANEL-MONO-550W-550-W,,32,https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?w=1600&h=1600&fit=crop&fm=png
+hybrid-solar-inverter,Hybrid solar inverter with MPPT charger,,,"Pure sine wave inverter with a built-in MPPT solar charge controller. Runs from solar, battery or the grid and switches over automatically.",,,solar-inverters,5200.00,,active,yes,solar|inverter,3 kVA / 24 V,,,HYBRID-SOLAR-INVERTER-3-KVA-24-V,,7,https://images.unsplash.com/photo-1780445392417-68b9dccc45f2?w=1600&h=1600&fit=crop&fm=png
+hybrid-solar-inverter,,,,,,,,5200.00,,,,,5 kVA / 48 V,,,HYBRID-SOLAR-INVERTER-5-KVA-48-V,8400.00,4,
+ceiling-fan-56-inch,"Ceiling fan, 56 inch",,,Three-blade ceiling fan with a copper-wound motor and a five-speed wall regulator. Quiet enough for bedrooms.,,,fans-cooling,520.00,,active,no,fan,56 inch,White,#f7f7f5,CEILING-FAN-56-INCH-56-INCH-WHITE,,22,https://images.unsplash.com/photo-1576503963299-fcd31822b523?w=1600&h=1600&fit=crop&fm=png
+ceiling-fan-56-inch,,,,,,,,520.00,,,,,56 inch,Brown,#5b3a24,CEILING-FAN-56-INCH-56-INCH-BROWN,,10,
+digital-multimeter,Digital multimeter with test leads,,,"Measures AC and DC voltage, current, resistance and continuity, with a backlit display and auto power-off. Supplied with leads and a holster.",,,tools-testers,165.00,,active,yes,tester,Standard,,,DIGITAL-MULTIMETER-STANDARD,,35,https://images.unsplash.com/photo-1619345371662-fccc15cc4814?w=1600&h=1600&fit=crop&fm=png
+insulated-screwdriver-set,"Insulated screwdriver set, 7 piece",,,"Slotted and Phillips screwdrivers insulated to 1,000 V, with a voltage tester and a storage case.",,,tools-testers,120.00,,active,no,tools,7 piece,,,INSULATED-SCREWDRIVER-SET-7-PIECE,,48,https://images.unsplash.com/photo-1696685704322-bd3eda6338bb?w=1600&h=1600&fit=crop&fm=png
+pvc-conduit-pipe-3m,"PVC conduit pipe, 3 m length",,,Rigid heavy-gauge PVC conduit for concealed and surface wiring. Price is per 3 m length.,,,conduits-accessories,12.00,,active,no,conduit,20 mm,,,PVC-CONDUIT-PIPE-3M-20-MM,,600,https://images.unsplash.com/photo-1616661317985-aeb2a13016d6?w=1600&h=1600&fit=crop&fm=png
+pvc-conduit-pipe-3m,,,,,,,,12.00,,,,,25 mm,,,PVC-CONDUIT-PIPE-3M-25-MM,18.00,380,
+pvc-conduit-pipe-3m,,,,,,,,12.00,,,,,32 mm,,,PVC-CONDUIT-PIPE-3M-32-MM,29.00,120,
+pvc-insulation-tape-10-pack,"PVC insulation tape, pack of 10",,,"Flame-retardant PVC electrical tape, 19 mm wide and 10 m per roll. Ten rolls per pack.",,,conduits-accessories,45.00,,active,no,tape,Pack of 10,Black,#1c1c1c,PVC-INSULATION-TAPE-10-PACK-PACK-OF-10-BLACK,,90,https://images.unsplash.com/photo-1760377821917-722e631cd716?w=1600&h=1600&fit=crop&fm=png
+pvc-insulation-tape-10-pack,,,,,,,,45.00,,,,,Pack of 10,Assorted,#c8201f,PVC-INSULATION-TAPE-10-PACK-PACK-OF-10-ASSORTED,,60,

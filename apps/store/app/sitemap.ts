@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...entry(locales, ""),
     ...entry(locales, "/shop"),
+    ...entry(locales, "/brands"),
     ...entry(locales, "/about"),
     ...entry(locales, "/contact"),
     ...entry(locales, "/privacy"),

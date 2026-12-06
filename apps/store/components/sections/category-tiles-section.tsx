@@ -66,36 +66,55 @@ export function CategoryTilesSection({ section, categories, lang }: CategoryTile
         {tiles.map((category, index) => {
           return (
             <li key={category.id}>
-              <Link
-                href={`/${lang}/shop?category=${category.slug}`}
-                className="group bg-card hover:bg-brand hover:text-brand-foreground hover:border-brand flex h-full min-h-36 flex-col justify-between gap-6 rounded-lg border p-4 transition-colors duration-200 sm:min-h-44 sm:p-5"
-              >
-                <span className="flex items-start justify-between">
-                  {category.image_url ? (
+              {category.image_url ? (
+                // With a photo: the picture on top, the number and name on a ruled strip below.
+                <Link
+                  href={`/${lang}/shop?category=${category.slug}`}
+                  className="group bg-card hover:border-foreground/40 flex h-full flex-col overflow-hidden rounded-lg border transition-colors"
+                >
+                  <span className="bg-muted relative block aspect-[4/3] overflow-hidden">
                     <Image
                       src={category.image_url}
                       alt=""
-                      width={64}
-                      height={64}
-                      className="size-14 rounded-md object-cover sm:size-16"
-                    />
-                  ) : (
-                    <CategoryPictogram slug={category.slug} className="size-9 sm:size-11" />
-                  )}
-                  <span className="flex items-center gap-2">
-                    <span className="text-muted-foreground group-hover:text-brand-foreground font-mono text-xs tabular-nums transition-colors">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <ArrowUpRightIcon
-                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden
+                      fill
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
                     />
                   </span>
-                </span>
-                <span className="font-display text-base leading-tight font-bold tracking-[-0.02em] text-balance sm:text-lg">
-                  {localized(category.name, locale)}
-                </span>
-              </Link>
+                  <span className="flex flex-1 items-center justify-between gap-3 border-t p-3 sm:p-4">
+                    <span className="font-display text-sm leading-tight font-bold tracking-[-0.02em] text-balance sm:text-base">
+                      {localized(category.name, locale)}
+                    </span>
+                    <span className="bg-brand text-brand-foreground flex size-7 shrink-0 items-center justify-center rounded-sm">
+                      <ArrowUpRightIcon
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  href={`/${lang}/shop?category=${category.slug}`}
+                  className="group bg-card hover:bg-brand hover:text-brand-foreground hover:border-brand flex h-full min-h-36 flex-col justify-between gap-6 rounded-lg border p-4 transition-colors duration-200 sm:min-h-44 sm:p-5"
+                >
+                  <span className="flex items-start justify-between">
+                    <CategoryPictogram slug={category.slug} className="size-9 sm:size-11" />
+                    <span className="flex items-center gap-2">
+                      <span className="text-muted-foreground group-hover:text-brand-foreground font-mono text-xs tabular-nums transition-colors">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <ArrowUpRightIcon
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </span>
+                  </span>
+                  <span className="font-display text-base leading-tight font-bold tracking-[-0.02em] text-balance sm:text-lg">
+                    {localized(category.name, locale)}
+                  </span>
+                </Link>
+              )}
             </li>
           );
         })}

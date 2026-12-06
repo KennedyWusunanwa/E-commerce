@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { sectionButton } from "./section-link";
 import { Slideshow } from "./slideshow";
 import type { StoreCollectionTile } from "@repo/core/actions/storefront";
+import { BrandLogoGrid } from "@/components/storefront/brand-logo-grid";
 import { HeadingTag } from "@/components/storefront/heading-tag";
 import { Reveal } from "@/components/storefront/reveal";
 import { SectionHeading } from "@/components/storefront/section-heading";
@@ -94,10 +95,12 @@ export function CollectionListSection({
   section,
   collections,
   lang,
+  view_all_label,
 }: {
   section: SectionOf<"collection_list">;
   collections: StoreCollectionTile[];
   lang: string;
+  view_all_label: string;
 }) {
   const locale = lang as Locale;
   const { collection_ids, style } = section.settings;
@@ -111,42 +114,12 @@ export function CollectionListSection({
   if (tiles.length === 0) return null;
   const heading = localized(section.settings.heading, locale);
 
-  // Brands: a ruled row of logos. Each cell keeps a light surface in dark mode too, since most
-  // logos are drawn for a light background. A collection without a logo shows its name.
+  // Brands: a ruled row of logos, with a link to the full list.
   if (style === "logos") {
     return (
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-12 sm:gap-8 sm:py-16">
-        {heading && <SectionHeading title={heading} />}
-        <ul className="bg-border grid grid-cols-2 gap-px overflow-hidden rounded-lg border sm:grid-cols-3 lg:grid-cols-6">
-          {tiles.map((collection) => {
-            const name = localized(collection.title, locale);
-            return (
-              <li key={collection.id} className="bg-card dark:bg-foreground flex">
-                <Link
-                  href={`/${lang}/collections/${collection.slug}`}
-                  aria-label={name}
-                  className="group relative flex h-24 flex-1 items-center justify-center p-5 sm:h-28"
-                >
-                  {collection.image_url ? (
-                    <span className="relative block h-full w-full transition-transform duration-200 group-hover:scale-105">
-                      <Image
-                        src={collection.image_url}
-                        alt={name}
-                        fill
-                        sizes="(min-width: 1024px) 180px, 33vw"
-                        className="object-contain"
-                      />
-                    </span>
-                  ) : (
-                    <span className="font-display dark:text-background text-center text-lg leading-tight font-extrabold tracking-[-0.03em] text-balance">
-                      {name}
-                    </span>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        {heading && <SectionHeading title={heading} link={{ href: `/${lang}/brands`, label: view_all_label }} />}
+        <BrandLogoGrid collections={tiles} lang={lang} />
       </section>
     );
   }
@@ -206,40 +179,71 @@ export function MulticolumnSection({ section, lang }: { section: SectionOf<"mult
           const button = sectionButton(item.button, lang);
           return (
             <li key={item.id}>
-              <Reveal
-                delay={index * 0.06}
-                className={cn("flex flex-col gap-3", is_center ? "items-center text-center" : "items-start")}
-              >
-                {item.image_url ? (
-                  <div className="bg-muted relative mb-1 aspect-[4/3] w-full overflow-hidden rounded-lg">
-                    <Image
-                      src={item.image_url}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(min-width: 1024px) 33vw, 100vw"
-                      className="object-cover"
-                    />
+              {item.image_url ? (
+                // With a picture: a promo card. The whole card is the link.
+                <Reveal delay={index * 0.06} className="h-full">
+                  <div className="group bg-card relative flex h-full flex-col overflow-hidden rounded-lg border">
+                    <div
+                      className={cn(
+                        "bg-muted relative w-full overflow-hidden",
+                        settings.columns === 2 ? "aspect-[16/9]" : "aspect-[4/3]",
+                      )}
+                    >
+                      <Image
+                        src={item.image_url}
+                        alt=""
+                        fill
+                        unoptimized={!item.image_url.startsWith("/")}
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                        className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div
+                      className={cn(
+                        "flex flex-1 flex-col gap-2 p-5",
+                        is_center ? "items-center text-center" : "items-start",
+                      )}
+                    >
+                      {title && <h3 className="font-display text-xl font-bold tracking-[-0.02em]">{title}</h3>}
+                      {body && <p className="text-muted-foreground text-sm leading-relaxed text-pretty">{body}</p>}
+                      {button && (
+                        <Link
+                          href={button.href}
+                          className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold after:absolute after:inset-0"
+                        >
+                          {button.label}
+                          <ArrowRightIcon
+                            className="size-4 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden
+                          />
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                ) : (
-                  // No picture: the item's number, so a row of items reads as steps.
+                </Reveal>
+              ) : (
+                <Reveal
+                  delay={index * 0.06}
+                  className={cn("flex flex-col gap-3", is_center ? "items-center text-center" : "items-start")}
+                >
+                  {/* No picture: the item's number, so a row of items reads as steps. */}
                   <span className="text-muted-foreground flex w-full items-center gap-3 font-mono text-xs tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                     <span className="bg-border h-px flex-1" aria-hidden />
                   </span>
-                )}
-                {title && <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{title}</h3>}
-                {body && <p className="text-muted-foreground text-sm leading-relaxed text-pretty">{body}</p>}
-                {button && (
-                  <Link
-                    href={button.href}
-                    className="group flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
-                  >
-                    {button.label}
-                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                  </Link>
-                )}
-              </Reveal>
+                  {title && <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{title}</h3>}
+                  {body && <p className="text-muted-foreground text-sm leading-relaxed text-pretty">{body}</p>}
+                  {button && (
+                    <Link
+                      href={button.href}
+                      className="group flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+                    >
+                      {button.label}
+                      <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </Link>
+                  )}
+                </Reveal>
+              )}
             </li>
           );
         })}

@@ -178,6 +178,12 @@ export function ProductCard({
             lang={lang}
             from_label={product.has_price_range ? dictionary.from : undefined}
           />
+          {is_framed && !product.is_sold_out && (
+            <p className="text-muted-foreground mt-1.5 flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.06em] uppercase">
+              <span className="bg-success-foreground size-1.5 rounded-full" aria-hidden />
+              {dictionary.in_stock}
+            </p>
+          )}
         </div>
       </div>
     </article>

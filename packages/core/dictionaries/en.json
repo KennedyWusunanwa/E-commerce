@@ -314,7 +314,9 @@
       },
       "search_placeholder": "Search cables, switches, breakers…",
       "whatsapp": "WhatsApp",
-      "categories_label": "All categories"
+      "categories_label": "All categories",
+      "brands": "Brands",
+      "quote": "Get a quote"
     },
     "announcement": {
       "free_shipping": "Free shipping on orders over {amount}"
@@ -352,7 +354,8 @@
       "wishlist": {
         "add": "Save to wishlist",
         "remove": "Remove from wishlist"
-      }
+      },
+      "in_stock": "In stock"
     },
     "shop": {
       "meta_title": "Shop",
@@ -517,6 +520,13 @@
       "yes": "Yes",
       "no": "No",
       "open_file": "Download datasheet"
+    },
+    "brands": {
+      "meta_title": "Shop by brand",
+      "eyebrow": "Brands",
+      "title": "Shop by brand",
+      "subtitle": "Pick a brand to see everything we stock from it.",
+      "empty": "Brands will appear here soon."
     }
   },
   "cart": {

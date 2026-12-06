@@ -314,7 +314,9 @@
       },
       "search_placeholder": "Busca cables, interruptores, disyuntores…",
       "whatsapp": "WhatsApp",
-      "categories_label": "Todas las categorías"
+      "categories_label": "Todas las categorías",
+      "brands": "Marcas",
+      "quote": "Pedir precio"
     },
     "announcement": {
       "free_shipping": "Envío gratis en pedidos desde {amount}"
@@ -352,7 +354,8 @@
       "wishlist": {
         "add": "Guardar en favoritos",
         "remove": "Quitar de favoritos"
-      }
+      },
+      "in_stock": "En stock"
     },
     "shop": {
       "meta_title": "Tienda",
@@ -517,6 +520,13 @@
       "yes": "Sí",
       "no": "No",
       "open_file": "Descargar ficha técnica"
+    },
+    "brands": {
+      "meta_title": "Comprar por marca",
+      "eyebrow": "Marcas",
+      "title": "Comprar por marca",
+      "subtitle": "Elige una marca para ver todo lo que tenemos de ella.",
+      "empty": "Las marcas aparecerán aquí pronto."
     }
   },
   "cart": {

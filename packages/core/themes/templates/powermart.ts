@@ -70,6 +70,33 @@ export const powermart: ThemeTemplate = {
         ),
         defaultSection("trust_badges", {}, "trust"),
         defaultSection("category_tiles", { heading: { en: "Shop by category" }, limit: 8 }, "categories"),
+        // Two promo cards (apps/store/public/promo-*.png); the links go to categories of the
+        // sample catalogue.
+        defaultSection(
+          "multicolumn",
+          {
+            heading: {},
+            columns: 2,
+            alignment: "left",
+            items: [
+              {
+                id: "promo-solar",
+                image_url: "/promo-solar.png",
+                heading: { en: "Solar and backup power" },
+                body: { en: "Panels, hybrid inverters and the breakers to protect them, for homes and shops." },
+                button: { label: { en: "Shop solar" }, href: "/shop?category=solar-inverters" },
+              },
+              {
+                id: "promo-lighting",
+                image_url: "/promo-lighting.png",
+                heading: { en: "LED lighting that cuts the bill" },
+                body: { en: "Bulbs, ceiling panels and floodlights for rooms, shops and compounds." },
+                button: { label: { en: "Shop lighting" }, href: "/shop?category=lighting" },
+              },
+            ],
+          },
+          "promos",
+        ),
         defaultSection("product_grid", { heading: { en: "Best sellers" }, limit: 8 }, "featured"),
         // Brands are collections with a logo as their picture (Products → Collections).
         defaultSection(

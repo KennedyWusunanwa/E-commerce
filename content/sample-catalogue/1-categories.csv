@@ -1,0 +1,9 @@
+handle,name_en,name_es,name_it,description_en,description_es,description_it,parent,sort_order,visible
+cables-wires,Cables & Wires,,,,,,,1,yes
+switches-sockets,Switches & Sockets,,,,,,,2,yes
+lighting,Lighting,,,,,,,3,yes
+circuit-protection,Circuit Protection,,,,,,,4,yes
+solar-inverters,Solar & Inverters,,,,,,,5,yes
+fans-cooling,Fans & Cooling,,,,,,,6,yes
+tools-testers,Tools & Testers,,,,,,,7,yes
+conduits-accessories,Conduits & Accessories,,,,,,,8,yes

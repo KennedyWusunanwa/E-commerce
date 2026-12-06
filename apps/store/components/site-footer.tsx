@@ -58,6 +58,7 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
       })),
   ];
   const help_links = [
+    { href: `/${lang}/brands`, label: dictionary.store.header.brands },
     { href: `/${lang}/about`, label: text.about },
     { href: `/${lang}/contact`, label: text.contact },
     { href: `/${lang}/account`, label: text.account },
@@ -176,8 +177,13 @@ export async function SiteFooter({ lang, footer_group, is_preview = false }: Sit
           <p>{copyright}</p>
           <div className="flex flex-wrap items-center gap-4">
             {footer.show_payments && payment_methods.length > 0 && (
-              <span>
-                {text.payments}: {payment_methods.join(" · ")}
+              <span className="flex flex-wrap items-center gap-2">
+                {text.payments}:
+                {payment_methods.map((name) => (
+                  <span key={name} className="text-foreground rounded-sm border px-2 py-1 font-mono tracking-[0.04em]">
+                    {name}
+                  </span>
+                ))}
               </span>
             )}
             <CookieSettingsButton label={text.cookie_settings} />

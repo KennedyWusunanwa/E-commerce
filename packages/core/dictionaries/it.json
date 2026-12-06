@@ -314,7 +314,9 @@
       },
       "search_placeholder": "Cerca cavi, interruttori, magnetotermici…",
       "whatsapp": "WhatsApp",
-      "categories_label": "Tutte le categorie"
+      "categories_label": "Tutte le categorie",
+      "brands": "Marchi",
+      "quote": "Preventivo"
     },
     "announcement": {
       "free_shipping": "Spedizione gratuita per ordini da {amount}"
@@ -352,7 +354,8 @@
       "wishlist": {
         "add": "Salva nei preferiti",
         "remove": "Rimuovi dai preferiti"
-      }
+      },
+      "in_stock": "Disponibile"
     },
     "shop": {
       "meta_title": "Negozio",
@@ -517,6 +520,13 @@
       "yes": "Sì",
       "no": "No",
       "open_file": "Scarica la scheda tecnica"
+    },
+    "brands": {
+      "meta_title": "Acquista per marchio",
+      "eyebrow": "Marchi",
+      "title": "Acquista per marchio",
+      "subtitle": "Scegli un marchio per vedere tutto ciò che abbiamo.",
+      "empty": "I marchi appariranno qui a breve."
     }
   },
   "cart": {

@@ -135,7 +135,7 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
   );
   const nav = (
     <nav aria-label={text.nav_label} className="hidden lg:block">
-      <ul className={cn("flex items-center gap-x-7", layout === "centered" && "justify-center")}>
+      <ul className={cn("flex items-center gap-x-4 xl:gap-x-5", layout === "centered" && "justify-center")}>
         {nav_links.map((link, index) => (
           <li key={`${index}-${link.href}`} className="group relative">
             <Link
@@ -168,7 +168,11 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
     <MobileMenu
       site_name={settings.SITE_NAME}
       links={nav_links}
-      secondary_links={[{ href: `/${lang}/account`, label: text.account }]}
+      secondary_links={[
+        { href: `/${lang}/brands`, label: text.brands },
+        { href: `/${lang}/contact`, label: text.quote },
+        { href: `/${lang}/account`, label: text.account },
+      ]}
       labels={{ open: text.menu, title: text.menu_title, close: dictionary.common.close }}
     />
   );
@@ -257,8 +261,21 @@ export async function SiteHeader({ lang, header_group, is_preview = false }: Sit
             <div className="lg:ml-auto">{icons}</div>
           </div>
           <div className="pb-3 lg:hidden">{search("header-search-mobile")}</div>
-          {/* The category menu on its own ruled row. */}
-          <div className="hidden border-t lg:block">{nav}</div>
+          {/* The category menu on its own ruled row, with the brand list and the quote request. */}
+          <div className="hidden items-center justify-between gap-6 border-t lg:flex">
+            <div className="min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{nav}</div>
+            <div className="flex shrink-0 items-center gap-3">
+              <Link
+                href={`/${lang}/brands`}
+                className="text-muted-foreground hover:text-foreground text-sm font-medium whitespace-nowrap transition-colors"
+              >
+                {text.brands}
+              </Link>
+              <Button asChild size="sm" className="bg-brand text-brand-foreground hover:bg-brand/90 font-semibold">
+                <Link href={`/${lang}/contact`}>{text.quote}</Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </header>
     </>
