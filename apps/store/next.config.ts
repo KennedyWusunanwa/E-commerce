@@ -2,6 +2,9 @@ import path from "node:path";
 
 import type { NextConfig } from "next";
 
+import { BASE_PATH as ADMIN_BASE_PATH } from "../admin/base-path";
+import { deployUrlEnv } from "../../packages/core/lib/deploy-url";
+
 type RemotePattern = NonNullable<NonNullable<NextConfig["images"]>["remotePatterns"]>[number];
 
 // Images come from the backend's file storage: PocketBase files or Supabase Storage.
@@ -22,7 +25,11 @@ function imageHosts(): RemotePattern[] {
   return patterns;
 }
 
+// The store's and the admin's public addresses (see deploy-url.ts).
+const deploy_urls = deployUrlEnv(ADMIN_BASE_PATH);
+
 const next_config: NextConfig = {
+  env: deploy_urls,
   // cacheComponents stays off: auth guards in layouts read cookies before any Suspense
   // boundary (style guide §5, hard rule 16), which Cache Components rejects.
   reactCompiler: true,
@@ -40,7 +47,7 @@ const next_config: NextConfig = {
   },
   async headers() {
     // The theme editor shows the draft in an iframe: only the admin app may frame that page.
-    const admin_origin = new URL(process.env.NEXT_PUBLIC_ADMIN_URL ?? "http://localhost:3001").origin;
+    const admin_origin = new URL(deploy_urls.NEXT_PUBLIC_ADMIN_URL ?? "http://localhost:3001").origin;
     return [
       {
         source: "/:lang/theme-preview/:token",

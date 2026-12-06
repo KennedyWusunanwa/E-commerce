@@ -12,10 +12,10 @@ if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const backend = await getSeedBackend();
 try {
-  const { created, images, brands } = await seedCatalog(backend);
+  const { created, images, brands, tagged } = await seedCatalog(backend);
   console.warn(
     `Seed done (${backend.name}): ${CATEGORIES.length} categories checked, ${created} products created, ` +
-      `${images} pictures added, ${brands} brands created.`,
+      `${images} pictures added, ${brands} brands created, ${tagged ?? 0} products linked to brands.`,
   );
 } finally {
   await backend.close();

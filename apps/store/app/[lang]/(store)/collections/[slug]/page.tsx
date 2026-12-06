@@ -15,10 +15,8 @@ import { getLiveTheme } from "@repo/core/lib/theme-server";
 import { formatPlural } from "@repo/core/lib/utils/format";
 import { Button } from "@repo/ui/components/ui/button";
 
-// Rendered on the first visit, then cached; editing a collection in the admin refreshes the store.
-export function generateStaticParams() {
-  return [];
-}
+// Rendered on every visit: the page number comes from the address (?page=), which a page cached
+// per slug can't read.
 
 function pageOf(value: string | string[] | undefined): number {
   const number = Number(Array.isArray(value) ? value[0] : value);
@@ -69,13 +67,14 @@ export default async function CollectionPage({ params, searchParams }: PageProps
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-10 lg:py-14">
       <header className="flex flex-col gap-6 md:flex-row md:items-end">
         {collection.image_url && (
-          <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden rounded-lg md:w-80">
+          // Shown whole: a collection's picture is often a brand's logo, which a crop would cut.
+          <div className="bg-card relative aspect-[3/2] w-full max-w-xs shrink-0 overflow-hidden rounded-lg border md:w-64">
             <Image
               src={collection.image_url}
               alt=""
               fill
-              sizes="(min-width: 768px) 20rem, 100vw"
-              className="object-cover"
+              sizes="(min-width: 768px) 16rem, 20rem"
+              className="object-contain p-6"
               priority
             />
           </div>

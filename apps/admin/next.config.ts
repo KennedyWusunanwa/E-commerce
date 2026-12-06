@@ -3,6 +3,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 import { BASE_PATH } from "./base-path";
+import { deployUrlEnv } from "../../packages/core/lib/deploy-url";
 
 type RemotePattern = NonNullable<NonNullable<NextConfig["images"]>["remotePatterns"]>[number];
 
@@ -26,6 +27,8 @@ function imageHosts(): RemotePattern[] {
 
 const next_config: NextConfig = {
   basePath: BASE_PATH,
+  // The store's and the admin's public addresses (see deploy-url.ts).
+  env: deployUrlEnv(BASE_PATH),
   // cacheComponents stays off: auth guards in layouts read cookies before any Suspense
   // boundary (style guide §5, hard rule 16), which Cache Components rejects.
   reactCompiler: true,

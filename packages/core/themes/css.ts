@@ -80,7 +80,18 @@ function paletteVars(palette: PaletteValues): string {
 }
 
 // Dark-on-light swapped (the "inverted" header): text colour as background and the other way round.
+// A dark palette (dark mode) keeps its light text and gets a deeper band instead: swapped, the dark
+// footer and banners of the light look would turn into bright blocks on a dark page.
 function inverted(palette: Palette): PaletteValues {
+  if (/^#[0-9a-f]{6}$/i.test(palette.background) && luminance(palette.background) < 0.2) {
+    const band = mix("#000000", 45, palette.background);
+    return {
+      background: band,
+      foreground: palette.foreground,
+      primary: palette.primary,
+      muted: mix(palette.foreground, 10, band),
+    };
+  }
   return {
     background: palette.foreground,
     foreground: palette.background,

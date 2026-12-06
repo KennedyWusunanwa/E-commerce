@@ -502,6 +502,23 @@ function sqlBackend(db, dialect, supabase_admin, files) {
         .executeTakeFirst();
       return Boolean(row);
     },
+    // Adds tags to a product, unless it already carries one of `unless_any` (the owner's choice
+    // stays). Returns true when the product changed.
+    async addProductTags(product_id, tags, unless_any = []) {
+      const row = await db.selectFrom("products").select("tags").where("id", "=", product_id).executeTakeFirst();
+      if (!row) return false;
+      const stored = parseJson(row.tags);
+      const current = Array.isArray(stored) ? stored : [];
+      if (current.some((tag) => unless_any.includes(tag))) return false;
+      const missing = tags.filter((tag) => !current.includes(tag));
+      if (missing.length === 0) return false;
+      await db
+        .updateTable("products")
+        .set({ tags: json([...current, ...missing]) })
+        .where("id", "=", product_id)
+        .execute();
+      return true;
+    },
     // A picture in Content → Files; returns its public address.
     async uploadMedia(file) {
       const relative = newFilePath("media", file);

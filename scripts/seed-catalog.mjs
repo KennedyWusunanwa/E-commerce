@@ -340,20 +340,29 @@ export const PRODUCTS = [
 ];
 
 // Brands the store sells (Products → Collections): one automatic collection per brand, holding the
-// products tagged with the brand's slug, with the brand's logo as its picture.
+// products tagged with the brand's slug, with the brand's logo as its picture. `products` are the
+// sample products shown under the brand until the owner tags real stock.
 export const BRANDS = [
-  { slug: "schneider-electric", name: "Schneider Electric" },
-  { slug: "legrand", name: "Legrand" },
-  { slug: "abb", name: "ABB" },
-  { slug: "hager", name: "Hager" },
-  { slug: "philips", name: "Philips" },
-  { slug: "osram", name: "Osram" },
-  { slug: "jinko-solar", name: "Jinko Solar" },
-  { slug: "tropical-cable", name: "Tropical Cable" },
-  { slug: "fluke", name: "Fluke" },
-  { slug: "stanley", name: "Stanley" },
-  { slug: "dewalt", name: "DeWalt" },
-  { slug: "bosch", name: "Bosch" },
+  {
+    slug: "schneider-electric",
+    name: "Schneider Electric",
+    products: ["mcb-single-pole", "13a-double-switched-socket"],
+  },
+  { slug: "legrand", name: "Legrand", products: ["plate-light-switch", "extension-board-4-way"] },
+  { slug: "abb", name: "ABB", products: ["rccb-2-pole-30ma"] },
+  { slug: "hager", name: "Hager", products: ["consumer-unit-metal"] },
+  { slug: "philips", name: "Philips", products: ["led-bulb", "led-panel-light-round"] },
+  { slug: "osram", name: "Osram", products: ["led-floodlight-ip65"] },
+  { slug: "jinko-solar", name: "Jinko Solar", products: ["solar-panel-mono-550w"] },
+  {
+    slug: "tropical-cable",
+    name: "Tropical Cable",
+    products: ["single-core-copper-cable-100m", "twin-and-earth-cable-50m"],
+  },
+  { slug: "fluke", name: "Fluke", products: ["digital-multimeter"] },
+  { slug: "stanley", name: "Stanley", products: ["insulated-screwdriver-set", "pvc-insulation-tape-10-pack"] },
+  { slug: "dewalt", name: "DeWalt", products: ["insulated-screwdriver-set"] },
+  { slug: "bosch", name: "Bosch", products: ["insulated-screwdriver-set", "digital-multimeter"] },
 ];
 
 // Which product photo stands for each category.
@@ -391,7 +400,7 @@ export async function demoAsset(name) {
 }
 
 // Safe to re-run: existing slugs are skipped, and pictures are only added where there are none.
-// Returns { category_ids, created, images, brands }.
+// Returns { category_ids, created, images, brands, tagged }.
 export async function seedCatalog(backend) {
   let images = 0;
   const category_ids = {};
@@ -415,6 +424,7 @@ export async function seedCatalog(backend) {
   }
 
   let created = 0;
+  const product_ids = {};
   for (const product of PRODUCTS) {
     const { variants, specs, category, ...fields } = product;
     const { id, is_new } = await backend.upsertProduct({
@@ -422,6 +432,7 @@ export async function seedCatalog(backend) {
       category_id: category_ids[category],
       status: "active",
     });
+    product_ids[product.slug] = id;
     if (is_new) {
       for (const [sort_order, variant] of variants.entries()) {
         const { size, color = "", color_hex = "", price = 0, stock = 0 } = variant;
@@ -458,7 +469,15 @@ export async function seedCatalog(backend) {
 
   // Brand collections (SQL backends; on PocketBase create them in Products → Collections).
   let brands = 0;
+  let tagged = 0;
   if (typeof backend.upsertCollection === "function") {
+    // Sample products get their brands' tags once: a product that already has a brand tag is the
+    // owner's to manage.
+    const brand_slugs = BRANDS.map((brand) => brand.slug);
+    for (const product of PRODUCTS) {
+      const tags = BRANDS.filter((brand) => brand.products.includes(product.slug)).map((brand) => brand.slug);
+      if (tags.length > 0 && (await backend.addProductTags(product_ids[product.slug], tags, brand_slugs))) tagged++;
+    }
     for (const [sort_order, brand] of BRANDS.entries()) {
       const existing = await backend.findCollection(brand.slug);
       if (existing?.image_url) continue;
@@ -477,5 +496,5 @@ export async function seedCatalog(backend) {
     }
   }
 
-  return { category_ids, created, images, brands };
+  return { category_ids, created, images, brands, tagged };
 }
