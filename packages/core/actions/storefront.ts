@@ -162,6 +162,27 @@ export async function getStoreCollectionTiles(ids: string[]): Promise<ActionResu
   }
 }
 
+// For a collection list with none chosen: every published collection, in the admin's order.
+export async function getAllStoreCollectionTiles(limit: number): Promise<ActionResult<StoreCollectionTile[]>> {
+  try {
+    const collections = await getBackend().collections.list();
+    return ok(
+      collections
+        .filter((collection) => collection.is_published)
+        .sort((a, b) => a.sort_order - b.sort_order)
+        .slice(0, limit)
+        .map((collection) => ({
+          id: collection.id,
+          slug: collection.slug,
+          title: collection.title,
+          image_url: collection.image_url,
+        })),
+    );
+  } catch (error) {
+    return failFrom(error, "storefront", "getAllStoreCollectionTiles");
+  }
+}
+
 export async function getCollectionSlugs(): Promise<ActionResult<{ slug: string; updated_at: string }[]>> {
   try {
     return ok(await getBackend().collections.publishedSlugs());

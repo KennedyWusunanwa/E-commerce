@@ -225,6 +225,9 @@ export const slideshow_section_schema = z.object({
   }),
 });
 
+export const COLLECTION_LIST_STYLES = ["tiles", "logos"] as const;
+export const MAX_LISTED_COLLECTIONS = 16;
+
 export const MARQUEE_SPEEDS = ["slow", "medium", "fast"] as const;
 export const marquee_section_schema = z.object({
   ...section_base,
@@ -241,9 +244,13 @@ export const collection_list_section_schema = z.object({
   type: z.literal("collection_list"),
   settings: z.object({
     heading: heading_schema,
-    // Shown in this order; collections that are hidden or deleted are skipped.
-    collection_ids: z.array(id_schema).max(8),
+    // Shown in this order; collections that are hidden or deleted are skipped. None chosen =
+    // every published collection.
+    collection_ids: z.array(id_schema).max(MAX_LISTED_COLLECTIONS),
     columns: z.union([z.literal(2), z.literal(3), z.literal(4)]),
+    // "tiles": picture tiles. "logos": a ruled row of logos, for brands (themes saved before it
+    // have tiles).
+    style: z.enum(COLLECTION_LIST_STYLES).catch("tiles"),
   }),
 });
 

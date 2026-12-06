@@ -159,7 +159,7 @@ export const SITE_SETTINGS = {
   SITE_NAME: setting({
     category: "general",
     schema: z.string().min(1).max(100),
-    default_value: "Voltkrom",
+    default_value: "Powermart",
     is_public: true,
     input: "text",
   }),

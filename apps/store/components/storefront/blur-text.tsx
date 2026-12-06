@@ -37,7 +37,12 @@ export function BlurText({ text, className }: BlurTextProps) {
         const key = `part-${position}`;
         if (position % 2 === 0) return <span key={key}>{words(part, key)} </span>;
         return (
-          <mark key={key} className="bg-brand text-brand-foreground box-decoration-clone px-[0.14em]">
+          // A block of its own height, so the colour sits exactly behind these words and never
+          // reaches into the line above.
+          <mark
+            key={key}
+            className="bg-brand text-brand-foreground mt-[0.12em] inline-block px-[0.14em] pt-[0.02em] pb-[0.08em] leading-none"
+          >
             {words(part, key)}
           </mark>
         );

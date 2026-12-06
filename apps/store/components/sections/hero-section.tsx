@@ -28,6 +28,8 @@ export function HeroSection({ section, lang, is_first, eyebrow }: HeroSectionPro
   const is_left = settings.alignment === "left";
   const is_large = settings.size === "large";
   const has_image = Boolean(settings.image_url);
+  // A centred hero puts its text on the photo; a left-aligned one puts the photo beside the text.
+  const is_on_photo = has_image && !is_left;
 
   const buttons = (primary || secondary) && (
     <div className={cn("flex flex-wrap gap-3", !is_left && "justify-center")}>
@@ -36,10 +38,10 @@ export function HeroSection({ section, lang, is_first, eyebrow }: HeroSectionPro
           asChild
           size="lg"
           // On a photo the button inverts (light on the dark overlay) and keeps its fill in every theme.
-          data-on-image={has_image || undefined}
+          data-on-image={is_on_photo || undefined}
           className={cn(
             "h-12 px-7 text-base",
-            has_image && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
+            is_on_photo && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
           )}
         >
           <Link href={primary.href}>{primary.label}</Link>
@@ -58,7 +60,8 @@ export function HeroSection({ section, lang, is_first, eyebrow }: HeroSectionPro
     </div>
   );
 
-  if (has_image) {
+  // A centred hero with a photo: the photo fills the section and the text sits on it.
+  if (is_on_photo) {
     return (
       <section className={cn("relative flex items-end overflow-hidden", is_large ? "min-h-[70svh]" : "min-h-[50svh]")}>
         <Image
@@ -94,7 +97,8 @@ export function HeroSection({ section, lang, is_first, eyebrow }: HeroSectionPro
     );
   }
 
-  // No photo: type does the work, with the brand's socket plate as the picture on large screens.
+  // Left-aligned: text on the left, the photo on the right. Without a photo the brand's socket
+  // plate takes its place on large screens.
   return (
     <section className="border-b">
       <div
@@ -122,9 +126,30 @@ export function HeroSection({ section, lang, is_first, eyebrow }: HeroSectionPro
           {subtitle && <p className="text-muted-foreground max-w-xl text-base text-pretty sm:text-lg">{subtitle}</p>}
           {buttons}
         </div>
-        <SocketPlate />
+        {has_image ? <HeroPhoto src={settings.image_url} is_priority={is_first} /> : <SocketPlate />}
       </div>
     </section>
+  );
+}
+
+// The hero's photo, standing on a block of the signal colour. A picture from this site ("/…")
+// goes through the image optimizer; one from another host is shown as it is.
+function HeroPhoto({ src, is_priority }: { src: string; is_priority: boolean }) {
+  return (
+    <div className="relative w-full max-w-md justify-self-center pr-3 pb-3 lg:max-w-[26rem] lg:justify-self-end">
+      <div className="bg-brand absolute inset-0 top-3 left-3 rounded-lg" aria-hidden />
+      <div className="bg-muted relative aspect-[4/3] overflow-hidden rounded-lg lg:aspect-[4/5]">
+        <Image
+          src={src}
+          alt=""
+          fill
+          priority={is_priority}
+          unoptimized={!src.startsWith("/")}
+          sizes="(min-width: 1024px) 26rem, 100vw"
+          className="object-cover object-[50%_30%]"
+        />
+      </div>
+    </div>
   );
 }
 

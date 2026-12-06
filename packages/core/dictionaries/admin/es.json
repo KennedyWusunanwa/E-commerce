@@ -1474,7 +1474,7 @@
     "delete_body": "Se eliminan el tema y sus versiones. Tu tienda no cambia.",
     "deleted": "Tema eliminado.",
     "templates": {
-      "voltkrom": "Material eléctrico: grafito sobre papel cálido, un amarillo de señal y etiquetas mono para las especificaciones.",
+      "powermart": "Material eléctrico: grafito sobre papel cálido, un amarillo de señal y etiquetas mono para las especificaciones.",
       "atelier": "Editorial y sereno: títulos con serifa, neutros suaves y el logo junto al menú.",
       "minimal": "Mucho espacio en blanco, una tipografía limpia, esquinas rectas y botones con borde.",
       "bold": "Estilo streetwear: mayúsculas condensadas, un color de acento fuerte y una cabecera oscura.",
@@ -1550,7 +1550,7 @@
         "product_main": "Las fotos, el precio, las opciones y Añadir al carrito del producto.",
         "slideshow": "Varias diapositivas a todo ancho con texto y botón, que cambian solas.",
         "marquee": "Frases cortas que se desplazan por la página.",
-        "collection_list": "Tus colecciones como mosaicos con imagen.",
+        "collection_list": "Tus colecciones como mosaicos con imagen o logotipos de marcas en fila.",
         "multicolumn": "Columnas con imagen, título, texto y enlace.",
         "image_banner": "Una imagen ancha con texto y un botón encima.",
         "testimonials": "Opiniones de clientes con nombre y estrellas.",
@@ -1640,7 +1640,7 @@
         "speed_fast": "Rápida",
         "text_size": "Tamaño del texto",
         "collections": "Colecciones",
-        "collections_hint": "Elige las colecciones que se muestran, en orden. Las ocultas no aparecen.",
+        "collections_hint": "Elige las colecciones a mostrar, en orden. Las ocultas se omiten. Ninguna elegida = todas.",
         "no_collections": "Aún no hay colecciones. Créalas en Productos → Colecciones.",
         "column_items": "Columnas",
         "add_column": "Añadir columna",
@@ -1656,7 +1656,12 @@
         "blog_tag": "Solo entradas con la etiqueta (opcional)",
         "blog_tag_hint": "Vacío = todas las entradas. Escribe la etiqueta tal como aparece en la entrada, p. ej. guia-de-estilo.",
         "custom_field_keys": "Solo estos campos (opcional)",
-        "custom_field_keys_hint": "Claves de los campos separadas por comas, en el orden en que se muestran. Vacío = todos los visibles en la tienda."
+        "custom_field_keys_hint": "Claves de los campos separadas por comas, en el orden en que se muestran. Vacío = todos los visibles en la tienda.",
+        "collection_style": "Mostrar como",
+        "collection_styles": {
+          "tiles": "Mosaicos con imagen",
+          "logos": "Fila de logotipos (marcas)"
+        }
       },
       "settings": {
         "colors": "Colores",

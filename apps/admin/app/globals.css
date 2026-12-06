@@ -5,7 +5,7 @@
 @source "../../../packages/ui";
 @source "../../../packages/admin-ui";
 
-/* Voltkrom admin: warm paper, graphite and one signal yellow, with a dark sidebar. These override
+/* Powermart admin: warm paper, graphite and one signal yellow, with a dark sidebar. These override
    the neutral defaults in packages/ui/styles/globals.css; components keep using the tokens. */
 :root {
   --background: #f6f5f1;

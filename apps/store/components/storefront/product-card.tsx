@@ -34,11 +34,11 @@ const CARD_STYLES = {
     title: "",
     badge: "bg-background/90 rounded-full",
   },
-  // Catalogue card: a ruled frame, a square picture shown whole, text on the left.
+  // Catalogue card: a ruled frame, a square picture, text on the left.
   framed: {
     article: "bg-card hover:border-foreground/40 h-full overflow-hidden rounded-lg border transition-colors",
     media: "aspect-square border-b",
-    fit: "object-contain p-3 sm:p-4",
+    fit: "object-cover",
     body: "gap-1.5 p-3 sm:p-4",
     title: "line-clamp-2",
     badge: "rounded-sm",

@@ -11,7 +11,12 @@ import {
 import { ImageField } from "./image-field";
 import { ItemList } from "./item-list";
 import type { AdminDictionary } from "@repo/core/lib/i18n";
-import { MARQUEE_SPEEDS, type SectionOf } from "@repo/core/lib/schemas/theme";
+import {
+  COLLECTION_LIST_STYLES,
+  MARQUEE_SPEEDS,
+  MAX_LISTED_COLLECTIONS,
+  type SectionOf,
+} from "@repo/core/lib/schemas/theme";
 import { newSectionId } from "@repo/core/themes/sections";
 import { Checkbox } from "@repo/ui/components/ui/checkbox";
 
@@ -218,7 +223,7 @@ export function MediaSectionForm({
       const toggle = (collection_id: string, is_on: boolean) =>
         set({
           collection_ids: is_on
-            ? [...settings.collection_ids, collection_id].slice(0, 8)
+            ? [...settings.collection_ids, collection_id].slice(0, MAX_LISTED_COLLECTIONS)
             : settings.collection_ids.filter((item) => item !== collection_id),
         });
       return (
@@ -236,6 +241,14 @@ export function MediaSectionForm({
             value={String(settings.columns) as (typeof COLUMN_COUNTS)[number]}
             options={column_options}
             onChange={(columns) => set({ columns: Number(columns) as 2 | 3 | 4 })}
+            context={context}
+          />
+          <SelectField
+            id={id("style")}
+            label={fields.collection_style}
+            value={settings.style}
+            options={COLLECTION_LIST_STYLES.map((style) => ({ value: style, label: fields.collection_styles[style] }))}
+            onChange={(style) => set({ style })}
             context={context}
           />
           <fieldset className="flex flex-col gap-2">

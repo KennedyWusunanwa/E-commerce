@@ -34,6 +34,7 @@ import {
   getNewArrivals,
   getRelatedProducts,
   getStoreCategories,
+  getAllStoreCollectionTiles,
   getStoreCollectionTiles,
   type StoreProduct,
   type StoreProductCard,
@@ -43,7 +44,12 @@ import type { Locale } from "@repo/core/i18nConfig";
 import type { ActionResult } from "@repo/core/lib/action-result";
 import { getDictionary } from "@repo/core/lib/i18n";
 import { localized } from "@repo/core/lib/localized";
-import type { SectionOf, ThemeSection, ThemeSettings } from "@repo/core/lib/schemas/theme";
+import {
+  MAX_LISTED_COLLECTIONS,
+  type SectionOf,
+  type ThemeSection,
+  type ThemeSettings,
+} from "@repo/core/lib/schemas/theme";
 import { getSiteSettings } from "@repo/core/lib/site-settings-server";
 import { colorSchemeClass } from "@repo/core/themes/css";
 import { PREVIEW_SECTION_ATTRIBUTE } from "@repo/core/themes/preview";
@@ -111,9 +117,12 @@ export async function ThemeSections({
   const lists = visible.filter(
     (section): section is ProductSource => section.type === "product_grid" || section.type === "related_products",
   );
-  const collection_ids = visible.flatMap((section) =>
-    section.type === "collection_list" ? section.settings.collection_ids : [],
+  const collection_lists = visible.filter(
+    (section): section is SectionOf<"collection_list"> => section.type === "collection_list",
   );
+  const collection_ids = collection_lists.flatMap((section) => section.settings.collection_ids);
+  // A list with none chosen shows every published collection.
+  const needs_all_collections = collection_lists.some((section) => section.settings.collection_ids.length === 0);
   // Blog posts load alongside everything below.
   const blog_sections = visible.filter((section): section is SectionOf<"blog_posts"> => section.type === "blog_posts");
   const blog_loads = Promise.all(
@@ -128,7 +137,11 @@ export async function ThemeSections({
     getDictionary(lang),
     getSiteSettings(),
     getStoreCategories(),
-    collection_ids.length > 0 ? getStoreCollectionTiles(collection_ids) : null,
+    needs_all_collections
+      ? getAllStoreCollectionTiles(MAX_LISTED_COLLECTIONS)
+      : collection_ids.length > 0
+        ? getStoreCollectionTiles(collection_ids)
+        : null,
     ...lists.map((section) => productsFor(section, product)),
   ]);
   const collections = collection_tiles?.ok ? collection_tiles.data : [];

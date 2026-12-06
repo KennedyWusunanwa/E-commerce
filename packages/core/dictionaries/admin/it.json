@@ -1474,7 +1474,7 @@
     "delete_body": "Il tema e le sue versioni vengono eliminati. Il negozio non cambia.",
     "deleted": "Tema eliminato.",
     "templates": {
-      "voltkrom": "Materiale elettrico: grafite su carta calda, un giallo segnale ed etichette mono per le specifiche.",
+      "powermart": "Materiale elettrico: grafite su carta calda, un giallo segnale ed etichette mono per le specifiche.",
       "atelier": "Editoriale e pacato: titoli con grazie, neutri morbidi, il logo accanto al menu.",
       "minimal": "Tanto spazio bianco, un solo carattere pulito, angoli squadrati e pulsanti con bordo.",
       "bold": "Stile streetwear: maiuscole condensate, un colore d'accento deciso e un'intestazione scura.",
@@ -1550,7 +1550,7 @@
         "product_main": "Foto, prezzo, opzioni e Aggiungi al carrello del prodotto.",
         "slideshow": "Più slide a tutta larghezza con testo e pulsante, che cambiano da sole.",
         "marquee": "Brevi frasi che scorrono sulla pagina.",
-        "collection_list": "Le tue collezioni come riquadri con immagine.",
+        "collection_list": "Le tue collezioni come riquadri con immagine o loghi dei marchi in fila.",
         "multicolumn": "Colonne con immagine, titolo, testo e link.",
         "image_banner": "Un'immagine larga con testo e pulsante sopra.",
         "testimonials": "Recensioni dei clienti con nome e stelle.",
@@ -1640,7 +1640,7 @@
         "speed_fast": "Veloce",
         "text_size": "Dimensione del testo",
         "collections": "Collezioni",
-        "collections_hint": "Scegli le collezioni da mostrare, in ordine. Quelle nascoste vengono saltate.",
+        "collections_hint": "Scegli le collezioni da mostrare, in ordine. Quelle nascoste vengono saltate. Nessuna scelta = tutte.",
         "no_collections": "Nessuna collezione per ora. Creale in Prodotti → Collezioni.",
         "column_items": "Colonne",
         "add_column": "Aggiungi colonna",
@@ -1656,7 +1656,12 @@
         "blog_tag": "Solo articoli con il tag (facoltativo)",
         "blog_tag_hint": "Vuoto = tutti gli articoli. Scrivi il tag come appare nell'articolo, es. guida-di-stile.",
         "custom_field_keys": "Solo questi campi (facoltativo)",
-        "custom_field_keys_hint": "Chiavi dei campi separate da virgole, nell'ordine in cui mostrarle. Vuoto = tutti quelli visibili nel negozio."
+        "custom_field_keys_hint": "Chiavi dei campi separate da virgole, nell'ordine in cui mostrarle. Vuoto = tutti quelli visibili nel negozio.",
+        "collection_style": "Mostra come",
+        "collection_styles": {
+          "tiles": "Riquadri con immagine",
+          "logos": "Fila di loghi (marchi)"
+        }
       },
       "settings": {
         "colors": "Colori",

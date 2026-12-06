@@ -1474,7 +1474,7 @@
     "delete_body": "The theme and its versions are deleted. Your store isn't affected.",
     "deleted": "Theme deleted.",
     "templates": {
-      "voltkrom": "Electrical supplies: graphite on warm paper, one signal yellow, mono labels for specifications.",
+      "powermart": "Electrical supplies: graphite on warm paper, one signal yellow, mono labels for specifications.",
       "atelier": "Editorial and calm: serif headings, soft neutrals, the logo next to the menu.",
       "minimal": "Lots of white space, one clean typeface, square corners and outlined buttons.",
       "bold": "Streetwear energy: condensed capitals, a strong accent colour and a dark header.",
@@ -1550,7 +1550,7 @@
         "product_main": "The product's photos, price, options and Add to cart.",
         "slideshow": "Several full-width slides with text and a button, changing on their own.",
         "marquee": "Short phrases that scroll across the page.",
-        "collection_list": "Your collections as image tiles.",
+        "collection_list": "Your collections as picture tiles, or brand logos in a row.",
         "multicolumn": "Columns with an image, a heading, text and a link.",
         "image_banner": "A wide image with text and a button on top.",
         "testimonials": "Customer quotes with names and stars.",
@@ -1640,7 +1640,7 @@
         "speed_fast": "Fast",
         "text_size": "Text size",
         "collections": "Collections",
-        "collections_hint": "Pick the collections to show, in order. Hidden collections are skipped.",
+        "collections_hint": "Pick the collections to show, in order. Hidden collections are skipped. None picked = all of them.",
         "no_collections": "No collections yet. Create them in Products → Collections.",
         "column_items": "Columns",
         "add_column": "Add column",
@@ -1656,7 +1656,12 @@
         "blog_tag": "Only posts with the tag (optional)",
         "blog_tag_hint": "Empty = every post. Type a tag exactly as on the post, e.g. style-guide.",
         "custom_field_keys": "Only these fields (optional)",
-        "custom_field_keys_hint": "Field keys separated by commas, in the order to show them. Empty = every field shown on the store."
+        "custom_field_keys_hint": "Field keys separated by commas, in the order to show them. Empty = every field shown on the store.",
+        "collection_style": "Show as",
+        "collection_styles": {
+          "tiles": "Picture tiles",
+          "logos": "Logo row (brands)"
+        }
       },
       "settings": {
         "colors": "Colours",

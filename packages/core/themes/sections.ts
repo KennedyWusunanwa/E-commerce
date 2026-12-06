@@ -205,7 +205,7 @@ const DEFAULTS: { [T in SectionType]: () => SectionOf<T>["settings"] } = {
     speed: "medium",
     size: "small",
   }),
-  collection_list: () => ({ heading: TEXT.collections_heading, collection_ids: [], columns: 3 }),
+  collection_list: () => ({ heading: TEXT.collections_heading, collection_ids: [], columns: 3, style: "tiles" }),
   blog_posts: () => ({ heading: TEXT.latest_posts, limit: 3, tag: "", show_view_all: true }),
   multicolumn: () => ({
     heading: TEXT.multicolumn_heading,

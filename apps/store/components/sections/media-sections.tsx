@@ -100,11 +100,57 @@ export function CollectionListSection({
   lang: string;
 }) {
   const locale = lang as Locale;
-  const tiles = section.settings.collection_ids
-    .map((id) => collections.find((collection) => collection.id === id))
-    .filter((collection) => collection !== undefined);
+  const { collection_ids, style } = section.settings;
+  // The chosen ones in the chosen order; none chosen = every published collection.
+  const tiles =
+    collection_ids.length > 0
+      ? collection_ids
+          .map((id) => collections.find((collection) => collection.id === id))
+          .filter((collection) => collection !== undefined)
+      : collections;
   if (tiles.length === 0) return null;
   const heading = localized(section.settings.heading, locale);
+
+  // Brands: a ruled row of logos. Each cell keeps a light surface in dark mode too, since most
+  // logos are drawn for a light background. A collection without a logo shows its name.
+  if (style === "logos") {
+    return (
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-12 sm:gap-8 sm:py-16">
+        {heading && <SectionHeading title={heading} />}
+        <ul className="bg-border grid grid-cols-2 gap-px overflow-hidden rounded-lg border sm:grid-cols-3 lg:grid-cols-6">
+          {tiles.map((collection) => {
+            const name = localized(collection.title, locale);
+            return (
+              <li key={collection.id} className="bg-card dark:bg-foreground flex">
+                <Link
+                  href={`/${lang}/collections/${collection.slug}`}
+                  aria-label={name}
+                  className="group relative flex h-24 flex-1 items-center justify-center p-5 sm:h-28"
+                >
+                  {collection.image_url ? (
+                    <span className="relative block h-full w-full transition-transform duration-200 group-hover:scale-105">
+                      <Image
+                        src={collection.image_url}
+                        alt={name}
+                        fill
+                        sizes="(min-width: 1024px) 180px, 33vw"
+                        className="object-contain"
+                      />
+                    </span>
+                  ) : (
+                    <span className="font-display dark:text-background text-center text-lg leading-tight font-extrabold tracking-[-0.03em] text-balance">
+                      {name}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
   return (
     <section className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:py-14">
       {heading && <SectionHeading title={heading} />}

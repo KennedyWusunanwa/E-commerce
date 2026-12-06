@@ -49,14 +49,7 @@ export function ProductGallery({ images, title, labels }: ProductGalleryProps) {
         >
           {images.map((image, index) => (
             <div key={image} className="bg-card relative aspect-square w-full shrink-0 snap-center">
-              <Image
-                src={image}
-                alt={alt(index)}
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                className="object-contain p-4"
-              />
+              <Image src={image} alt={alt(index)} fill priority={index === 0} sizes="100vw" className="object-cover" />
             </div>
           ))}
         </div>
@@ -90,7 +83,7 @@ export function ProductGallery({ images, title, labels }: ProductGalleryProps) {
               fill
               priority={index === 0}
               sizes={index === 0 ? "(min-width: 1280px) 760px, 60vw" : "(min-width: 1280px) 380px, 30vw"}
-              className="object-contain p-6"
+              className="object-cover"
             />
           </div>
         ))}

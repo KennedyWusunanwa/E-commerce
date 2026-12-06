@@ -13,9 +13,9 @@ function withSpecifications(pages: ThemeData["pages"]): ThemeData["pages"] {
 // An electrical supplies store: graphite on warm paper with one signal yellow, a tight grotesk for
 // headings and a mono face for labels and specifications. No photos needed to look finished.
 // Text between *asterisks* in a hero heading is drawn on the signal colour.
-export const voltkrom: ThemeTemplate = {
-  id: "voltkrom",
-  name: "Voltkrom",
+export const powermart: ThemeTemplate = {
+  id: "powermart",
+  name: "Powermart",
   data: {
     settings: {
       colors: {
@@ -55,6 +55,8 @@ export const voltkrom: ThemeTemplate = {
         defaultSection(
           "hero",
           {
+            // apps/store/public/hero.png; replace it in the theme editor.
+            image_url: "/hero.png",
             heading: { en: "Everything electrical, *delivered.*" },
             subtitle: {
               en: "Cables, switches, lighting, breakers and solar from brands electricians trust. Order online and pay with Mobile Money or card.",
@@ -69,6 +71,12 @@ export const voltkrom: ThemeTemplate = {
         defaultSection("trust_badges", {}, "trust"),
         defaultSection("category_tiles", { heading: { en: "Shop by category" }, limit: 8 }, "categories"),
         defaultSection("product_grid", { heading: { en: "Best sellers" }, limit: 8 }, "featured"),
+        // Brands are collections with a logo as their picture (Products → Collections).
+        defaultSection(
+          "collection_list",
+          { heading: { en: "Brands we stock" }, collection_ids: [], columns: 4, style: "logos" },
+          "brands",
+        ),
         {
           ...defaultSection(
             "image_banner",

@@ -17,15 +17,15 @@ import { atelier } from "@repo/core/themes/templates/atelier";
 import { bold } from "@repo/core/themes/templates/bold";
 import { classic } from "@repo/core/themes/templates/classic";
 import { minimal } from "@repo/core/themes/templates/minimal";
-import { voltkrom } from "@repo/core/themes/templates/voltkrom";
+import { powermart } from "@repo/core/themes/templates/powermart";
 import type { ThemeTemplate } from "@repo/core/themes/types";
 
 export type { ThemeTemplate };
 
 // The gallery, in display order. The first one is what a store without any theme looks like.
-export const TEMPLATES = [voltkrom, atelier, minimal, bold, classic] as const satisfies readonly ThemeTemplate[];
+export const TEMPLATES = [powermart, atelier, minimal, bold, classic] as const satisfies readonly ThemeTemplate[];
 export type TemplateId = (typeof TEMPLATES)[number]["id"];
-export const DEFAULT_TEMPLATE: ThemeTemplate = voltkrom;
+export const DEFAULT_TEMPLATE: ThemeTemplate = powermart;
 
 export function findTemplate(id: string): ThemeTemplate | undefined {
   return TEMPLATES.find((template) => template.id === id);
