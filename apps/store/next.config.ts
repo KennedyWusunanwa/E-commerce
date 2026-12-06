@@ -32,6 +32,8 @@ const next_config: NextConfig = {
     proxyClientMaxBodySize: "12mb",
   },
   images: {
+    // The Vercel Services deployment returns 404 for the image optimizer routes.
+    unoptimized: process.env.VERCEL === "1",
     remotePatterns: imageHosts(),
     // Local PocketBase runs on 127.0.0.1, which next/image blocks by default.
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
