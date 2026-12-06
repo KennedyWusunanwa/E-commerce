@@ -165,10 +165,8 @@ export function AdminSidebar({ lang, site_name, nav_items, settings_item, dictio
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/" onClick={closeOnPhone}>
-                {/* Wrapped: the menu button would shrink a bare icon to 16px. */}
-                <span className="flex size-8 shrink-0">
-                  <BrandMark />
-                </span>
+                {/* The menu button sizes every svg inside it to 16px ([&_svg]:size-4): the mark keeps 32px. */}
+                <BrandMark className="size-8!" />
                 <span className="font-display truncate text-lg leading-none font-extrabold tracking-[-0.045em] lowercase">
                   {site_name}
                 </span>
